@@ -85,13 +85,7 @@
 			<input type="text" class="large-text code" readonly="readonly" id="ahoi_googledrive_redirect" value="<?php echo esc_attr($googledrive->redirect_uri()); ?>" onfocus="this.select();">
 			<details>
 				<summary><?php esc_html_e('How to get the client ID and the client secret', 'ahoibackups'); ?></summary>
-				<ol>
-					<li><?php echo wp_kses_post(__('In the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud console</a>, create a project and turn on the Google Drive API.', 'ahoibackups')); ?></li>
-					<li><?php esc_html_e('Set up the OAuth consent screen and publish the app ("In production"). While it is in testing, Google ends the connection after 7 days.', 'ahoibackups'); ?></li>
-					<li><?php esc_html_e('Create an OAuth client ID of the type "Web application", and add the address above as an authorized redirect URI.', 'ahoibackups'); ?></li>
-					<li><?php esc_html_e('Copy the client ID and the client secret into the fields above, save the settings, and press "Connect to Google Drive".', 'ahoibackups'); ?></li>
-				</ol>
-				<p class="description"><?php esc_html_e('Google only accepts sites with a public domain name which use https. You can use the same client for several sites: add the redirect URI of each one.', 'ahoibackups'); ?></p>
+				<?php $ahoibackups_admin->include_template('wp-admin/settings/googledrive-guide.php'); ?>
 			</details>
 		</td>
 	</tr>

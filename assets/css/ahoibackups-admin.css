@@ -206,6 +206,10 @@
 
 #ahoi-navtab-settings-content details { margin-top: 8px; }
 #ahoi-navtab-settings-content summary { cursor: pointer; }
+
+.ahoi-googledrive-guide { max-width: 720px; }
+.ahoi-googledrive-guide h4 { margin: 1.5em 0 0.5em; }
+.ahoi-googledrive-guide ol { margin-top: 0; }
 #ahoi-navtab-settings-content .form-table .large-text { max-width: 720px; }
 
 /* Advanced tools tab */

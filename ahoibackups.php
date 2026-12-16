@@ -3,7 +3,7 @@
 Plugin Name: Ahoi Backups
 Plugin URI: https://github.com/istefan/ahoibackups
 Description: Backs up your files and database on a schedule, stores the backups on your server and in your Google Drive, and restores them with a few clicks.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 6.5
 Requires PHP: 7.4
 Author: Stefan Iftimie
@@ -40,7 +40,7 @@ if (!defined('ABSPATH')) die('No direct access allowed');
 
 if (defined('AHOIBACKUPS_DIR')) return;
 
-define('AHOIBACKUPS_VERSION', '1.0.1');
+define('AHOIBACKUPS_VERSION', '1.0.2');
 define('AHOIBACKUPS_DIR', dirname(__FILE__));
 define('AHOIBACKUPS_URL', plugins_url('', __FILE__));
 define('AHOIBACKUPS_PLUGIN_SLUG', plugin_basename(__FILE__));

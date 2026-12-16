@@ -2,6 +2,11 @@
 
 All notable changes to Ahoi Backups are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.2
+
+- Fixed a fatal error when connecting to Google Drive (class "Ahoi_Google_Config" not found).
+- Added a step-by-step guide for connecting Google Drive to the Settings tab.
+
 ## 1.0.1
 
 - Added the Romanian translation, and the template for other languages.

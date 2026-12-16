@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ahoi Backups\n"
 "Report-Msgid-Bugs-To: https://github.com/istefan/ahoibackups/issues\n"
-"POT-Creation-Date: 2026-12-16 12:12+0000\n"
+"POT-Creation-Date: 2026-12-16 12:35+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -156,6 +156,30 @@ msgstr ""
 msgid "(when decrypted)"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:5
+msgid "1. Create a project"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:13
+msgid "2. Turn on the Google Drive API"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:19
+msgid "3. Set up the consent screen"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:27
+msgid "4. Publish the app"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:34
+msgid "5. Create the client"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:43
+msgid "6. Connect the plugin"
+msgstr ""
+
 #: templates/wp-admin/settings/tab-about.php:8
 msgid "<strong>Google Drive.</strong> Connect your account in the Settings tab, and your backups are stored away from your web server."
 msgstr ""
@@ -190,7 +214,7 @@ msgstr ""
 msgid "A PHP fatal error (%1$s) has occurred: %2$s"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:138
+#: templates/wp-admin/settings/form-contents.php:132
 msgid "A backup is split into several archives when it gets larger than this. Larger archives need more server resources."
 msgstr ""
 
@@ -232,13 +256,17 @@ msgstr ""
 msgid "About"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:24
+msgid "Accept the policy and press <strong>Create</strong>. Do not upload a logo, because Google may then want to verify the app."
+msgstr ""
+
 #. translators: 1: Storage provider name, 2: Available bytes, 3: File size
-#: methods/googledrive.php:783
+#: methods/googledrive.php:792
 #, php-format
 msgid "Account full: your %1$s account has only %2$d bytes left, but the file to be uploaded is %3$d bytes"
 msgstr ""
 
-#: methods/googledrive.php:865 methods/googledrive.php:866
+#: methods/googledrive.php:874 methods/googledrive.php:875
 msgid "Account is not authorized."
 msgstr ""
 
@@ -268,7 +296,7 @@ msgstr ""
 msgid "Advanced Tools"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:127
+#: templates/wp-admin/settings/form-contents.php:121
 msgid "Advanced settings"
 msgstr ""
 
@@ -463,12 +491,20 @@ msgstr ""
 msgid "Are you sure you want to remove this exclusion rule?"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:37
+msgid "As the application type, choose <strong>Web application</strong>. The name can be anything."
+msgstr ""
+
 #: restorer.php:2936
 msgid "At least one incompatible SQL mode remains set; the  restore cannot continue"
 msgstr ""
 
 #: admin.php:208
 msgid "At the same time as the files backup"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:8
+msgid "At the top, press the project selector, and then <strong>New project</strong>."
 msgstr ""
 
 #: admin.php:522
@@ -553,7 +589,7 @@ msgstr ""
 msgid "Backup date"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:149
+#: templates/wp-admin/settings/form-contents.php:143
 msgid "Backup directory"
 msgstr ""
 
@@ -788,10 +824,6 @@ msgstr ""
 msgid "Continue restoration"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:92
-msgid "Copy the client ID and the client secret into the fields above, save the settings, and press \"Connect to Google Drive\"."
-msgstr ""
-
 #: restorer.php:902
 msgid "Copying this entity failed."
 msgstr ""
@@ -840,10 +872,6 @@ msgstr ""
 
 #: class-ahoibackups.php:3999
 msgid "Could not save backup history because we have no backup array."
-msgstr ""
-
-#: templates/wp-admin/settings/form-contents.php:91
-msgid "Create an OAuth client ID of the type \"Web application\", and add the address above as an authorized redirect URI."
 msgstr ""
 
 #: admin.php:2538
@@ -926,7 +954,7 @@ msgstr ""
 msgid "Deactivate UpdraftPlus to use Ahoi Backups."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:131
+#: templates/wp-admin/settings/form-contents.php:125
 msgid "Debug mode"
 msgstr ""
 
@@ -942,7 +970,7 @@ msgstr ""
 msgid "Delete from your web server"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:142
+#: templates/wp-admin/settings/form-contents.php:136
 msgid "Delete local backup"
 msgstr ""
 
@@ -954,7 +982,7 @@ msgstr ""
 msgid "Delete selected backups"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:144
+#: templates/wp-admin/settings/form-contents.php:138
 msgid "Delete the files from your web server once they are in Google Drive"
 msgstr ""
 
@@ -987,11 +1015,19 @@ msgstr ""
 msgid "Do not close your browser until it reports itself as having finished."
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:53
+msgid "Do not repeat all the steps. Open the same client in the Google Cloud console, add the redirect URI of the other site, and use the same client ID and client secret there."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:31
+msgid "Do not skip this: while the app is in testing, Google ends the connection after 7 days. Publishing does not give anyone access to your files."
+msgstr ""
+
 #: admin.php:2635
 msgid "Do not stop the backup simply because it seems to have remained in the same place for a while - that is normal."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:161
+#: templates/wp-admin/settings/form-contents.php:155
 msgid "Do not verify certificates (not recommended: this makes the connection less secure)"
 msgstr ""
 
@@ -1039,7 +1075,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:114
+#: templates/wp-admin/settings/form-contents.php:108
 msgid "Email"
 msgstr ""
 
@@ -1047,11 +1083,19 @@ msgstr ""
 msgid "Encrypted backups are not supported."
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:9
+msgid "Enter a name, e.g. \"Ahoi Backups\", and press <strong>Create</strong>."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:22
+msgid "Enter an app name, e.g. \"Ahoi Backups\", and your email address as the support email."
+msgstr ""
+
 #: methods/googledrive.php:498
 msgid "Enter the client ID and the client secret, and save the settings, before you connect to Google Drive."
 msgstr ""
 
-#: ahoibackups.php:314 class-ahoibackups.php:1258 class-ahoibackups.php:1302 includes/class-filesystem-functions.php:471 includes/class-storage-methods-interface.php:276 methods/googledrive.php:1407
+#: ahoibackups.php:314 class-ahoibackups.php:1258 class-ahoibackups.php:1302 includes/class-filesystem-functions.php:471 includes/class-storage-methods-interface.php:276 methods/googledrive.php:1418
 msgid "Error"
 msgstr ""
 
@@ -1081,7 +1125,7 @@ msgstr ""
 msgid "Error: %s"
 msgstr ""
 
-#: methods/googledrive.php:1280 methods/googledrive.php:1286
+#: methods/googledrive.php:1291 methods/googledrive.php:1297
 msgid "Error: Failed to open local file"
 msgstr ""
 
@@ -1247,7 +1291,7 @@ msgid "Failed to unpack the archive"
 msgstr ""
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:736 methods/googledrive.php:815 methods/googledrive.php:835 methods/googledrive.php:841
+#: methods/googledrive.php:745 methods/googledrive.php:824 methods/googledrive.php:844 methods/googledrive.php:850
 #, php-format
 msgid "Failed to upload to %s"
 msgstr ""
@@ -1274,7 +1318,7 @@ msgstr ""
 msgid "File is not locally present - needs retrieving from remote storage"
 msgstr ""
 
-#: class-ahoibackups.php:4234 methods/googledrive.php:1407
+#: class-ahoibackups.php:4234 methods/googledrive.php:1418
 msgid "File not found"
 msgstr ""
 
@@ -1298,7 +1342,7 @@ msgstr ""
 msgid "File/directory"
 msgstr ""
 
-#: admin.php:225 admin.php:4310 templates/wp-admin/settings/form-contents.php:100 templates/wp-admin/settings/take-backup.php:15
+#: admin.php:225 admin.php:4310 templates/wp-admin/settings/form-contents.php:94 templates/wp-admin/settings/take-backup.php:15
 msgid "Files"
 msgstr ""
 
@@ -1357,6 +1401,10 @@ msgstr ""
 
 #: admin.php:3810
 msgid "Follow this link to download the log file for this restoration."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:52
+msgid "For another site"
 msgstr ""
 
 #: includes/class-http-error-descriptions.php:52
@@ -1420,7 +1468,7 @@ msgstr ""
 #. translators: %s: Storage provider name
 #. translators: 1: Storage provider name, 2: Available bytes, 3: File size
 #. translators: 1: Storage provider name, 2: File size limit, 3: File size in GB, 4: File size in bytes
-#: methods/googledrive.php:372 methods/googledrive.php:689 methods/googledrive.php:737 methods/googledrive.php:784 methods/googledrive.php:797 methods/googledrive.php:816
+#: methods/googledrive.php:372 methods/googledrive.php:689 methods/googledrive.php:746 methods/googledrive.php:793 methods/googledrive.php:806 methods/googledrive.php:825
 msgid "Google Drive"
 msgstr ""
 
@@ -1428,8 +1476,8 @@ msgstr ""
 msgid "Google Drive list files: failed to access parent folder"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:94
-msgid "Google only accepts sites with a public domain name which use https. You can use the same client for several sites: add the redirect URI of each one."
+#: templates/wp-admin/settings/googledrive-guide.php:54
+msgid "Google only accepts sites with a public domain name which use https."
 msgstr ""
 
 #: admin.php:504
@@ -1444,7 +1492,7 @@ msgstr ""
 msgid "HTTP code:"
 msgstr ""
 
-#: methods/googledrive.php:882
+#: methods/googledrive.php:891
 msgid "Have not yet obtained an access token from Google - you need to authorise or re-authorise your connection to Google Drive."
 msgstr ""
 
@@ -1462,6 +1510,10 @@ msgstr ""
 
 #: methods/googledrive.php:649 methods/googledrive.php:662
 msgid "However, subsequent access attempts failed:"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:47
+msgid "If Google says that it has not verified the app, press <strong>Advanced</strong> and continue: it is the app which you have just created."
 msgstr ""
 
 #: includes/class-wpadmin-commands.php:254
@@ -1482,6 +1534,18 @@ msgstr ""
 
 #: admin.php:2938
 msgid "If that is unsuccessful check the permissions on your server or change it to another directory that is writable by your web server process."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:62
+msgid "If the connection ends after a week, the app was in testing: publish it (step 4), and then connect again."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:48
+msgid "If there is a checkbox for access to Google Drive, select it, and then press <strong>Continue</strong>."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:56
+msgid "If there is an error"
 msgstr ""
 
 #: restorer.php:2874
@@ -1526,8 +1590,12 @@ msgstr ""
 msgid "Import settings"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:89
-msgid "In the <a href=\"https://console.cloud.google.com/\" target=\"_blank\" rel=\"noopener\">Google Cloud console</a>, create a project and turn on the Google Drive API."
+#: templates/wp-admin/settings/googledrive-guide.php:29
+msgid "In the menu on the left, open <strong>Audience</strong>."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:36
+msgid "In the menu on the left, open <strong>Clients</strong> and press <strong>Create client</strong>."
 msgstr ""
 
 #: includes/class-http-error-descriptions.php:30
@@ -1538,7 +1606,7 @@ msgstr ""
 msgid "Include all tables not listed below"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:103
+#: templates/wp-admin/settings/form-contents.php:97
 msgid "Include in files backup"
 msgstr ""
 
@@ -1632,6 +1700,10 @@ msgstr ""
 msgid "Job deleted"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:64
+msgid "Keep the client secret private: do not send it to anyone, and do not show it in screenshots."
+msgstr ""
+
 #: admin.php:4303
 msgid "Known backups (raw)"
 msgstr ""
@@ -1642,6 +1714,10 @@ msgstr ""
 
 #: class-ahoibackups.php:3387
 msgid "Latest status:"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:38
+msgid "Leave <strong>Authorized JavaScript origins</strong> empty."
 msgstr ""
 
 #: includes/class-http-error-descriptions.php:47
@@ -1672,7 +1748,7 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:132
+#: templates/wp-admin/settings/form-contents.php:126
 msgid "Log more information about the backup process, and show debugging output from all plugins on this page"
 msgstr ""
 
@@ -1900,6 +1976,10 @@ msgstr ""
 msgid "Old table prefix:"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:45
+msgid "On this page, turn on \"Send backups to Google Drive\", enter the client ID and the client secret, and save the changes."
+msgstr ""
+
 #: includes/class-wpadmin-commands.php:795
 msgid "Once"
 msgstr ""
@@ -1918,6 +1998,14 @@ msgstr ""
 
 #: class-ahoibackups.php:4603
 msgid "Only the first site of the network will be accessible."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:7
+msgid "Open the <a href=\"https://console.cloud.google.com/\" target=\"_blank\" rel=\"noopener\">Google Cloud console</a> and log in with your Google account. On your first visit, choose your country and accept the terms. You can ignore the offer of a free trial."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:10
+msgid "Open the project selector again and choose the new project. Its name must be shown at the top during all the next steps."
 msgstr ""
 
 #: admin.php:4338
@@ -2056,6 +2144,26 @@ msgstr ""
 msgid "Preparing backup files"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:49
+msgid "Press \"Backup Now\" in the first tab, and check that the backup has arrived in your Google Drive."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:46
+msgid "Press \"Connect to Google Drive\", and choose the account in which you want to keep the backups."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:40
+msgid "Press <strong>Create</strong>, and copy the client ID and the client secret right away to a safe place. Google may not show the secret again."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:16
+msgid "Press <strong>Enable</strong> and wait for the page to load."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:30
+msgid "Press <strong>Publish app</strong> and confirm. The status must change from \"Testing\" to \"In production\"."
+msgstr ""
+
 #: admin.php:3245
 msgid "Press here to download or browse"
 msgstr ""
@@ -2120,7 +2228,7 @@ msgstr ""
 msgid "Remove old folders"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:111
+#: templates/wp-admin/settings/form-contents.php:105
 msgid "Reporting"
 msgstr ""
 
@@ -2249,7 +2357,7 @@ msgstr ""
 msgid "SQL remained at the end of the backup that could not be executed: %s"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:157
+#: templates/wp-admin/settings/form-contents.php:151
 msgid "SSL certificates"
 msgstr ""
 
@@ -2271,6 +2379,10 @@ msgstr ""
 
 #: includes/class-search-replace.php:98
 msgid "Search and replacing table:"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:21
+msgid "Search for \"Google Auth Platform\" (or \"OAuth consent screen\"), open it, and press <strong>Get started</strong>."
 msgstr ""
 
 #: templates/wp-admin/advanced/db-size.php:6
@@ -2314,7 +2426,7 @@ msgid "Select the remote storage destinations you want to upload this backup set
 msgstr ""
 
 #. translators: %s: email address
-#: templates/wp-admin/settings/form-contents.php:120
+#: templates/wp-admin/settings/form-contents.php:114
 #, php-format
 msgid "Send a report after each backup to %s"
 msgstr ""
@@ -2335,10 +2447,6 @@ msgstr ""
 msgid "Service Unavailable"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:90
-msgid "Set up the OAuth consent screen and publish the app (\"In production\"). While it is in testing, Google ends the connection after 7 days."
-msgstr ""
-
 #: restorer.php:2944
 msgid "Setting the database connection character et failed; aborting restore operation."
 msgstr ""
@@ -2347,7 +2455,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:128
+#: templates/wp-admin/settings/form-contents.php:122
 msgid "Show advanced settings"
 msgstr ""
 
@@ -2427,7 +2535,7 @@ msgstr ""
 msgid "Specifically, you are looking for the component that sends output (most likely PHP warnings/errors) before the page begins."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:135
+#: templates/wp-admin/settings/form-contents.php:129
 msgid "Split archives every"
 msgstr ""
 
@@ -2524,6 +2632,10 @@ msgstr ""
 msgid "The Database connection has been closed and cannot be reopened."
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:61
+msgid "The Google Drive API is not turned on, or it is turned on in another project (step 2)."
+msgstr ""
+
 #. translators: %s: Maximum execution time in seconds
 #: includes/class-wpadmin-commands.php:115
 #, php-format
@@ -2553,6 +2665,10 @@ msgstr ""
 #: admin.php:672 class-ahoibackups.php:704
 #, php-format
 msgid "The amount of time allowed for WordPress plugins to run is very low (%1$s seconds) - you should increase it to avoid backup failures due to time-outs (consult your web hosting company for more help - it is the max_execution_time PHP setting; the recommended value is %2$s seconds or more)"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:60
+msgid "The app is still in testing (step 4), or you did not give the permission."
 msgstr ""
 
 #: includes/class-filesystem-functions.php:363 includes/class-filesystem-functions.php:385
@@ -2625,6 +2741,10 @@ msgstr ""
 
 #: class-ahoibackups.php:3196 class-ahoibackups.php:3302
 msgid "The backup was aborted by the user"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:59
+msgid "The client ID or the client secret is wrong. Often there is an extra space."
 msgstr ""
 
 #: includes/class-http-error-descriptions.php:44
@@ -2783,6 +2903,10 @@ msgstr ""
 
 #: includes/class-http-error-descriptions.php:60
 msgid "The origin server requires the request to be conditional"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:58
+msgid "The redirect URI in the Google Cloud console is not identical to the one above. Copy it again. A change can take a few minutes to have effect."
 msgstr ""
 
 #. translators: %s: Remote storage service name.
@@ -3091,7 +3215,7 @@ msgstr ""
 msgid "This file is not an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:145
+#: templates/wp-admin/settings/form-contents.php:139
 msgid "This has no effect as long as backups are not sent to Google Drive."
 msgstr ""
 
@@ -3115,7 +3239,7 @@ msgstr ""
 msgid "This is older than the server which you are now restoring onto (version %s)."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:153
+#: templates/wp-admin/settings/form-contents.php:147
 msgid "This is relative to your content directory (usually wp-content). Do not place it inside your uploads or plugins directory, because backups would then contain earlier backups."
 msgstr ""
 
@@ -3254,6 +3378,10 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+#: templates/wp-admin/settings/googledrive-guide.php:15
+msgid "Type \"Google Drive API\" in the search box at the top, and open the result with this name."
+msgstr ""
+
 #: templates/wp-admin/settings/exclude-modal.php:64
 msgid "Type a file prefix"
 msgstr ""
@@ -3272,6 +3400,14 @@ msgstr ""
 
 #: includes/class-http-error-descriptions.php:63
 msgid "Unavailable For Legal Reasons"
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:23
+msgid "Under <strong>Audience</strong>, choose <strong>External</strong>. Enter your email address as the contact address."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:39
+msgid "Under <strong>Authorized redirect URIs</strong>, press <strong>Add URI</strong> and paste the address shown above this guide, exactly as it is."
 msgstr ""
 
 #: class-ahoibackups.php:486
@@ -3358,7 +3494,7 @@ msgid "Upload error:"
 msgstr ""
 
 #. translators: 1: Storage provider name, 2: File size limit, 3: File size in GB, 4: File size in bytes
-#: methods/googledrive.php:796
+#: methods/googledrive.php:805
 #, php-format
 msgid "Upload expected to fail: the %1$s limit for any single file is %2$s, whereas this file is %3$s GB (%4$d bytes)"
 msgstr ""
@@ -3383,7 +3519,7 @@ msgstr ""
 msgid "Use Proxy."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:160
+#: templates/wp-admin/settings/form-contents.php:154
 msgid "Use the server's certificates instead of the ones which come with the plugin"
 msgstr ""
 
@@ -3516,7 +3652,7 @@ msgstr ""
 msgid "WordPress has a number (%d) of scheduled tasks which are overdue."
 msgstr ""
 
-#: templates/wp-admin/settings/form-contents.php:106
+#: templates/wp-admin/settings/form-contents.php:100
 msgid "WordPress itself is not included: you can download it again from WordPress.org."
 msgstr ""
 
@@ -3574,6 +3710,10 @@ msgstr ""
 
 #: ahoibackups.php:314
 msgid "You do not have Ahoi Backups completely installed - please de-install and install it again."
+msgstr ""
+
+#: templates/wp-admin/settings/googledrive-guide.php:3
+msgid "You do this only once. It is free, takes about 10 to 15 minutes, and does not need a bank card. Google sometimes changes the names of its buttons, so small differences are possible."
 msgstr ""
 
 #. translators: %s: Time ago
@@ -3873,11 +4013,11 @@ msgstr ""
 msgid "database connection attempt failed."
 msgstr ""
 
-#: methods/googledrive.php:1450
+#: methods/googledrive.php:1461
 msgid "download: failed: file not found"
 msgstr ""
 
-#: methods/googledrive.php:738
+#: methods/googledrive.php:747
 msgid "failed to access parent folder"
 msgstr ""
 

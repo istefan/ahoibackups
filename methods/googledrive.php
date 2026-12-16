@@ -698,6 +698,15 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 	}
 
 	/**
+	 * Autoloader for the classes of the Google library which have the prefix Ahoi_. The library's own autoloader only knows the names without the prefix.
+	 *
+	 * @param String $class - the class name
+	 */
+	public static function autoload_google_class($class) {
+		if (0 === strpos($class, 'Ahoi_Google_')) google_api_php_client_autoload_ahoibackups(substr($class, strlen('Ahoi_')));
+	}
+
+	/**
 	 * This function just does the formalities, and off-loads the main work to upload_file
 	 *
 	 * @param  array $backup_array
@@ -891,9 +900,11 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 			if (in_array('google_api_php_client_autoload', $spl)) spl_autoload_unregister('google_api_php_client_autoload');
 		}
 
-		if ((!class_exists('Ahoi_Google_Config') || !class_exists('Ahoi_Google_Client') || !class_exists('Ahoi_Google_Service_Drive') || !class_exists('Ahoi_Google_Http_Request')) && !function_exists('google_api_php_client_autoload_ahoibackups')) {
+		if (!function_exists('google_api_php_client_autoload_ahoibackups')) {
 			ahoi_try_include_file('includes/Google/autoload.php', 'include_once');
 		}
+		// Registering the same autoloader again has no effect
+		spl_autoload_register(array(__CLASS__, 'autoload_google_class'), true, true);
 
 		if (!class_exists('AhoiBackups_Google_Http_MediaFileUpload')) {
 			ahoi_try_include_file('includes/google-extensions.php', 'include_once');
