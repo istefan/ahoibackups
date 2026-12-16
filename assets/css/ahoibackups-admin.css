@@ -1,0 +1,253 @@
+/* Only what WordPress does not provide itself. Colours are those of the WordPress admin. */
+
+/* States */
+.ahoi-success { color: #007017; }
+.ahoi-warning { color: #996800; }
+.ahoi-failure { color: #b32d2e; }
+
+.spinner.ahoi-spinner {
+	float: none;
+	margin: 0 4px;
+	vertical-align: middle;
+}
+
+/* Backup tab */
+.form-table.ahoi-schedule-table th,
+.form-table.ahoi-schedule-table td {
+	padding-top: 6px;
+	padding-bottom: 6px;
+}
+
+.ahoi_row {
+	max-width: 720px;
+	margin: 12px 0;
+}
+
+.ahoi_row.deleting { opacity: 0.5; }
+
+.ahoi_progress_container .curstage {
+	position: relative;
+	margin: 6px 0;
+	padding: 4px 8px;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	line-height: 1.6;
+	/* Keeps the bar below the text, and above the background */
+	isolation: isolate;
+}
+
+.ahoi_progress_container .ahoi_percentage {
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	left: 0;
+	height: 100%;
+	background: #c5d9ed;
+	transition: width 0.4s;
+}
+
+.existing-backups-table .backup-date { width: 20%; }
+.existing-backups-table .ahoi_backup_actions { width: 30%; }
+
+.existing-backups-table .check-column {
+	padding: 8px 0 8px 3px;
+	vertical-align: middle;
+}
+
+.existing-backups-table .check-column input { margin-top: 0; margin-bottom: 0; }
+
+.existing-backups-table td { vertical-align: middle; }
+
+.existing-backups-table td .button { margin: 2px 2px 2px 0; }
+
+.existing-backups-table .restore-button,
+.existing-backups-table .ahoibackups-remove,
+.existing-backups-table .ahoi-viewlogdiv,
+.existing-backups-table .backup_date_label > div {
+	display: inline-block;
+}
+
+.existing-backups-table .backup_date_label .dashicons {
+	margin-left: 4px;
+	color: #646970;
+}
+
+.existing-backups-table .backuprowselected > *,
+.existing-backups-table .range-selection > * {
+	background-color: #f0f6fc;
+}
+
+#ahoi_massactions { margin: 12px 0; }
+
+#ahoi-delete-waitwarning .spinner {
+	float: none;
+	margin-top: 0;
+}
+
+/* Downloads, and the files being uploaded */
+.ahoi-downloader-box,
+#filelist .file {
+	max-width: 720px;
+	margin: 12px 0;
+	padding: 8px 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.ahoibackups_downloader {
+	position: relative;
+	padding: 8px 24px 0 0;
+}
+
+.ahoibackups_downloader .ahoi_downloadstatus__close {
+	position: absolute;
+	top: 8px;
+	right: 0;
+}
+
+.ahoibackups_downloader .file,
+#filelist .fileprogress {
+	height: 8px;
+	margin: 6px 0;
+	background: #f0f0f1;
+}
+
+.ahoibackups_downloader .dlfileprogress,
+#filelist .fileprogress {
+	width: 0;
+	height: 8px;
+	background: #2271b1;
+}
+
+#ahoi-plupload-modal #drag-drop-area { max-width: 720px; }
+
+/* Restore */
+.ahoi_restore_main { max-width: 960px; }
+
+.ahoi-restore--stages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 32px;
+	color: #646970;
+}
+
+.ahoi-restore--stages .active {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.ahoi-restore-item { margin: 8px 0; }
+
+.ahoi_restore_components_list li .ahoi_component--description::before {
+	display: inline-block;
+	width: 24px;
+	font: normal 20px/1 dashicons;
+	vertical-align: top;
+	color: #c3c4c7;
+	content: "\f159";
+}
+
+.ahoi_restore_components_list li.active .ahoi_component--description { font-weight: 600; }
+
+.ahoi_restore_components_list li.active .ahoi_component--description::before {
+	color: #2271b1;
+	content: "\f463";
+}
+
+.ahoi_restore_components_list li.done .ahoi_component--description::before {
+	color: #007017;
+	content: "\f12a";
+}
+
+.ahoi_restore_components_list li.error .ahoi_component--description::before {
+	color: #b32d2e;
+	content: "\f153";
+}
+
+.ahoi_restore_result { padding: 12px; }
+
+#ahoibackups_ajax_restore_output {
+	height: 320px;
+	padding: 12px;
+	overflow: auto;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+#ahoibackups_ajax_restore_last_activity { font-weight: 400; }
+
+.ahoi_restore_main.show-credentials-form .ahoi_restore_main--components { display: none; }
+
+/* Settings tab */
+.ahoi_checkbox {
+	display: block;
+	margin: 0 0 8px;
+}
+
+.ahoi_exclude_container { margin: 0 0 16px 28px; }
+
+.ahoi_exclude_entity_wrapper { margin: 4px 0; }
+
+.ahoi_exclude_entity_wrapper .dashicons {
+	margin: 5px 0 0 4px;
+	text-decoration: none;
+}
+
+.ahoi_add_exclude_item { text-decoration: none; }
+
+.ahoi_jstree,
+#ahoi_zip_files_jstree {
+	max-height: 260px;
+	margin: 8px 0;
+	overflow: auto;
+	border: 1px solid #c3c4c7;
+}
+
+#ahoi-navtab-settings-content details { margin-top: 8px; }
+#ahoi-navtab-settings-content summary { cursor: pointer; }
+#ahoi-navtab-settings-content .form-table .large-text { max-width: 720px; }
+
+/* Advanced tools tab */
+.advanced_settings_content { padding-top: 12px; }
+
+.advanced_settings_content table.widefat {
+	width: auto;
+	min-width: 50%;
+	max-width: 100%;
+}
+
+.advanced_settings_content table.widefat th[scope="row"] {
+	width: 260px;
+	font-weight: 600;
+}
+
+.advanced_settings_content table.widefat td { word-break: break-word; }
+
+@media screen and (max-width: 782px) {
+	.advanced_settings_content table.widefat th[scope="row"] { width: 40%; }
+}
+
+/* Log */
+#ahoi-poplog-content {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+@media screen and (max-width: 782px) {
+	.existing-backups-table thead th:not(.check-column) { display: none; }
+
+	.existing-backups-table tbody tr {
+		display: grid;
+		grid-template-columns: 2.5em 1fr;
+	}
+
+	.existing-backups-table tbody .backup-select { grid-row: 1 / span 3; }
+
+	.existing-backups-table tbody td { grid-column: 2; }
+	.existing-backups-table tfoot td { display: table-cell; }
+
+	.ahoi_exclude_container { margin-left: 0; }
+	.advanced_settings_content table.widefat { width: 100%; }
+}

@@ -1,0 +1,804 @@
+<?php
+//phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- we try to reduce overhead by bypassing WP APIs and other extra layers; Some custom complex queries tailored specifically to our needs, giving us full control over the SQL commands and data manipulation
+// phpcs:disable WordPress.PHP.DevelopmentFunctions.error_log_print_r -- print_r is intentionally used to convert an array into a readable string or for controlled logging purposes.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching -- some query operations need to always receive the most up-to-date or actual data directly from the database, reducing the risk of serving stale information.
+// phpcs:disable WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- we use the set_error_handler() function to provide a flexible way of handling PHP errors according to our needs; we centralises error handling in one place and customises certain errors based on their severity and context.
+// phpcs:disable Squiz.PHP.DiscouragedFunctions.Discouraged -- some functions, like set_time_limit() and ini_set(), are used to temporarily change PHP configuration values based on the script's needs (e.g., processing large datasets or performing long operations).
+if (!defined('ABSPATH')) die('No direct access allowed');
+
+/*
+	See class-commands.php for explanation about how these classes work.
+*/
+
+if (!class_exists('AhoiBackups_Commands')) ahoi_try_include_file('includes/class-commands.php', 'require_once');
+
+/**
+ * An extension, because commands available via wp-admin are a super-set of those which are available through all mechanisms
+ */
+class AhoiBackups_WPAdmin_Commands extends AhoiBackups_Commands {
+
+	private $_uc_helper;
+
+	private $_ahoibackups_admin;
+
+	private $_ahoibackups;
+
+	/**
+	 * Constructor
+	 *
+	 * @param string $uc_helper The 'helper' needs to provide the method _ahoibackups_background_operation_started
+	 */
+	public function __construct($uc_helper) {
+		$this->_uc_helper = $uc_helper;
+		global $ahoibackups_admin, $ahoibackups;
+		$this->_ahoibackups_admin = $ahoibackups_admin;
+		$this->_ahoibackups = $ahoibackups;
+		parent::__construct($uc_helper);
+	}
+	
+	/**
+	 * Get the saved settings, for exporting them
+	 *
+	 * @return Array
+	 */
+	public function export_settings() {
+		$settings = array();
+		// These describe the state of this site, and are not settings
+		$state_keys = array('updraft_lastmessage', 'updraft_combine_jobs_around', 'updraft_last_backup', 'updraft_dismiss_admin_warning_litespeed', 'updraft_dismiss_admin_warning_pclzip', 'updraftplus_version');
+		foreach (array_diff($this->_ahoibackups->get_settings_keys(), $state_keys) as $key) {
+			$value = AhoiBackups_Options::get_ahoi_option($key, null);
+			if (null !== $value) $settings[$key] = $value;
+		}
+		// The connection belongs to this site
+		if (!empty($settings['updraft_googledrive']['settings']) && is_array($settings['updraft_googledrive']['settings'])) {
+			foreach ($settings['updraft_googledrive']['settings'] as $instance_id => $options) {
+				$settings['updraft_googledrive']['settings'][$instance_id] = array_intersect_key((array) $options, array_flip(array('clientid', 'secret', 'folder')));
+			}
+		}
+		return $settings;
+	}
+
+	/**
+	 * Forces a resumption of a backup where the resumption is overdue (so apparently cron is not working)
+	 *
+	 * @param Array $info - keys 'job_id' and 'resumption'
+	 *
+	 * @return Array - if there is an error. Otherwise, dies.
+	 */
+	public function forcescheduledresumption($info) {
+	
+		// Casting $resumption to int is absolutely necessary, as the WP cron system uses a hashed serialisation of the parameters for identifying jobs. Different type => different hash => does not match
+		$resumption = (int) $info['resumption'];
+		$job_id = $info['job_id'];
+		$get_cron = $this->_ahoibackups_admin->get_cron($job_id);
+		if (!is_array($get_cron)) {
+			return array('r' => false);
+		} else {
+			$this->_ahoibackups->log("Forcing resumption: job id=$job_id, resumption=$resumption");
+			wp_clear_scheduled_hook('updraft_backup_resume', array($resumption, $job_id));
+			$this->_ahoibackups->close_browser_connection(json_encode(array('r' => true)));
+			$this->_ahoibackups->jobdata_set_from_array($get_cron[1]);
+			$this->_ahoibackups->backup_resume($resumption, $job_id);
+			// We don't want to return. The close_browser_connection call already returned a result.
+			die;
+		}
+	}
+	
+	public function restore_alldownloaded($params) {
+
+		$backups = AhoiBackups_Backup_History::get_history();
+		$ahoi_dir = $this->_ahoibackups->backups_dir_location();
+
+		$timestamp = (int) $params['timestamp'];
+		if (!isset($backups[$timestamp])) {
+			return array('m' => '', 'w' => '', 'e' => __('No such backup set exists', 'ahoibackups'));
+		}
+
+		$mess = array();
+		parse_str(stripslashes($params['restoreopts']), $res);
+
+		if (isset($res['ahoi_restore'])) {
+
+			$error_levels = version_compare(PHP_VERSION, '8.4.0', '>=') ? E_ALL : E_ALL & ~E_STRICT;
+			set_error_handler(array($this->_ahoibackups_admin, 'get_php_errors'), $error_levels);
+
+			$elements = array_flip($res['ahoi_restore']);
+
+			$warn = array();
+			$err = array();
+
+			if (function_exists('set_time_limit')) @set_time_limit(AHOIBACKUPS_SET_TIME_LIMIT);// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Silenced to suppress errors that may arise because of the function.
+			$max_execution_time = (int) @ini_get('max_execution_time');// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Silenced to suppress errors that may arise because of the function.
+
+			if ($max_execution_time>0 && $max_execution_time<61) {
+				/* translators: %s: Maximum execution time in seconds */
+				$warn[] = sprintf(__('The PHP setup on this webserver allows only %s seconds for PHP to run, and does not allow this limit to be raised.', 'ahoibackups'), $max_execution_time).' '.
+				__('If you have a lot of data to import, and if the restore operation times out, then you will need to ask your web hosting company for ways to raise this limit (or attempt the restoration piece-by-piece).', 'ahoibackups');
+			}
+
+			if (isset($backups[$timestamp]['native']) && false == $backups[$timestamp]['native']) {
+				$warn[] = __('This backup set was not known by Ahoi Backups to be created by the current WordPress installation, but was either found in remote storage, or was sent from a remote site.', 'ahoibackups').' '.__('You should make sure that this really is a backup set intended for use on this website, before you restore (rather than a backup set of an unrelated website).', 'ahoibackups');
+			}
+
+			if (isset($elements['db'])) {
+				
+				// Analyse the header of the database file + display results
+				list ($mess2, $warn2, $err2, $info) = $this->_ahoibackups->analyse_db_file($timestamp, $res);
+				$mess = array_merge($mess, $mess2);
+				$warn = array_merge($warn, $warn2);
+				$err = array_merge($err, $err2);
+				foreach ($backups[$timestamp] as $bid => $bval) {
+					if ('db' != $bid && 'db' == substr($bid, 0, 2) && '-size' != substr($bid, -5, 5)) {
+						$warn[] = __('Only the WordPress database can be restored; you will need to deal with the external database manually.', 'ahoibackups');
+						break;
+					}
+				}
+			}
+
+			$backupable_entities = $this->_ahoibackups->get_backupable_file_entities(true, true);
+			$backupable_plus_db = $backupable_entities;
+			$backupable_plus_db['db'] = array('path' => 'path-unused', 'description' => __('Database', 'ahoibackups'));
+
+			if (!empty($backups[$timestamp]['meta_foreign'])) {
+				$foreign_known = apply_filters('ahoibackups_accept_archivename', array());
+				if (!is_array($foreign_known) || empty($foreign_known[$backups[$timestamp]['meta_foreign']])) {
+					/* translators: %s: Backup source information */
+					$err[] = sprintf(__('Backup created by unknown source (%s) - cannot be restored.', 'ahoibackups'), esc_html($backups[$timestamp]['meta_foreign']));
+				} else {
+					// For some reason, on PHP 5.5 passing by reference in a single array stopped working with apply_filters_ref_array (though not with do_action_ref_array).
+					$backupable_plus_db = apply_filters_ref_array("ahoibackups_importforeign_backupable_plus_db", array($backupable_plus_db, array($foreign_known[$backups[$timestamp]['meta_foreign']], &$mess, &$warn, &$err)));
+				}
+			}
+
+			foreach ($backupable_plus_db as $type => $entity_info) {
+				if (!isset($elements[$type]) || (isset($entity_info['restorable']) && !$entity_info['restorable'])) continue;
+				$whatwegot = $backups[$timestamp][$type];
+				if (is_string($whatwegot)) $whatwegot = array($whatwegot);
+				$expected_index = 0;
+				$missing = '';
+				ksort($whatwegot);
+				$outof = false;
+				foreach ($whatwegot as $index => $file) {
+					if (preg_match('/\d+of(\d+)\.zip/', $file, $omatch)) {
+						$outof = max($omatch[1], 1);
+					}
+					while ($expected_index < $index) {
+						$missing .= ('' == $missing) ? (1+$expected_index) : ",".(1+$expected_index);
+						$expected_index++;
+					}
+					if (!file_exists($ahoi_dir.'/'.$file)) {
+						/* translators: %s: File path */
+						$err[] = sprintf(__('File not found (you need to upload it): %s', 'ahoibackups'), esc_html($ahoi_dir.'/'.$file));
+					} elseif (filesize($ahoi_dir.'/'.$file) == 0) {
+						/* translators: %s: File name */
+						$err[] = sprintf(__('File was found, but is zero-sized (you need to re-upload it): %s', 'ahoibackups'), esc_html($file));
+					} else {
+						$itext = (0 == $index) ? '' : $index;
+						if (!empty($backups[$timestamp][$type.$itext.'-size']) && filesize($ahoi_dir.'/'.$file) != $backups[$timestamp][$type.$itext.'-size']) {
+							if (empty($warn['doublecompressfixed'])) {
+								/* translators: 1: File name, 2: Actual file size, 3: Expected file size */
+								$warn[] = sprintf(__('File (%1$s) was found, but has a different size (%2$s) from what was expected (%3$s) - it may be corrupt.', 'ahoibackups'), esc_html($file), filesize($ahoi_dir.'/'.$file), esc_html($backups[$timestamp][$type.$itext.'-size']));
+							}
+						}
+						do_action_ref_array("ahoibackups_checkzip_$type", array($ahoi_dir.'/'.$file, &$mess, &$warn, &$err));
+					}
+					$expected_index++;
+				}
+				do_action_ref_array("ahoibackups_checkzip_end_$type", array(&$mess, &$warn, &$err));
+				// Detect missing archives where they are missing from the end of the set
+				if ($outof>0 && $expected_index < $outof) {
+					for ($j = $expected_index; $j<$outof; $j++) {
+						$missing .= ('' == $missing) ? (1+$j) : ",".(1+$j);
+					}
+				}
+				if ('' != $missing) {
+					/* translators: %s: List of missing archives with description */
+					$warn[] = sprintf(__("This multi-archive backup set appears to have the following archives missing: %s", 'ahoibackups'), $missing.' ('.$entity_info['description'].')');
+				}
+			}
+
+			// Check this backup set has a incremental_sets array e.g may have been created before this array was introduced
+			if (isset($backups[$timestamp]['incremental_sets'])) {
+				if (isset($elements['db']) && 1 === count($elements)) {
+					// Don't show the incremental dropdown if the user only selects 'database'
+				} else {
+					$incremental_sets = array_keys($backups[$timestamp]['incremental_sets']);
+					// Check if there are more than one timestamp in the incremental set
+					if (1 < count($incremental_sets)) {
+						$incremental_select_html = '<div class="ahoi-notice ahoi-restore-option"><label>'.__('This backup set contains incremental backups of your files; please select the time you wish to restore your files to', 'ahoibackups').': </label>';
+						$incremental_select_html .= '<select name="ahoi_incremental_restore_point" id="ahoi_incremental_restore_point">';
+						$incremental_sets = array_reverse($incremental_sets);
+						$first_timestamp = $incremental_sets[0];
+						
+						foreach ($incremental_sets as $set_timestamp) {
+							$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $set_timestamp), 'M d, Y G:i');
+							$esc_pretty_date = esc_attr($pretty_date);
+							$incremental_select_html .= '<option value="'.$set_timestamp.'" '.selected($set_timestamp, $first_timestamp, false).'>'.$esc_pretty_date.'</option>';
+						}
+
+						$incremental_select_html .= '</select>';
+						$incremental_select_html .= '</div>';
+						$info['addui'] = empty($info['addui']) ? $incremental_select_html : $info['addui'].'<br>'.$incremental_select_html;
+					}
+				}
+			}
+
+			if (0 == count($err) && 0 == count($warn)) {
+				$mess_first = __('The backup archive files have been successfully processed.', 'ahoibackups').' '.__('Now press Restore to proceed.', 'ahoibackups');
+			} elseif (0 == count($err)) {
+				$mess_first = __('The backup archive files have been processed, but with some warnings.', 'ahoibackups').' '.__('If all is well, then press Restore to proceed.', 'ahoibackups').' '.__('Otherwise, cancel and correct any problems first.', 'ahoibackups');
+			} else {
+				$mess_first = __('The backup archive files have been processed, but with some errors.', 'ahoibackups').' '.__('You will need to cancel and correct any problems before retrying.', 'ahoibackups');
+			}
+
+			if (count($this->_ahoibackups_admin->logged) >0) {
+				foreach ($this->_ahoibackups_admin->logged as $lwarn) $warn[] = $lwarn;
+			}
+			restore_error_handler();
+
+			// Get the info if it hasn't already come from the DB scan
+			if (!isset($info) || !is_array($info)) $info = array();
+
+			// Not all characters can be json-encoded, and we don't need this potentially-arbitrary user-supplied info.
+			unset($info['label']);
+
+			if (!isset($info['created_by_version']) && !empty($backups[$timestamp]['created_by_version'])) $info['created_by_version'] = $backups[$timestamp]['created_by_version'];
+
+			if (!isset($info['multisite']) && !empty($backups[$timestamp]['is_multisite'])) $info['multisite'] = $backups[$timestamp]['is_multisite'];
+			
+			do_action_ref_array('ahoibackups_restore_all_downloaded_postscan', array($backups, $timestamp, $elements, &$info, &$mess, &$warn, &$err));
+
+			if (0 == count($err) && 0 == count($warn)) {
+				$mess_first = __('The backup archive files have been successfully processed.', 'ahoibackups').' '.__('Now press Restore again to proceed.', 'ahoibackups');
+			} elseif (0 == count($err)) {
+				$mess_first = __('The backup archive files have been processed, but with some warnings.', 'ahoibackups').' '.__('If all is well, then now press Restore again to proceed.', 'ahoibackups').' '.__('Otherwise, cancel and correct any problems first.', 'ahoibackups');
+			} else {
+				$mess_first = __('The backup archive files have been processed, but with some errors.', 'ahoibackups').' '.__('You will need to cancel and correct any problems before retrying.', 'ahoibackups');
+			}
+
+			$warn_result = '';
+			foreach ($warn as $warning) {
+				if (!$warn_result) $warn_result = '<ul id="ahoi_restore_warnings">';
+				$warn_result .= '<li>'.$warning.'</li>';
+			}
+			if ($warn_result) $warn_result .= '</ul>';
+			
+			return array('m' => '<p>'.$mess_first.'</p>'.implode('<br>', $mess), 'w' => $warn_result, 'e' => implode('<br>', $err), 'i' => json_encode($info));
+		}
+	
+	}
+	
+	/**
+	 * The purpose of this is to detect brokenness caused by extra line feeds in plugins/themes - before it breaks other AJAX operations and leads to support requests
+	 *
+	 * @return string
+	 */
+	public function ping() {
+		return 'pong';
+	}
+	
+	public function rawbackuphistory() {
+		// This is used for iframe source; hence, returns a string
+		$show_raw_data = $this->_ahoibackups_admin->show_raw_backups();
+		return $show_raw_data['html'];
+	}
+	
+	/**
+	 * Returns a string, as it is directly fetched as the source of an iframe
+	 *
+	 * @return String - returns the resulting HTML
+	 */
+	public function phpinfo() {
+	
+		ob_start();
+	
+		if (function_exists('phpinfo')) phpinfo(INFO_ALL ^ (INFO_CREDITS | INFO_LICENSE)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_phpinfo -- we call the phpinfo() function to display PHP information in the advanced tools.
+
+		echo '<h3 id="ahoi-debuginfo-constants">'.esc_html__('Constants', 'ahoibackups').'</h3>';
+		$opts = @get_defined_constants();// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Silenced to suppress errors that may arise because of the function.
+		ksort($opts);
+		echo '<table><thead></thead><tbody>';
+		foreach ($opts as $key => $opt) {
+			// Administrators can already read these in other ways, but we err on the side of caution
+			if (is_string($opt) && false !== stripos($opt, 'api_key')) $opt = '***';
+			// The NAN constant triggers a "value was coerced to string" warning when passed to print_r() on PHP 8.5+, so non-finite floats are formatted explicitly here.
+			if (is_float($opt) && !is_finite($opt)) {
+				$opt_string = is_nan($opt) ? 'NAN' : ($opt > 0 ? 'INF' : '-INF');
+			} else {
+				$opt_string = print_r($opt, true);
+			}
+			echo '<tr><td>'.esc_html($key).'</td><td>'.esc_html($opt_string).'</td>';
+		}
+		echo '</tbody></table>';
+		
+		$ret = ob_get_contents();
+		ob_end_clean();
+
+		return $ret;
+
+	}
+	
+	/**
+	 * Return messages if there are more than 4 overdue cron jobs
+	 *
+	 * @return Array - the messages are stored in an associative array and are indexed with key 'm'
+	 */
+	public function check_overdue_crons() {
+		$messages = array();
+		$how_many_overdue = $this->_ahoibackups_admin->howmany_overdue_crons();
+		if ($how_many_overdue >= 4) {
+			$messages['m'] = array();
+			$messages['m'][] = $this->_ahoibackups_admin->show_admin_warning_overdue_crons($how_many_overdue);
+			if (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON && (!defined('AHOIBACKUPS_DISABLE_WP_CRON_NOTICE') || !AHOIBACKUPS_DISABLE_WP_CRON_NOTICE)) $messages['m'][] = $this->_ahoibackups_admin->show_admin_warning_disabledcron();
+		}
+		return $messages;
+	}
+	
+	public function whichdownloadsneeded($params) {
+		// The purpose of this is to look at the list of indicated downloads, and indicate which are not already fully downloaded. i.e. Which need further action.
+		$send_back = array();
+		$backup = AhoiBackups_Backup_History::get_history($params['timestamp']);
+		$ahoi_dir = $this->_ahoibackups->backups_dir_location();
+		$backupable_entities = $this->_ahoibackups->get_backupable_file_entities();
+
+		if (empty($backup)) return array('result' => 'asyouwere');
+
+		foreach ($params['downloads'] as $i => $download) {
+			if (is_array($download) && 2 == count($download) && isset($download[0]) && isset($download[1])) {
+				$entity = $download[0];
+				if (('db' == $entity || isset($backupable_entities[$entity])) && isset($backup[$entity])) {
+					$indexes = explode(',', $download[1]);
+					$retain_string = '';
+					foreach ($indexes as $index) {
+						$retain = true; // default
+						$findex = (0 == $index) ? '' : (string) $index;
+						$files = $backup[$entity];
+						if (!is_array($files)) $files = array($files);
+						$size_key = $entity.$findex.'-size';
+						if (isset($files[$index]) && isset($backup[$size_key])) {
+							$file = $ahoi_dir.'/'.$files[$index];
+							if (file_exists($file) && filesize($file) >= $backup[$size_key]) {
+								$retain = false;
+							}
+						}
+						if ($retain) {
+							$retain_string .= ('' === $retain_string) ? $index : ','.$index;
+							$send_back[$i][0] = $entity;
+							$send_back[$i][1] = $retain_string;
+						}
+					}
+				} else {
+					$send_back[$i][0] = $entity;
+					$send_back[$i][1] = $download[$i][1];
+				}
+			} else {
+				// Format not understood. Just send it back as-is.
+				$send_back[$i] = $download[$i];
+			}
+		}
+		// Finally, renumber the keys (to usual PHP style - 0, 1, ...). Otherwise, in order to preserve the indexes, json_encode() will create an object instead of an array in the case where $send_back only has one element (and is indexed with an index > 0)
+		$send_back = array_values($send_back);
+		return array('downloads' => $send_back);
+	}
+
+	/**
+	 * This is an handler function that checks what entity has been specified in the $params and calls the required method
+	 *
+	 * @param  [array] $params this is an array of parameters sent via ajax it can include various things depending on what has called this method, this method only cares about the entity parameter which is used to call the correct method and return tree nodes based on that
+	 * @return [array] returns an array of jstree nodes
+	 */
+	public function get_jstree_directory_nodes($params) {
+
+		if ('filebrowser' == $params['entity']) {
+			$node_array = $this->_ahoi_jstree_directory($params);
+		} elseif ('zipbrowser' == $params['entity']) {
+			$node_array = $this->_ahoi_jstree_zip($params);
+		} else {
+			$node_array = apply_filters('ahoibackups_jstree_'.$params['entity'], array(), $params);
+		}
+		return empty($node_array['error']) ? array('nodes' => $node_array) : $node_array;
+	}
+
+	/**
+	 * This creates an array of nodes, built from either ABSPATH or the given directory ready to be returned to the jstree object.
+	 *
+	 * @param  [array] $params this is an array of parameters sent via ajax it can include the following:
+	 * node - this is a jstree node object containing information about the selected node
+	 * path - this is a path if provided this will be used to build the tree otherwise ABSPATH is used
+	 * drop_directory - this is a boolean that if set to true will drop one directory level off the path this is used so that you can move above the current root directory
+	 * @return [array] returns an array of jstree nodes
+	 */
+	private function _ahoi_jstree_directory($params) {
+		$node_array = array();
+
+		// # is the root node if it's the root node then this is the first call so create a parent node otherwise it's a child node and we should get the path from the node id
+		if ('#' == $params['node']['id']) {
+			$path = ABSPATH;
+			
+			if (!empty($params['path']) && is_dir($params['path']) && is_readable($params['path'])) $path = $params['path'];
+			$one_dir_up = dirname($path);
+
+			if (!empty($params['drop_directory']) && true == $params['drop_directory'] && is_readable($one_dir_up)) $path = $one_dir_up;
+			if (empty($params['skip_root_node'])) {
+				$node_array[] = array(
+					'text' => basename($path),
+					'children' => true,
+					'id' => $path,
+					'icon' => 'jstree-folder',
+					'state' => array(
+						'opened' => true
+					)
+				);
+			}
+		} else {
+			$path = $params['node']['id'];
+		}
+
+		$page = empty($params['page']) ? '' : $params['page'];
+
+		if ($dh = opendir($path)) {
+			$path = rtrim($path, DIRECTORY_SEPARATOR);
+
+			$skip_paths = array(".", "..");
+
+			while (($value = readdir($dh)) !== false) {
+				if (!in_array($value, $skip_paths)) {
+					if (is_dir($path . DIRECTORY_SEPARATOR . $value)) {
+						$node_array[] = array(
+							'text' => $value,
+							'children' => true,
+							'id' => AhoiBackups_Manipulation_Functions::wp_normalize_path($path . DIRECTORY_SEPARATOR . $value),
+							'icon' => 'jstree-folder'
+						);
+					} elseif (empty($params['directories_only']) && 'restore' != $page && is_file($path . DIRECTORY_SEPARATOR . $value)) {
+						$node_array[] = array(
+							'text' => $value,
+							'children' => false,
+							'id' => AhoiBackups_Manipulation_Functions::wp_normalize_path($path . DIRECTORY_SEPARATOR . $value),
+							'type' => 'file',
+							'icon' => 'jstree-file'
+						);
+					}
+				}
+			}
+		} else {
+			/* translators: %s: Directory path */
+			$node_array['error'] = sprintf(__('Failed to open directory: %s.', 'ahoibackups'), $path).' '.
+			__('This is normally caused by file permissions.', 'ahoibackups');
+		}
+
+		return $node_array;
+	}
+
+	/**
+	 * This creates an array of nodes, built from a unzipped zip file structure.
+	 *
+	 * @param  [array] $params this is an array of parameters sent via ajax it can include the following:
+	 * node - this is a jstree node object containing information about the selected node
+	 * timestamp - this is the backup timestamp and is used to get the backup archive
+	 * type - this is the type of backup and is used to get the backup archive
+	 * findex - this is the index used to get the correct backup archive if theres more than one of a single archive type
+	 * @return [array] returns an array of jstree nodes
+	 */
+	private function _ahoi_jstree_zip($params) {
+		
+		$ahoibackups = $this->_ahoibackups;
+
+		$node_array = array();
+
+		$zip_object = $ahoibackups->get_zip_object_name();
+
+		// Retrieve the information from our backup history
+		$backup_history = AhoiBackups_Backup_History::get_history();
+
+		if (!isset($backup_history[$params['timestamp']][$params['type']])) {
+			return array('error' => __('Backup set not found', 'ahoibackups'));
+		}
+		
+		// Base name
+		$file = $backup_history[$params['timestamp']][$params['type']];
+
+		// Get date in human readable form
+		$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $params['timestamp']), 'M d, Y G:i');
+
+		$backupable_entities = $ahoibackups->get_backupable_file_entities(true, true);
+		
+		// Check the file type and set the name in a more friendly way
+		$archive_name = isset($backupable_entities[$params['type']]['description']) ? $backupable_entities[$params['type']]['description'] : $params['type'];
+
+		if (substr($params['type'], 0, 2) === 'db') $archive_name = __('Extra database', 'ahoibackups') . ' ' . substr($params['type'], 3, 1);
+		if ('db' == $params['type']) $archive_name = __('Database', 'ahoibackups');
+		if ('more' == $params['type']) $archive_name = $backupable_entities[$params['type']]['shortdescription'];
+		if ('wpcore' == $params['type']) $archive_name = __('WordPress Core', 'ahoibackups');
+
+		$archive_set = ($params['findex'] + 1) . '/' . sizeof($file);
+
+		if ('1/1' == $archive_set) $archive_set = '';
+
+		$parent_name = $archive_name . ' ' . __('archive', 'ahoibackups') . ' ' . $archive_set . ' ' . $pretty_date;
+
+		// Deal with multi-archive sets
+		if (is_array($file)) $file = $file[$params['findex']];
+
+		// Where it should end up being downloaded to
+		$fullpath = $ahoibackups->backups_dir_location().'/'.$file;
+
+		if (file_exists($fullpath) && is_readable($fullpath) && filesize($fullpath)>0) {
+
+			$node_array[] = array(
+				'text' => $parent_name,
+				'parent' => '#',
+				'id' => $parent_name,
+				'icon' => 'jstree-folder',
+				'state' => array('opened' => true),
+				'li_attr' => array('path' => $parent_name)
+			);
+
+			$zip = new $zip_object;
+			
+			$zip_opened = $zip->open($fullpath);
+
+			if (true !== $zip_opened) {
+				return array('error' => 'Ahoi Backups: opening zip (' . $fullpath . '): failed to open this zip file (object='.$zip_object.', code: '.$zip_opened.')');
+			} else {
+			
+				$numfiles = $zip->numFiles;
+
+				if (false === $numfiles) return array('error' => 'Ahoi Backups: reading zip: '.$zip->last_error);
+					
+				for ($i=0; $i < $numfiles; $i++) {
+					$si = $zip->statIndex($i);
+
+					// Fix for windows being unable to build jstree due to different directory separators being used
+					$si['name'] = str_replace("/", DIRECTORY_SEPARATOR, $si['name']);
+
+					// if it's a dot then we don't want to append this as it will break the ids and the tree structure
+					if ('.' == dirname($si['name'])) {
+						$node_id = $parent_name;
+					} else {
+						$node_id = $parent_name . DIRECTORY_SEPARATOR . dirname($si['name']) . DIRECTORY_SEPARATOR;
+					}
+
+					$extension = substr(strrchr($si['name'], "."), 1);
+					
+					if (0 == $si['size'] && empty($extension)) {
+						$node_array[] = array(
+							'text' => basename($si['name']),
+							'parent' => $node_id,
+							'id' => $parent_name . DIRECTORY_SEPARATOR . $si['name'],
+							'icon' => 'jstree-folder',
+							'li_attr' => array(
+								'path' => $parent_name . DIRECTORY_SEPARATOR . $si['name']
+							)
+						);
+					} else {
+						$node_array[] = array(
+							'text' => basename($si['name']),
+							'parent' => $node_id,
+							'id' => $parent_name . DIRECTORY_SEPARATOR . $si['name'],
+							'type' => 'file',
+							'icon' => 'jstree-file',
+							'li_attr' => array(
+								'path' => $parent_name . DIRECTORY_SEPARATOR . $si['name'],
+								'size' => AhoiBackups_Manipulation_Functions::convert_numeric_size_to_text($si['size'])
+							)
+						);
+					}
+				}
+
+				// check if this is an upload archive if it is add a 'uploads' folder so that the children can attach to it
+				if ('uploads' == $params['type']) $node_array[] = array(
+					'text' => 'uploads',
+					'parent' => $parent_name,
+					'id' => $parent_name . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR,
+					'icon' => 'jstree-folder',
+					'li_attr' => array(
+						'path' => $parent_name . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR
+					)
+				);
+
+				@$zip->close();// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Silenced to suppress errors that may arise because of the method.
+			}
+		}
+
+		return $node_array;
+	}
+	
+	/**
+	 * When character set and collate both are unsupported at restoration time and if user change anyone substitution dropdown from both, Other substitution select box value should be change respectively. To achieve this functionality, Ajax calls comes here.
+	 *
+	 * @param  Array $params this is an array of parameters sent via ajax it can include the following:
+	 * collate_change_on_charset_selection_data - It is data in serialize form which is need for choose other dropdown option value. It contains below elements data:
+	 * 	db_supported_collations - All collations supported by current database. This is result of 'SHOW COLLATION' query
+	 * 	db_unsupported_collate_unique - Unsupported collates unique array
+	 * 	db_collates_found - All collates found in database backup file
+	 * event_source_elem - Dropdown elemtn id which trigger the ajax request
+	 * ahoi_restorer_charset - Charset dropdown selected value option
+	 * ahoi_restorer_collate - Collate dropdown selected value option
+	 *
+	 * @return array - $action_data which contains following data:
+	 * is_action_required - 1 or 0 Whether or not change other dropdown value
+	 * elem_id - Dropdown element id which value need to change. The other dropdown element id
+	 * elem_val - Dropdown element value which should be selected for other drodown
+	 */
+	public function collate_change_on_charset_selection($params) {
+		$collate_change_on_charset_selection_data = json_decode(AhoiBackups_Manipulation_Functions::wp_unslash($params['collate_change_on_charset_selection_data']), true);
+		$ahoi_restorer_collate = $params['ahoi_restorer_collate'];
+		$ahoi_restorer_charset = $params['ahoi_restorer_charset'];
+
+		$db_supported_collations = $collate_change_on_charset_selection_data['db_supported_collations'];
+		$db_unsupported_collate_unique = $collate_change_on_charset_selection_data['db_unsupported_collate_unique'];
+		$db_collates_found = $collate_change_on_charset_selection_data['db_collates_found'];
+
+		$action_data = array(
+			'is_action_required' => 0,
+		);
+		// No need to change other dropdown value
+		if (isset($db_supported_collations[$ahoi_restorer_collate]->Charset) && $ahoi_restorer_charset == $db_supported_collations[$ahoi_restorer_collate]->Charset) {
+			return $action_data;
+		}
+		$similar_type_collate = $this->_ahoibackups->get_similar_collate_related_to_charset($db_supported_collations, $db_unsupported_collate_unique, $ahoi_restorer_charset);
+		if (empty($similar_type_collate)) {
+			$similar_type_collate = $this->_ahoibackups->get_similar_collate_based_on_ocuurence_count($db_collates_found, $db_supported_collations, $ahoi_restorer_collate);
+		}
+		// Default collation for changed character set
+		if (empty($similar_type_collate)) {
+			$charset_row = $GLOBALS['wpdb']->get_row($GLOBALS['wpdb']->prepare("SHOW CHARACTER SET LIKE '%s'", $ahoi_restorer_charset));
+			if (null !== $charset_row && !empty($charset_row->{'Default collation'})) {
+				$similar_type_collate = $charset_row->{'Default collation'};
+			}
+		}
+		if (empty($similar_type_collate)) {
+			foreach ($db_supported_collations as $db_supported_collation => $db_supported_collation_info) {
+				if (isset($db_supported_collation_info->Charset) && $ahoi_restorer_charset == $db_supported_collation_info->Charset) {
+					$similar_type_collate = $db_supported_collation;
+					break;
+				}
+			}
+		}
+		if (!empty($similar_type_collate)) {
+			$action_data['is_action_required'] = 1;
+			$action_data['similar_type_collate'] = $similar_type_collate;
+		}
+		return $action_data;
+	}
+
+	/**
+	 * Return the database information
+	 *
+	 * @param bool $raw_data_only If true, returns array of data; if false, returns HTML
+	 * @return array If $raw_data_only is true, returns array with 'tables' and 'size'. If false, returns array with 'size' and 'html'
+	 */
+	public function db_size($raw_data_only = false) {
+		global $wpdb;
+		
+		$db_table_res = $wpdb->get_results('SHOW TABLE STATUS', ARRAY_A);
+		$db_table_size = 0;
+		$db_size_info = array();
+
+		if ($wpdb->num_rows > 0) {
+			$key_field_name = AhoiBackups_Manipulation_Functions::backquote('Key');
+			
+			foreach ($db_table_res as $row) {
+				$rows_count = false;
+				if (false === $rows_count) {
+					// If not found, try search primary key first
+					$table_name = AhoiBackups_Manipulation_Functions::backquote($row['Name']);
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $table_name and $key_field_name are SQL identifiers; identifiers cannot be parameterized with $wpdb->prepare(), $table_name and $key_field_name are safe.
+					$primary_key = $wpdb->get_row($wpdb->prepare("SHOW COLUMNS FROM $table_name WHERE $key_field_name = %s", 'PRI'), ARRAY_A);
+					if ($primary_key) {
+						// Count rows by primary key
+						$primary_key_field = AhoiBackups_Manipulation_Functions::backquote($primary_key['Field']);
+						// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $table_name and $primary_key_field are SQL identifiers; identifiers cannot be parameterized with $wpdb->prepare(), $table_name and $primary_key_field are safe.
+						$rows_count = $wpdb->get_var("SELECT COUNT($primary_key_field) FROM ".$table_name);
+					}
+
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $table_name is SQL identifiers; identifiers cannot be parameterized with $wpdb->prepare(), $table_name is are safe.
+					if (is_null($rows_count) || false === $rows_count) $rows_count = $wpdb->get_var("SELECT COUNT(*) FROM ".$table_name);
+				}
+
+				$data_length = isset($row['Data_length']) ? (int) $row['Data_length'] : 0;
+				$index_length = isset($row['Index_length']) ? (int) $row['Index_length'] : 0;
+
+				$db_size_info[] = array(
+					'name' => $row['Name'],
+					'records' => $rows_count,
+					'data_length' => $data_length,
+					'index_length' => $index_length,
+					'type' => $row['Engine']
+				);
+
+				$db_table_size += $data_length + $index_length;
+			}
+		}
+
+		$total_size_formatted = size_format((int) $db_table_size, 2);
+
+		// Return raw data if requested
+		if ($raw_data_only) {
+			return array(
+				'tables' => $db_size_info,
+				'size' => $total_size_formatted
+			);
+		}
+
+		// Otherwise, construct HTML from the collected data
+		$db_table_html = '';
+		foreach ($db_size_info as $table_info) {
+			$db_table_html .= '<tr>';
+			$db_table_html .= sprintf('<td>%s</td>', esc_html($table_info['name']));
+			$db_table_html .= sprintf('<td>%s</td>', esc_html($table_info['records']));
+			$db_table_html .= sprintf('<td>%s</td>', esc_html(size_format($table_info['data_length'], 2)));
+			$db_table_html .= sprintf('<td>%s</td>', esc_html(size_format($table_info['index_length'], 2)));
+			$db_table_html .= sprintf('<td>%s</td>', esc_html($table_info['type']));
+			$db_table_html .= '</tr>';
+		}
+
+		return array(
+			'size' => $total_size_formatted,
+			'html' => $db_table_html
+		);
+	}
+
+	/**
+	 * Retrieves the scheduled Ahoi Backups cron events.
+	 *
+	 * This function fetches all cron events and filters those related to Ahoi Backups.
+	 * It then formats the schedule information, calculates the time difference,
+	 * and returns a structured array of cron details.
+	 *
+	 * @return array[] An array of cron event details, where each event contains:
+	 *                - `overdue` (int): Whether the event is overdue (1) or not (0).
+	 *                - `hook` (string): The name of the cron hook.
+	 *                - `name` (string): The display name of the schedule.
+	 *                - `time` (string): The formatted execution time.
+	 *                - `interval` (string): The time remaining or overdue duration.
+	 */
+	public function get_cron_events() {
+		$data = array();
+
+		$schedules = wp_get_schedules();
+		$cron = _get_cron_array();
+
+		$date_format = get_option('date_format');
+		$time_format = get_option('time_format');
+
+		// Loop through the cron schedules
+		foreach ($cron as $timestamp => $cron_hooks) {
+			foreach ($cron_hooks as $hook => $events) {
+				if (!preg_match('/^(updraft_backup(_database|_resume)?|updraftplus_clean_temporary_files)$/', $hook)) continue;
+
+				sort($events);
+
+				$schedule = $events[0]['schedule'];
+				// wp_date() is available on WP 5.3+, it performs locale translation.
+				$formatted_date = function_exists('wp_date') ? wp_date($date_format. ' ' .$time_format, $timestamp) : get_date_from_gmt(gmdate('Y-m-d H:i:s', $timestamp), $date_format. ' ' .$time_format);
+
+				$difference = $timestamp - current_time('timestamp', true);
+				$difference_in_seconds = abs($difference);
+				$overdue = $difference < 0 ? 1 : 0;
+
+				$hours = floor($difference_in_seconds / 3600);
+				$minutes = floor(($difference_in_seconds % 3600) / 60);
+
+				if ($overdue) {
+					/* translators: 1: Number of hours, 2: Number of minutes */
+					$interval = sprintf(__('%1$d hours and %2$d minutes ago', 'ahoibackups'), $hours, $minutes);
+				} else {
+					/* translators: 1: Number of hours, 2: Number of minutes */
+					$interval = sprintf(__('%1$d hours and %2$d minutes', 'ahoibackups'), $hours, $minutes);
+				}
+
+				$data[] = array(
+					'overdue' => $overdue,
+					'hook' => $hook,
+					'name' => ($schedule && isset($schedules[$schedule])) ? $schedules[$schedule]['display'] : __('Once', 'ahoibackups'),
+					'time' => $formatted_date,
+					'interval' => $interval
+				);
+			}
+		}
+
+		return $data;
+	}
+}
