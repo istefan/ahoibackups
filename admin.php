@@ -193,11 +193,7 @@ class AhoiBackups_Admin {
 		// UNIX timestamp
 		$next_scheduled_backup = wp_next_scheduled('updraft_backup');
 		if ($next_scheduled_backup) {
-			// Convert to GMT
-			$next_scheduled_backup_gmt = gmdate('Y-m-d H:i:s', $next_scheduled_backup);
-			// Convert to blog time zone
-			$next_scheduled_backup = get_date_from_gmt($next_scheduled_backup_gmt, 'D, F j, Y H:i');
-			// $next_scheduled_backup = date_i18n('D, F j, Y H:i', $next_scheduled_backup);
+			$next_scheduled_backup = AhoiBackups::format_date($next_scheduled_backup, true);
 		} else {
 			$next_scheduled_backup = __('Nothing currently scheduled', 'ahoibackups');
 			$files_not_scheduled = true;
@@ -214,11 +210,7 @@ class AhoiBackups_Admin {
 			}
 		} else {
 			if ($next_scheduled_backup_database) {
-				// Convert to GMT
-				$next_scheduled_backup_database_gmt = gmdate('Y-m-d H:i:s', $next_scheduled_backup_database);
-				// Convert to blog time zone
-				$next_scheduled_backup_database = get_date_from_gmt($next_scheduled_backup_database_gmt, 'D, F j, Y H:i');
-				// $next_scheduled_backup_database = date_i18n('D, F j, Y H:i', $next_scheduled_backup_database);
+				$next_scheduled_backup_database = AhoiBackups::format_date($next_scheduled_backup_database, true);
 			} else {
 				$next_scheduled_backup_database = __('Nothing currently scheduled', 'ahoibackups');
 				$database_not_scheduled = true;
@@ -266,8 +258,7 @@ class AhoiBackups_Admin {
 		// UNIX timestamp
 		$next_scheduled_backup = wp_next_scheduled('updraft_backup');
 		if ($next_scheduled_backup) {
-			// Convert to blog time zone. wp_date() (WP 5.3+) also performs locale translation.
-			$next_scheduled_backup = function_exists('wp_date') ? wp_date('D, F j, Y H:i', $next_scheduled_backup) : get_date_from_gmt(gmdate('Y-m-d H:i:s', $next_scheduled_backup), 'D, F j, Y H:i');// phpcs:ignore wp_function_not_compatible_with_requires_wp -- False positive: we've already checked whether the 'wp_date()' function exists using 'function_exists()' before calling it.
+			$next_scheduled_backup = AhoiBackups::format_date($next_scheduled_backup, true);
 			$files_not_scheduled = false;
 		} else {
 			$next_scheduled_backup = __('Nothing currently scheduled', 'ahoibackups');
@@ -295,10 +286,7 @@ class AhoiBackups_Admin {
 		
 		$next_scheduled_backup_database = wp_next_scheduled('updraft_backup_database');
 		if ($next_scheduled_backup_database) {
-			// Convert to GMT
-			$next_scheduled_backup_database_gmt = gmdate('Y-m-d H:i:s', $next_scheduled_backup_database);
-			// Convert to blog time zone. wp_date() (WP 5.3+) also performs locale translation.
-			$next_scheduled_backup_database = function_exists('wp_date') ? wp_date('D, F j, Y H:i', $next_scheduled_backup_database) : get_date_from_gmt($next_scheduled_backup_database_gmt, 'D, F j, Y H:i');// phpcs:ignore wp_function_not_compatible_with_requires_wp -- False positive: we've already checked whether the 'wp_date()' function exists using 'function_exists()' before calling it.
+			$next_scheduled_backup_database = AhoiBackups::format_date($next_scheduled_backup_database, true);
 			$database_not_scheduled = false;
 		} else {
 			$next_scheduled_backup_database = __('Nothing currently scheduled', 'ahoibackups');
@@ -2171,8 +2159,7 @@ class AhoiBackups_Admin {
 		global $ahoibackups;
 		$ahoi_dir = $ahoibackups->backups_dir_location();
 		$backup_disabled = AhoiBackups_Filesystem_Functions::really_is_writable($ahoi_dir) ? '' : 'disabled="disabled"';
-		// wp_date() is WP 5.3+, but performs translation into the site locale
-		$current_time = function_exists('wp_date') ? wp_date('D, F j, Y H:i') : get_date_from_gmt(gmdate('Y-m-d H:i:s'), 'D, F j, Y H:i');
+		$current_time = AhoiBackups::format_date(time(), true);
 		$this->include_template('wp-admin/settings/take-backup.php', false, array(
 			'backup_disabled' => $backup_disabled,
 			'current_time' => $current_time,
@@ -2480,7 +2467,7 @@ class AhoiBackups_Admin {
 
 		$backupable_entities = $ahoibackups->get_backupable_file_entities(true, true);
 
-		$began_at = isset($jobdata['backup_time']) ? get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $jobdata['backup_time']), 'D, F j, Y H:i') : '?';
+		$began_at = isset($jobdata['backup_time']) ? AhoiBackups::format_date($jobdata['backup_time'], true) : '?';
 
 		$backup_label = !empty($jobdata['label']) ? $jobdata['label'] : '';
 
@@ -2874,10 +2861,9 @@ class AhoiBackups_Admin {
 
 		if ($ahoi_last_backup) {
 
-			// Convert to GMT, then to blog time
 			$backup_time = (int) $ahoi_last_backup['backup_time'];
 
-			$print_time = get_date_from_gmt(gmdate('Y-m-d H:i:s', $backup_time), 'D, F j, Y H:i');
+			$print_time = AhoiBackups::format_date($backup_time, true);
 
 			$last_backup_text = '<span class="'.($ahoi_last_backup['success'] ? 'ahoi-success' : 'ahoi-failure').'">'.$print_time.'</span>';
 
@@ -3096,7 +3082,7 @@ class AhoiBackups_Admin {
 
 		$backup = $backup_history[$key];
 
-		$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $key), 'M d, Y G:i');
+		$pretty_date = AhoiBackups::format_date($key);
 
 		$rawbackup = "<h2 title=\"$key\">$pretty_date</h2>";
 
@@ -3781,7 +3767,7 @@ class AhoiBackups_Admin {
 		usort($restore_components, array('AhoiBackups_Manipulation_Functions', 'sort_restoration_entities'));
 
 		$backupable_entities = $ahoibackups->get_backupable_file_entities(true, true);
-		$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $jobdata['backup_timestamp']), 'M d, Y G:i');
+		$pretty_date = AhoiBackups::format_date($jobdata['backup_timestamp']);
 
 		wp_enqueue_script('ahoi-admin-restore', AHOIBACKUPS_URL . '/js/ahoi-admin-restore.js', array(), $enqueue_version, false);
 
@@ -4481,7 +4467,7 @@ class AhoiBackups_Admin {
 			}
 		}
 
-		$response['ahoibackups']['time_now'] = get_date_from_gmt(gmdate('Y-m-d H:i:s'), 'D, F j, Y H:i');
+		$response['ahoibackups']['time_now'] = AhoiBackups::format_date(time(), true);
 
 		return $response;
 	}

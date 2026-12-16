@@ -1704,7 +1704,7 @@ class AhoiBackups {
 			$pfiles .= "<dl>";
 			foreach ($backup_history['incremental_sets'] as $timestamp => $backup) {
 				if (isset($backup[$entity])) {
-					$pfiles .= "<dt>".get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $timestamp), 'M d, Y G:i')."\n</dt>\n";
+					$pfiles .= "<dt>".self::format_date($timestamp)."\n</dt>\n";
 					foreach ($backup[$entity] as $ind => $file) {
 						$pfiles .= "<dd>".$this->get_entity_row($file, $history, $entity, $checksums, $jobdata, $ind)."\n</dd>\n";
 					}
@@ -5277,6 +5277,23 @@ class AhoiBackups {
 	 */
 	private function get_site_name() {
 		return preg_replace('/^www\./i', '', strtolower(parse_url(network_site_url(), PHP_URL_HOST)));
+	}
+
+	/**
+	 * Show a date in the language and the time zone of the site
+	 *
+	 * @param Integer $timestamp
+	 * @param Boolean $long - whether to include the name of the day, and the full name of the month
+	 *
+	 * @return String
+	 */
+	public static function format_date($timestamp, $long = false) {
+		$format = $long
+			/* translators: Date format with the name of the day, see https://www.php.net/manual/datetime.format.php */
+			? __('D, F j, Y H:i', 'ahoibackups')
+			/* translators: Short date format, see https://www.php.net/manual/datetime.format.php */
+			: __('M d, Y G:i', 'ahoibackups');
+		return wp_date($format, (int) $timestamp);
 	}
 
 	/**

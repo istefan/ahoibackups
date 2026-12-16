@@ -28,7 +28,21 @@ The owner writes in Romanian; answer in Romanian. Everything inside the plugin i
 | Scripts | `includes/ahoi-admin-common.js`, `js/ahoi-admin-restore.js` |
 | Google Drive | `methods/googledrive.php` (never edit the library in `includes/Google/`) |
 | Updates from GitHub releases | `includes/class-updater.php` |
+| Translations: template, Romanian and the build scripts | `languages/`, `bin/` |
 | Release workflow (tag `v*` → `ahoibackups.zip` release) | `.github/workflows/release.yml` |
+
+## Translations
+
+- Romanian lives in `languages/ahoibackups-ro_RO.po`, with the compiled `.mo` and `.l10n.php` next to it.
+- After any change to visible strings, run in this order:
+  1. `php bin/make-pot.php`
+  2. `php bin/update-po.php`
+  3. translate the empty strings in the `.po`
+  4. `php bin/compile-translations.php`
+- The scripts get their strings from PHP (the `ahoilion` object in `admin.php`).
+- Show dates with `AhoiBackups::format_date()`: its formats are translatable.
+- Romanian style, the same as WordPress core in Romanian: informal "tu", comma-below diacritics (ș, ț), plugin = modul, folder = director, restore = restaurează. "Backup" stays (backupul, backupuri).
+- Never change placeholders (`%s`, `%1$s`) or HTML tags in a translation.
 
 ## Checks before committing
 

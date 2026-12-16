@@ -3,7 +3,7 @@
 Plugin Name: Ahoi Backups
 Plugin URI: https://github.com/istefan/ahoibackups
 Description: Backs up your files and database on a schedule, stores the backups on your server and in your Google Drive, and restores them with a few clicks.
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.5
 Requires PHP: 7.4
 Author: Stefan Iftimie
@@ -40,7 +40,7 @@ if (!defined('ABSPATH')) die('No direct access allowed');
 
 if (defined('AHOIBACKUPS_DIR')) return;
 
-define('AHOIBACKUPS_VERSION', '1.0.0');
+define('AHOIBACKUPS_VERSION', '1.0.1');
 define('AHOIBACKUPS_DIR', dirname(__FILE__));
 define('AHOIBACKUPS_URL', plugins_url('', __FILE__));
 define('AHOIBACKUPS_PLUGIN_SLUG', plugin_basename(__FILE__));
@@ -217,10 +217,18 @@ function ahoibackups_list_cron_schedules() {
 	if (((function_exists('doing_action') && !doing_action('after_setup_theme')) || !in_array('after_setup_theme', $wp_current_filter, true)) && !did_action('after_setup_theme')) {
 		$every_particular_hour_label = 'Every %s hours';
 		$every_hour = 'Every hour';
+		$daily = 'Daily';
+		$weekly = 'Weekly';
+		$fortnightly = 'Fortnightly';
+		$monthly = 'Monthly';
 	} else {
 		/* translators: %s: Number of Hours. */
 		$every_particular_hour_label = __('Every %s hours', 'ahoibackups');
 		$every_hour = __('Every hour', 'ahoibackups');
+		$daily = __('Daily', 'ahoibackups');
+		$weekly = __('Weekly', 'ahoibackups');
+		$fortnightly = __('Fortnightly', 'ahoibackups');
+		$monthly = __('Monthly', 'ahoibackups');
 	}
 
 	return array(
@@ -244,24 +252,22 @@ function ahoibackups_list_cron_schedules() {
 			'interval' => 43200,
 			'display'  => apply_filters('ahoibackups_cron_schedule_description', sprintf($every_particular_hour_label, '12'), 'twicedaily'),
 		),
-		// phpcs:disable WordPress.WP.I18n.MissingArgDomain -- The string exists within the WordPress core.
 		'daily' => array(
 			'interval' => 86400,
-			'display'  => apply_filters('ahoibackups_cron_schedule_description', __('Daily'), 'daily'),
+			'display'  => apply_filters('ahoibackups_cron_schedule_description', $daily, 'daily'),
 		),
 		'weekly' => array(
 			'interval' => 604800,
-			'display' => apply_filters('ahoibackups_cron_schedule_description', __('Weekly'), 'weekly'),
+			'display' => apply_filters('ahoibackups_cron_schedule_description', $weekly, 'weekly'),
 		),
 		'fortnightly' => array(
 			'interval' => 1209600,
-			'display' => apply_filters('ahoibackups_cron_schedule_description', __('Fortnightly'), 'fortnightly'),
+			'display' => apply_filters('ahoibackups_cron_schedule_description', $fortnightly, 'fortnightly'),
 		),
 		'monthly' => array(
 			'interval' => gmdate('t')*86400, // Calculate the monthly interval based on the total days of the current month.
-			'display' => apply_filters('ahoibackups_cron_schedule_description', __('Monthly'), 'monthly'),
+			'display' => apply_filters('ahoibackups_cron_schedule_description', $monthly, 'monthly'),
 		),
-		// phpcs:enable
 	);
 }
 

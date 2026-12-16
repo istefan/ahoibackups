@@ -1,0 +1,4127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Ahoi Backups\n"
+"Report-Msgid-Bugs-To: https://github.com/istefan/ahoibackups/issues\n"
+"POT-Creation-Date: 2026-12-16 12:12+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ahoibackups\n"
+"PO-Revision-Date: 2026-12-16 12:12+0000\n"
+"Last-Translator: Stefan Iftimie\n"
+"Language-Team: Romanian\n"
+"Language: ro_RO\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n == 0 || n % 100 >= 2 && n % 100 <= 19) ? 1 : 2);\n"
+
+#. translators: 1: Table name, 2: Row number requiring manual change.
+#: includes/class-search-replace.php:343
+#, php-format
+msgid "\"%1$s\" has no primary key, manual change needed on row %2$s."
+msgstr "„%1$s” nu are cheie primară, trebuie modificat manual rândul %2$s."
+
+#. translators: 1: Number of hours, 2: Number of minutes
+#: includes/class-wpadmin-commands.php:789
+#, php-format
+msgid "%1$d hours and %2$d minutes"
+msgstr "%1$d ore și %2$d minute"
+
+#. translators: 1: Number of hours, 2: Number of minutes
+#: includes/class-wpadmin-commands.php:786
+#, php-format
+msgid "%1$d hours and %2$d minutes ago"
+msgstr "acum %1$d ore și %2$d minute"
+
+#. translators: 1: String 'Free disk space MB', 2: Free disk space in
+#. percentage
+#: admin.php:2332
+#, php-format
+msgid "%1$s (%2$s used)"
+msgstr "%1$s (%2$s folosiți)"
+
+#. translators: 1: Entity name, 2: Directory path
+#: backup.php:295
+#, php-format
+msgid "%1$s - could not back this entity up; the corresponding directory does not exist (%2$s)"
+msgstr "%1$s - nu am putut să fac backup pentru acest element; directorul corespunzător nu există (%2$s)"
+
+#. translators: 1: Checksum type, 2: Checksum value
+#: class-ahoibackups.php:1765 class-ahoibackups.php:1771
+#, php-format
+msgid "%1$s checksum: %2$s"
+msgstr "Sumă de control %1$s: %2$s"
+
+#. translators: 1: Method name, 2: Error message
+#: class-ahoibackups.php:417
+#, php-format
+msgid "%1$s error: %2$s"
+msgstr "Eroare %1$s: %2$s"
+
+#. translators: 1: Minutes, 2: Seconds
+#: admin.php:2120
+#, php-format
+msgid "%1$s minutes, %2$s seconds"
+msgstr "%1$s minute, %2$s secunde"
+
+#. translators: 1: File path, 2: Readlink output
+#: backup.php:3170
+#, php-format
+msgid "%1$s: unfollowable link - could not be followed to back up (readlink=%2$s)."
+msgstr "%1$s: legătura nu a putut fi urmată pentru backup (readlink=%2$s)."
+
+#. translators: %s: Log name
+#: class-ahoibackups.php:1099
+#, php-format
+msgid "%s Error: Failed to open local file"
+msgstr "Eroare %s: nu am putut să deschid fișierul local"
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:576
+#, php-format
+msgid "%s authorization failed"
+msgstr "Autorizarea %s a eșuat"
+
+#. translators: %s: Log name
+#: class-ahoibackups.php:1215
+#, php-format
+msgid "%s error - failed to re-assemble chunks"
+msgstr "Eroare %s - nu am putut să reasamblez bucățile"
+
+#. translators: %s: Restoration type
+#: templates/wp-admin/settings/delete-and-restore-modals.php:115
+#, php-format
+msgid "%s restoration options:"
+msgstr "Opțiuni de restaurare pentru %s:"
+
+#. translators: %s: String 'PHP'
+#. translators: %s: String 'MySQL'
+#. translators: %s: String 'Curl'
+#. translators: %s: String 'OpenSSL'
+#: admin.php:2255 admin.php:2267 admin.php:2295 admin.php:2302
+#, php-format
+msgid "%s version:"
+msgstr "Versiune %s:"
+
+#. translators: %s: File path
+#: backup.php:3201 backup.php:3231
+#, php-format
+msgid "%s: unreadable file - could not be backed up"
+msgstr "%s: fișierul nu poate fi citit - nu am putut să-l includ în backup"
+
+#. translators: %s: File path
+#: backup.php:3131
+#, php-format
+msgid "%s: unreadable file - could not be backed up (check the file permissions and ownership)"
+msgstr "%s: fișierul nu poate fi citit - nu am putut să-l includ în backup (verifică permisiunile și proprietarul fișierului)"
+
+#. translators: 1: Archive count, 2: Total size.
+#: admin.php:3247
+#, php-format
+msgid "(%1$d archive(s) in set, total %2$s)."
+msgstr "(%1$d arhive în set, total %2$s)."
+
+#: admin.php:3278 admin.php:3280
+msgid "(Not finished)"
+msgstr "(Neterminat)"
+
+#: options.php:55
+msgid "(Nothing has been logged yet)"
+msgstr "(Încă nu există înregistrări în jurnal)"
+
+#. translators: %s: Seconds until resumption
+#: admin.php:2582
+#, php-format
+msgid "(after %ss)"
+msgstr "(după %ss)"
+
+#: admin.php:3326
+msgid "(backup set imported from remote location)"
+msgstr "(set de backup importat dintr-o locație la distanță)"
+
+#: admin.php:454
+msgid "(make sure that you were trying to upload a zip file previously created by Ahoi Backups)"
+msgstr "(asigură-te că încarci un fișier zip creat anterior de Ahoi Backups)"
+
+#: admin.php:3018
+msgid "(the asterisk character matches zero or more characters)"
+msgstr "(asteriscul înlocuiește zero sau mai multe caractere)"
+
+#: admin.php:467
+msgctxt "(verb)"
+msgid "Download"
+msgstr "Descarcă"
+
+#. translators: %s: Old WP versions
+#: class-ahoibackups.php:4499
+#, php-format
+msgid "(version: %s)"
+msgstr "(versiune: %s)"
+
+#: class-ahoibackups.php:1769
+msgid "(when decrypted)"
+msgstr "(după decriptare)"
+
+#: templates/wp-admin/settings/tab-about.php:8
+msgid "<strong>Google Drive.</strong> Connect your account in the Settings tab, and your backups are stored away from your web server."
+msgstr "<strong>Google Drive.</strong> Conectează-ți contul din fila Setări, iar backupurile vor fi stocate în afara serverului web."
+
+#: templates/wp-admin/settings/tab-about.php:7
+msgid "<strong>Manual backups.</strong> Press \"Backup Now\" before you update plugins or make larger changes."
+msgstr "<strong>Backupuri manuale.</strong> Apasă „Fă backup acum” înainte să actualizezi module sau să faci modificări mai mari."
+
+#: templates/wp-admin/settings/tab-about.php:9
+msgid "<strong>Restore.</strong> Choose a backup in the list and press \"Restore\". You can restore everything, or only some components."
+msgstr "<strong>Restaurare.</strong> Alege un backup din listă și apasă „Restaurează”. Poți să restaurezi tot sau numai unele componente."
+
+#: templates/wp-admin/settings/tab-about.php:6
+msgid "<strong>Scheduled backups.</strong> By default, a backup runs every week and the last 2 are kept. You can change both in the Settings tab."
+msgstr "<strong>Backupuri programate.</strong> Implicit, se face un backup în fiecare săptămână și se păstrează ultimele 2. Poți să modifici ambele valori în fila Setări."
+
+#. translators: 1: Exception class, 2: Exception message
+#. translators: 1: Exception class, 2: Error message
+#. translators: 1: Exception class, 2: Exception message.
+#. translators: 1: Class name, 2: Exception message
+#: backup.php:623 class-ahoibackups.php:2284 class-ahoibackups.php:2356
+#: includes/class-search-replace.php:299
+#: includes/class-storage-methods-interface.php:317 restorer.php:749
+#, php-format
+msgid "A PHP exception (%1$s) has occurred: %2$s"
+msgstr "A apărut o excepție PHP (%1$s): %2$s"
+
+#. translators: 1: Exception class, 2: Exception message
+#. translators: 1: Exception class, 2: Error message
+#. translators: 1: Fatal error class, 2: Error message.
+#. translators: 1: Class name, 2: Exception message
+#: backup.php:629 class-ahoibackups.php:2293 class-ahoibackups.php:2363
+#: includes/class-search-replace.php:306
+#: includes/class-storage-methods-interface.php:327 restorer.php:760
+#, php-format
+msgid "A PHP fatal error (%1$s) has occurred: %2$s"
+msgstr "A apărut o eroare fatală PHP (%1$s): %2$s"
+
+#: templates/wp-admin/settings/form-contents.php:138
+msgid "A backup is split into several archives when it gets larger than this. Larger archives need more server resources."
+msgstr "Un backup este împărțit în mai multe arhive când depășește această dimensiune. Arhivele mai mari au nevoie de mai multe resurse pe server."
+
+#: restorer.php:3536
+msgid "A forbidden SET NAMES command was encountered."
+msgstr "A fost întâlnită o comandă SET NAMES interzisă."
+
+#: includes/class-http-error-descriptions.php:69
+msgid "A generic error message, given when an unexpected condition was encountered and no more specific message is suitable."
+msgstr "Un mesaj de eroare generic, dat când a apărut o situație neașteptată și nu există un mesaj mai potrivit."
+
+#: includes/class-http-error-descriptions.php:41
+msgid "A request method is not supported for the requested resource; for example, a GET request on a form that requires data to be presented via POST, or a PUT request on a read-only resource."
+msgstr "Metoda cererii nu este acceptată pentru resursa cerută; de exemplu, o cerere GET pentru un formular care trebuie trimis prin POST sau o cerere PUT pentru o resursă care poate fi doar citită."
+
+#: includes/class-http-error-descriptions.php:63
+msgid "A server operator has received a legal demand to deny access to a resource or to a set of resources that includes the requested resource."
+msgstr "Operatorul serverului a primit o solicitare legală de a interzice accesul la o resursă sau la un set de resurse care include resursa cerută."
+
+#. translators: 1: File name, 2: File size in MB
+#: backup.php:4047
+#, php-format
+msgid "A very large file was encountered: %1$s (size: %2$s Mb)"
+msgstr "A fost întâlnit un fișier foarte mare: %1$s (dimensiune: %2$s MB)"
+
+#: backup.php:4402
+msgid "A zip error occurred"
+msgstr "A apărut o eroare zip"
+
+#: admin.php:3933
+msgid "ABORT: Could not find the information on which entities to restore."
+msgstr "OPRIT: nu am găsit informațiile despre elementele care trebuie restaurate."
+
+#: class-ahoibackups.php:3303
+msgid "Aborted"
+msgstr "Oprit"
+
+#: admin.php:2030 templates/wp-admin/settings/tab-about.php:12
+msgid "About"
+msgstr "Despre"
+
+#. translators: 1: Storage provider name, 2: Available bytes, 3: File size
+#: methods/googledrive.php:783
+#, php-format
+msgid "Account full: your %1$s account has only %2$d bytes left, but the file to be uploaded is %3$d bytes"
+msgstr "Cont plin: contul tău %1$s mai are doar %2$d octeți liberi, dar fișierul de încărcat are %3$d octeți"
+
+#: methods/googledrive.php:865 methods/googledrive.php:866
+msgid "Account is not authorized."
+msgstr "Contul nu este autorizat."
+
+#: admin.php:445 admin.php:2652 admin.php:3722 admin.php:3734 admin.php:3745
+#: templates/wp-admin/settings/existing-backups-table.php:13
+msgid "Actions"
+msgstr "Acțiuni"
+
+#: admin.php:3813
+msgid "Activity log"
+msgstr "Jurnal de activitate"
+
+#: templates/wp-admin/settings/exclude-settings-modal/exclude-panel-submit.php:5
+#: templates/wp-admin/settings/file-backup-exclude.php:22
+msgid "Add an exclusion rule"
+msgstr "Adaugă o regulă de excludere"
+
+#. translators: %s: Backup entity
+#: templates/wp-admin/settings/file-backup-exclude.php:20
+#, php-format
+msgid "Add an exclusion rule for %s"
+msgstr "Adaugă o regulă de excludere pentru %s"
+
+#: templates/wp-admin/settings/exclude-modal.php:95
+msgid "Add exclusion rule"
+msgstr "Adaugă regula de excludere"
+
+#: admin.php:2029
+msgid "Advanced Tools"
+msgstr "Unelte avansate"
+
+#: templates/wp-admin/settings/form-contents.php:127
+msgid "Advanced settings"
+msgstr "Setări avansate"
+
+#: admin.php:3399
+msgid "After pressing this button, you can select where to upload your backup from a list of your currently saved remote storage locations"
+msgstr "După ce apeși acest buton, poți să alegi unde se încarcă backupul, din lista locațiilor de stocare la distanță salvate"
+
+#: admin.php:3329
+msgid "After pressing this button, you will be given the option to choose which components you wish to restore"
+msgstr "După ce apeși acest buton, vei putea să alegi componentele pe care vrei să le restaurezi"
+
+#: options.php:101 options.php:102
+#: templates/wp-admin/settings/delete-and-restore-modals.php:5
+#: templates/wp-admin/settings/header.php:3
+msgid "Ahoi Backups"
+msgstr "Ahoi Backups"
+
+#: admin.php:1979
+msgid "Ahoi Backups attempted to raise it but was unsuccessful."
+msgstr "Ahoi Backups a încercat să o mărească, dar nu a reușit."
+
+#. translators: %s: Free disk space
+#: admin.php:688
+msgid "Ahoi Backups could well run out of space."
+msgstr "Ahoi Backups ar putea să rămână fără spațiu."
+
+#. translators: 1: Address of the site in the backup, 2: Address of this site
+#: class-ahoibackups.php:4377
+msgid "Ahoi Backups does not change addresses in the database: after restoring the database, WordPress will use the address from the backup."
+msgstr "Ahoi Backups nu modifică adresele din baza de date: după restaurarea bazei de date, WordPress va folosi adresa din backup."
+
+#: restorer.php:900
+msgid "Ahoi Backups is not able to directly restore this kind of entity."
+msgstr "Ahoi Backups nu poate să restaureze direct acest tip de element."
+
+#: class-ahoibackups.php:2900
+msgid "Ahoi Backups is unable to perform backups as your backup directory is not writable or the disk space is full."
+msgstr "Ahoi Backups nu poate să facă backupuri deoarece directorul de backup nu poate fi scris sau discul este plin."
+
+#. translators: 1: String 'folder', 2: Upgrade folder path
+#. translators: 1: String 'file', 2: Upgrade folder path with random file name
+#: restorer.php:1585 restorer.php:1598
+#, php-format
+msgid "Ahoi Backups needed to create a %1$s in your content directory, but failed - please check your file permissions and enable the access (%2$s)"
+msgstr "Ahoi Backups a trebuit să creeze un %1$s în directorul de conținut, dar nu a reușit - verifică permisiunile fișierelor și activează accesul (%2$s)"
+
+#: class-ahoibackups.php:453 class-ahoibackups.php:509
+#: class-ahoibackups.php:514
+msgid "Ahoi Backups notice:"
+msgstr "Notificare Ahoi Backups:"
+
+#. translators: %s: Site name
+#: class-ahoibackups.php:3495
+#, php-format
+msgid "Ahoi Backups on %s"
+msgstr "Ahoi Backups pe %s"
+
+#: restorer.php:3350
+msgid "Ahoi Backups plugin slug:"
+msgstr "Descriptorul modulului Ahoi Backups:"
+
+#: templates/wp-admin/settings/tab-about.php:4
+msgid "Ahoi Backups saves a copy of your website (the database, plugins, themes, uploads and the other files in wp-content) and can put that copy back when something goes wrong."
+msgstr "Ahoi Backups salvează o copie a site-ului tău (baza de date, modulele, temele, încărcările și celelalte fișiere din wp-content) și poate să pună copia înapoi când ceva nu merge bine."
+
+#. translators: %s: Ahoi Backups version
+#: admin.php:4208
+#, php-format
+msgid "Ahoi Backups seems to have been updated to version (%s), which is different to the version running when this settings page was loaded."
+msgstr "Se pare că Ahoi Backups a fost actualizat la versiunea (%s), diferită de cea care rula când a fost încărcată această pagină de setări."
+
+#: class-ahoibackups.php:4934
+msgid "Ahoi Backups was unable to find any tables when scanning the database backup; it maybe corrupt."
+msgstr "Ahoi Backups nu a găsit niciun tabel la scanarea backupului bazei de date; este posibil ca acesta să fie deteriorat."
+
+#: class-ahoibackups.php:4887
+msgid "Ahoi Backups was unable to find the table prefix when scanning the database backup."
+msgstr "Ahoi Backups nu a găsit prefixul tabelelor la scanarea backupului bazei de date."
+
+#: admin.php:707
+msgid "Ahoi Backups's debug mode is on."
+msgstr "Modul de depanare al Ahoi Backups este activ."
+
+#: templates/wp-admin/settings/exclude-modal.php:17
+msgid "All files beginning with given characters"
+msgstr "Toate fișierele care încep cu anumite caractere"
+
+#: templates/wp-admin/settings/exclude-modal.php:61
+#: templates/wp-admin/settings/exclude-modal.php:63
+msgid "All files beginning with these characters"
+msgstr "Toate fișierele care încep cu aceste caractere"
+
+#: templates/wp-admin/settings/exclude-modal.php:14
+#: templates/wp-admin/settings/exclude-modal.php:49
+#: templates/wp-admin/settings/exclude-modal.php:51
+msgid "All files with this extension"
+msgstr "Toate fișierele cu această extensie"
+
+#: templates/wp-admin/settings/exclude-modal.php:85
+msgid "All files/directories containing "
+msgstr "Toate fișierele/directoarele care conțin "
+
+#: templates/wp-admin/settings/exclude-modal.php:73
+msgid "All files/directories containing the given characters in their names"
+msgstr "Toate fișierele/directoarele care conțin în nume anumite caractere"
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:74
+msgid "All restore operations (including database) are disabled."
+msgstr "Toate operațiile de restaurare (inclusiv a bazei de date) sunt dezactivate."
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:31
+msgid "Also delete from remote storage"
+msgstr "Șterge și din stocarea la distanță"
+
+#. translators: %s: SQL line
+#: restorer.php:4108
+#, php-format
+msgid "An SQL line that is larger than the maximum packet size and cannot be split was found; this line will not be processed, but will be dropped: %s"
+msgstr "A fost găsită o linie SQL mai mare decât dimensiunea maximă a pachetului, care nu poate fi împărțită; această linie nu va fi procesată, ci omisă: %s"
+
+#. translators: %s: translated "INSERT (options)"
+#. translators: %s: String 'INSERT (options)'
+#. translators: %s: String 'CREATE TABLE'
+#. translators: %s: String 'SET NAMES'
+#: restorer.php:3374 restorer.php:4238 restorer.php:4315 restorer.php:4337
+#, php-format
+msgid "An error occurred on the first %s command - aborting run"
+msgstr "A apărut o eroare la prima comandă %s - opresc execuția"
+
+#: admin.php:659
+msgid "An error occurred when fetching storage module options: "
+msgstr "A apărut o eroare la preluarea opțiunilor modulului de stocare: "
+
+#. translators: 1: Last database error, 2: SQL create function statement.
+#: includes/class-database-utility.php:761
+#, php-format
+msgid "An error occurred while attempting to check the support of stored routines creation (%1$s %2$s)"
+msgstr "A apărut o eroare când am verificat dacă pot fi create rutine stocate (%1$s %2$s)"
+
+#. translators: 1: Last database error, 2: Additional error details.
+#: includes/class-database-utility.php:830
+#, php-format
+msgid "An error occurred while attempting to retrieve routine status (%1$s %2$s)"
+msgstr "A apărut o eroare la preluarea stării rutinelor (%1$s %2$s)"
+
+#. translators: %s: Last error and last query information from $wpdb
+#: restorer.php:2471
+#, php-format
+msgid "An error occurred while attempting to retrieve the MySQL global log_bin_trust_function_creators variable %s"
+msgstr "A apărut o eroare la preluarea variabilei globale MySQL log_bin_trust_function_creators %s"
+
+#. translators: 1: Last database error, 2: Last executed SQL query.
+#: includes/class-database-utility.php:843
+#, php-format
+msgid "An error occurred while attempting to retrieve the routine SQL/DDL statement (%1$s %2$s)"
+msgstr "A apărut o eroare la preluarea instrucțiunii SQL/DDL a rutinei (%1$s %2$s)"
+
+#. translators: %s: Last error and last query information from $wpdb
+#: restorer.php:2479
+#, php-format
+msgid "An error occurred while attempting to set a new value to the MySQL global log_bin_trust_function_creators variable %s"
+msgstr "A apărut o eroare la setarea unei valori noi pentru variabila globală MySQL log_bin_trust_function_creators %s"
+
+#: backup.php:2055
+msgid "An error occurred whilst closing the final database file"
+msgstr "A apărut o eroare la închiderea fișierului final al bazei de date"
+
+#. translators: 1: number of characters, 2: first characters
+#: restorer.php:3278
+#, php-format
+msgid "An excessively long SQL comment line (%1$d characters, %2$s) has occurred; this indicates corruption."
+msgstr "A apărut o linie de comentariu SQL excesiv de lungă (%1$d caractere, %2$s); asta indică un fișier deteriorat."
+
+#. translators: %s: Server path.
+#: admin.php:3007
+msgid "Any other directories found inside wp-content"
+msgstr "Orice alte directoare găsite în wp-content"
+
+#: admin.php:486
+msgid "Any settings in your .htaccess or web.config file that affects the maximum upload or post size."
+msgstr "Orice setări din fișierul .htaccess sau web.config care afectează dimensiunea maximă a încărcărilor sau a cererilor POST."
+
+#: admin.php:2352
+msgid "Apache modules"
+msgstr "Module Apache"
+
+#: restorer.php:592
+msgid "Archive is expected to be size:"
+msgstr "Dimensiunea așteptată a arhivei:"
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:15
+#: templates/wp-admin/settings/delete-and-restore-modals.php:21
+#, php-format
+msgid "Are you sure that you wish to remove %s from Ahoi Backups?"
+msgstr "Sigur vrei să înlături %s din Ahoi Backups?"
+
+#: admin.php:495
+msgid "Are you sure you want to remove this exclusion rule?"
+msgstr "Sigur vrei să înlături această regulă de excludere?"
+
+#: restorer.php:2936
+msgid "At least one incompatible SQL mode remains set; the  restore cannot continue"
+msgstr "Cel puțin un mod SQL incompatibil rămâne setat; restaurarea nu poate continua"
+
+#: admin.php:208
+msgid "At the same time as the files backup"
+msgstr "În același timp cu backupul fișierelor"
+
+#: admin.php:522
+msgid "Attempts by the browser to access some pages have returned a \"not found (404)\" error."
+msgstr "La încercarea navigatorului de a accesa unele pagini, răspunsul a fost eroarea „nu am găsit (404)”."
+
+#: admin.php:520
+msgid "Attempts by the browser to contact the website failed."
+msgstr "Navigatorul nu a reușit să contacteze site-ul."
+
+#: includes/class-http-error-descriptions.php:38
+msgid "Authentication is required and has failed or has not yet been provided."
+msgstr "Autentificarea este obligatorie și a eșuat sau nu a fost încă făcută."
+
+#: templates/wp-admin/settings/tab-about.php:19
+msgid "Author"
+msgstr "Autor"
+
+#: templates/wp-admin/settings/form-contents.php:83
+msgid "Authorized redirect URI"
+msgstr "URI de redirecționare autorizat"
+
+#: templates/wp-admin/settings/exclude-settings-modal/exclude-panel-heading.php:6
+msgid "Back..."
+msgstr "Înapoi..."
+
+#. translators: %s: Blog name
+#: class-ahoibackups.php:3366
+#, php-format
+msgid "Backed up: %s"
+msgstr "Backup făcut la: %s"
+
+#. Description of the plugin
+#: includes/class-updater.php:142 ahoibackups.php
+msgid "Backs up your files and database on a schedule, stores the backups on your server and in your Google Drive, and restores them with a few clicks."
+msgstr "Face backup pentru fișiere și baza de date după un program, stochează backupurile pe server și în Google Drive-ul tău și le restaurează din câteva clicuri."
+
+#: admin.php:2027
+msgid "Backup / Restore"
+msgstr "Backup / Restaurare"
+
+#: admin.php:458 templates/wp-admin/settings/take-backup.php:28
+msgid "Backup Now"
+msgstr "Fă backup acum"
+
+#: class-ahoibackups.php:2897
+msgid "Backup aborted - check your Ahoi Backups settings."
+msgstr "Backup oprit - verifică setările Ahoi Backups."
+
+#: admin.php:2479
+msgid "Backup begun"
+msgstr "Backup început"
+
+#: class-ahoibackups.php:3386
+msgid "Backup contains:"
+msgstr "Backupul conține:"
+
+#. translators: %s: Unknown Source.
+#. translators: %s: Backup source information
+#. translators: %s: Source of the database backup file
+#: admin.php:3219 includes/class-wpadmin-commands.php:146 restorer.php:2881
+#, php-format
+msgid "Backup created by unknown source (%s) - cannot be restored."
+msgstr "Backup creat de o sursă necunoscută (%s) - nu poate fi restaurat."
+
+#: restorer.php:3292
+msgid "Backup created by:"
+msgstr "Backup creat de:"
+
+#. translators: %s: Backup Source.
+#. translators: %s: The description of the accepted foreign backup type.
+#: admin.php:3215 includes/class-backup-history.php:539
+#, php-format
+msgid "Backup created by: %s."
+msgstr "Backup creat de: %s."
+
+#: templates/wp-admin/settings/existing-backups-table.php:12
+#: templates/wp-admin/settings/existing-backups-table.php:64
+msgid "Backup data (click to download)"
+msgstr "Datele din backup (dă clic pentru descărcare)"
+
+#: templates/wp-admin/settings/existing-backups-table.php:11
+#: templates/wp-admin/settings/existing-backups-table.php:46
+msgid "Backup date"
+msgstr "Data backupului"
+
+#: templates/wp-admin/settings/form-contents.php:149
+msgid "Backup directory"
+msgstr "Director de backup"
+
+#. translators: %s: Backup directory path
+#: admin.php:1761 backup.php:1322
+#, php-format
+msgid "Backup directory (%s) is not writable, or does not exist."
+msgstr "Directorul de backup (%s) nu poate fi scris sau nu există."
+
+#: admin.php:1966
+msgid "Backup directory could not be created"
+msgstr "Directorul de backup nu a putut fi creat"
+
+#: admin.php:2934
+msgid "Backup directory specified does not exist."
+msgstr "Directorul de backup specificat nu există."
+
+#: admin.php:2936
+msgid "Backup directory specified exists, but is not writable."
+msgstr "Directorul de backup specificat există, dar nu poate fi scris."
+
+#: admin.php:1968
+msgid "Backup directory successfully created."
+msgstr "Directorul de backup a fost creat cu succes."
+
+#: admin.php:3892
+msgid "Backup does not exist in the backup history"
+msgstr "Backupul nu există în istoricul backupurilor"
+
+#: restorer.php:901
+msgid "Backup file not available."
+msgstr "Fișierul de backup nu este disponibil."
+
+#: admin.php:2525
+msgid "Backup finished"
+msgstr "Backup terminat"
+
+#: admin.php:2359
+msgid "Backup history:"
+msgstr "Istoricul backupurilor:"
+
+#: class-ahoibackups.php:4594
+msgid "Backup label:"
+msgstr "Eticheta backupului:"
+
+#: class-ahoibackups.php:3384 class-ahoibackups.php:4497
+msgid "Backup of:"
+msgstr "Backup pentru:"
+
+#. translators: %s: Old site
+#: restorer.php:3285
+#, php-format
+msgid "Backup of: %s"
+msgstr "Backup pentru: %s"
+
+#: class-ahoibackups.php:3999
+msgid "Backup probably failed."
+msgstr "Probabil că backupul a eșuat."
+
+#: admin.php:1133 includes/class-wpadmin-commands.php:495
+msgid "Backup set not found"
+msgstr "Nu am găsit setul de backup"
+
+#: admin.php:1323
+msgid "Backup sets removed:"
+msgstr "Seturi de backup înlăturate:"
+
+#: includes/class-http-error-descriptions.php:71
+msgid "Bad Gateway"
+msgstr "Gateway greșit"
+
+#: includes/class-http-error-descriptions.php:37
+msgid "Bad Request."
+msgstr "Cerere greșită."
+
+#. translators: %s: Error message
+#: admin.php:1835
+msgid "Bad filename format - this does not look like a file created by Ahoi Backups"
+msgstr "Numele fișierului are un format greșit - nu pare un fișier creat de Ahoi Backups"
+
+#: methods/googledrive.php:592
+msgid "Bad response when contacting Google:"
+msgstr "Răspuns greșit la contactarea Google:"
+
+#: admin.php:517
+msgid "Begun"
+msgstr "Început"
+
+#: admin.php:434
+msgid "Begun looking for this entity"
+msgstr "Am început să caut acest element"
+
+#: class-ahoibackups.php:486
+msgid "Briefly unavailable for scheduled maintenance."
+msgstr "Indisponibil pentru scurt timp, din cauza unei mentenanțe programate."
+
+#: admin.php:448
+msgid "Browse contents"
+msgstr "Răsfoiește conținutul"
+
+#: admin.php:487
+msgid "Browsing zip file"
+msgstr "Răsfoire fișier zip"
+
+#: admin.php:459 templates/wp-admin/settings/delete-and-restore-modals.php:131
+msgid "Cancel"
+msgstr "Anulează"
+
+#: class-ahoibackups.php:486
+msgid "Check back in a minute."
+msgstr "Revino peste un minut."
+
+#: includes/class-updater.php:188
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
+#: methods/googledrive.php:598
+msgid "Check it, save the settings, and then connect again."
+msgstr "Verifică-l, salvează setările, apoi conectează-te din nou."
+
+#: restorer.php:911
+msgid "Check your file permissions."
+msgstr "Verifică permisiunile fișierelor."
+
+#: restorer.php:910
+msgid "Check your wp-content/upgrade folder."
+msgstr "Verifică directorul wp-content/upgrade."
+
+#: class-ahoibackups.php:4819
+msgid "Choose a default for each table"
+msgstr "Alege o valoare implicită pentru fiecare tabel"
+
+#: templates/wp-admin/advanced/export-settings.php:7
+msgid "Choose a file which was exported here. It replaces all your saved settings."
+msgstr "Alege un fișier exportat de aici. El înlocuiește toate setările salvate."
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:91
+msgid "Choose the components to restore:"
+msgstr "Alege componentele de restaurat:"
+
+#: admin.php:3806
+msgid "Cleaning"
+msgstr "Curățare"
+
+#: restorer.php:907
+msgid "Cleaning up rubbish..."
+msgstr "Curăț resturile..."
+
+#: templates/wp-admin/advanced/db-size.php:7
+msgid "Clear"
+msgstr "Golește"
+
+#: templates/wp-admin/settings/form-contents.php:67
+msgid "Client ID"
+msgstr "ID client"
+
+#: templates/wp-admin/settings/form-contents.php:71
+msgid "Client secret"
+msgstr "Secret client"
+
+#: admin.php:463
+msgid "Close"
+msgstr "Închide"
+
+#: admin.php:480
+msgid "Complete"
+msgstr "Complet"
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:41
+msgid "Component selection"
+msgstr "Alegerea componentelor"
+
+#: templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Confirm change"
+msgstr "Confirmă modificarea"
+
+#: includes/class-http-error-descriptions.php:45
+msgid "Conflict"
+msgstr "Conflict"
+
+#: admin.php:731
+msgid "Connect Google Drive"
+msgstr "Conectează Google Drive"
+
+#: templates/wp-admin/settings/form-contents.php:55
+msgid "Connect again"
+msgstr "Conectează din nou"
+
+#: templates/wp-admin/settings/form-contents.php:59
+msgid "Connect to Google Drive"
+msgstr "Conectează la Google Drive"
+
+#. translators: %s: name of the Google account
+#: templates/wp-admin/settings/form-contents.php:50
+#, php-format
+msgid "Connected to the account of %s."
+msgstr "Conectat la contul %s."
+
+#: templates/wp-admin/settings/form-contents.php:47
+msgid "Connected."
+msgstr "Conectat."
+
+#: restorer.php:2947
+msgid "Connection character set:"
+msgstr "Setul de caractere al conexiunii:"
+
+#: backup.php:1575
+msgid "Connection failed: check your access details, that the database server is up, and that the network connection is not firewalled."
+msgstr "Conexiunea a eșuat: verifică datele de acces, dacă serverul bazei de date funcționează și dacă rețeaua nu este blocată de un firewall."
+
+#: admin.php:703
+msgid "Consequently, Ahoi Backups will use a built-in zip module (PclZip); this is significantly slower."
+msgstr "În consecință, Ahoi Backups va folosi un modul zip inclus (PclZip), care este mult mai lent."
+
+#: includes/class-wpadmin-commands.php:297
+msgid "Constants"
+msgstr "Constante"
+
+#: backup.php:375
+msgid "Consult the log file for more information."
+msgstr "Consultă fișierul jurnal pentru mai multe informații."
+
+#: admin.php:689
+msgid "Contact the operator of your server (e.g. your web hosting company) to resolve this issue."
+msgstr "Contactează operatorul serverului (de ex. firma de găzduire web) pentru a rezolva această problemă."
+
+#: restorer.php:3303
+msgid "Content URL:"
+msgstr "URL conținut:"
+
+#: admin.php:2131
+msgid "Continue restoration"
+msgstr "Continuă restaurarea"
+
+#: templates/wp-admin/settings/form-contents.php:92
+msgid "Copy the client ID and the client secret into the fields above, save the settings, and press \"Connect to Google Drive\"."
+msgstr "Copiază ID-ul și secretul clientului în câmpurile de mai sus, salvează setările și apasă „Conectează la Google Drive”."
+
+#: restorer.php:902
+msgid "Copying this entity failed."
+msgstr "Copierea acestui element a eșuat."
+
+#. translators: %s: Entity name
+#: backup.php:373
+#, php-format
+msgid "Could not create %s zip."
+msgstr "Nu am putut să creez arhiva zip %s."
+
+#: class-ahoibackups.php:2897
+msgid "Could not create files in the backup directory."
+msgstr "Nu am putut să creez fișiere în directorul de backup."
+
+#: restorer.php:909
+msgid "Could not delete old path."
+msgstr "Nu am putut să șterg calea veche."
+
+#: admin.php:1433
+msgid "Could not find that job - perhaps it has already finished?"
+msgstr "Nu am găsit acea sarcină - poate s-a terminat deja?"
+
+#: restorer.php:910
+msgid "Could not move new files into place."
+msgstr "Nu am putut să mut fișierele noi la locul lor."
+
+#: restorer.php:908
+msgid "Could not move old files out of the way."
+msgstr "Nu am putut să mut din drum fișierele vechi."
+
+#: restorer.php:911
+msgid "Could not move the files into place."
+msgstr "Nu am putut să mut fișierele la locul lor."
+
+#: backup.php:2887
+msgid "Could not open the backup file for writing"
+msgstr "Nu am putut să deschid fișierul de backup pentru scriere"
+
+#: restorer.php:603 restorer.php:604
+msgid "Could not read one of the files for restoration"
+msgstr "Nu am putut să citesc unul dintre fișierele de restaurat"
+
+#: class-ahoibackups.php:3983
+msgid "Could not read the directory"
+msgstr "Nu am putut să citesc directorul"
+
+#: class-ahoibackups.php:3999
+msgid "Could not save backup history because we have no backup array."
+msgstr "Nu am putut să salvez istoricul backupurilor deoarece nu există o matrice de backup."
+
+#: templates/wp-admin/settings/form-contents.php:91
+msgid "Create an OAuth client ID of the type \"Web application\", and add the address above as an authorized redirect URI."
+msgstr "Creează un ID de client OAuth de tipul „Web application” și adaugă adresa de mai sus ca URI de redirecționare autorizat."
+
+#: admin.php:2538
+msgid "Created database backup"
+msgstr "Backupul bazei de date a fost creat"
+
+#: admin.php:2497
+msgid "Created file backup zips"
+msgstr "Arhivele zip ale fișierelor au fost create"
+
+#: admin.php:2549
+msgid "Creating database backup"
+msgstr "Creez backupul bazei de date"
+
+#: admin.php:2484
+msgid "Creating file backup zips"
+msgstr "Creez arhivele zip ale fișierelor"
+
+#: templates/wp-admin/advanced/advanced-tools.php:9
+#: templates/wp-admin/advanced/cron-events.php:3
+msgid "Cron events"
+msgstr "Evenimente cron"
+
+#: admin.php:2282
+msgid "Current SQL mode:"
+msgstr "Modul SQL curent:"
+
+#: admin.php:1979
+msgid "Current limit is:"
+msgstr "Limita curentă este:"
+
+#: admin.php:2244
+msgid "Current memory usage"
+msgstr "Memorie folosită acum"
+
+#. translators: Date format with the name of the day, see
+#. https://www.php.net/manual/datetime.format.php
+#: class-ahoibackups.php:5293
+msgid "D, F j, Y H:i"
+msgstr "l, j F Y, H:i"
+
+#: ahoibackups.php:228
+msgid "Daily"
+msgstr "Zilnic"
+
+#: templates/wp-admin/advanced/db-size.php:15
+msgid "Data size"
+msgstr "Dimensiune date"
+
+#. translators: %s: Restoration type
+#: admin.php:235 admin.php:3111 admin.php:3173 admin.php:3800
+#: includes/class-wpadmin-commands.php:140
+#: includes/class-wpadmin-commands.php:510
+msgid "Database"
+msgstr "Bază de date"
+
+#. translators: %s: Database Source.
+#: admin.php:3176
+#, php-format
+msgid "Database (created by %s)"
+msgstr "Bază de date (creată de %s)"
+
+#: class-ahoibackups.php:3310
+msgid "Database (files backup has not completed)"
+msgstr "Bază de date (backupul fișierelor nu s-a terminat)"
+
+#: templates/wp-admin/settings/form-contents.php:7
+msgid "Database backup schedule"
+msgstr "Programul pentru baza de date"
+
+#: admin.php:2274
+msgid "Database maximum packet size:"
+msgstr "Dimensiunea maximă a pachetului bazei de date:"
+
+#: class-ahoibackups.php:3310
+msgid "Database only (files were not part of this particular schedule)"
+msgstr "Numai baza de date (fișierele nu au făcut parte din acest program)"
+
+#: templates/wp-admin/advanced/advanced-tools.php:8
+#: templates/wp-admin/advanced/db-size.php:3
+msgid "Database size"
+msgstr "Dimensiunea bazei de date"
+
+#: ahoibackups.php:127
+msgid "Deactivate UpdraftPlus to use Ahoi Backups."
+msgstr "Dezactivează UpdraftPlus pentru a folosi Ahoi Backups."
+
+#: templates/wp-admin/settings/form-contents.php:131
+msgid "Debug mode"
+msgstr "Mod de depanare"
+
+#: admin.php:460 admin.php:2682 admin.php:2697 admin.php:2729 admin.php:3426
+#: templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Delete"
+msgstr "Șterge"
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:10
+msgid "Delete backup set"
+msgstr "Șterge setul de backup"
+
+#: admin.php:446
+msgid "Delete from your web server"
+msgstr "Șterge de pe serverul web"
+
+#: templates/wp-admin/settings/form-contents.php:142
+msgid "Delete local backup"
+msgstr "Șterge backupul local"
+
+#: admin.php:2377
+msgid "Delete old folders"
+msgstr "Șterge directoarele vechi"
+
+#: templates/wp-admin/settings/existing-backups-table.php:116
+msgid "Delete selected backups"
+msgstr "Șterge backupurile selectate"
+
+#: templates/wp-admin/settings/form-contents.php:144
+msgid "Delete the files from your web server once they are in Google Drive"
+msgstr "Șterge fișierele de pe serverul web după ce au ajuns în Google Drive"
+
+#: admin.php:3425
+msgid "Delete this backup set"
+msgstr "Șterge acest set de backup"
+
+#: templates/wp-admin/settings/existing-backups-table.php:119
+msgid "Deleting..."
+msgstr "Șterg..."
+
+#: class-ahoibackups.php:4941
+msgid "Deselect All"
+msgstr "Deselectează tot"
+
+#: templates/wp-admin/settings/form-contents.php:56
+msgid "Disconnect"
+msgstr "Deconectează"
+
+#: admin.php:2132
+msgid "Dismiss"
+msgstr "Respinge"
+
+#. translators: %s: Operation nonce
+#: admin.php:3793
+msgid "Do not close this page until it reports itself as having finished."
+msgstr "Nu închide această pagină până când nu anunță că a terminat."
+
+#: admin.php:430
+msgid "Do not close your browser until it reports itself as having finished."
+msgstr "Nu închide navigatorul până când nu anunță că a terminat."
+
+#: admin.php:2635
+msgid "Do not stop the backup simply because it seems to have remained in the same place for a while - that is normal."
+msgstr "Nu opri backupul doar pentru că pare că stă pe loc de ceva timp - este normal."
+
+#: templates/wp-admin/settings/form-contents.php:161
+msgid "Do not verify certificates (not recommended: this makes the connection less secure)"
+msgstr "Nu verifica certificatele (nerecomandat: conexiunea devine mai puțin sigură)"
+
+#: admin.php:479
+msgid "Do you want to carry out the import?"
+msgstr "Vrei să faci importul?"
+
+#: admin.php:1670
+msgid "Download failed"
+msgstr "Descărcarea a eșuat"
+
+#: admin.php:1700
+msgid "Download in progress"
+msgstr "Descărcare în desfășurare"
+
+#: admin.php:465 admin.php:2894
+msgid "Download log file"
+msgstr "Descarcă fișierul jurnal"
+
+#: admin.php:2151
+msgid "Download most recently modified log file"
+msgstr "Descarcă cel mai recent fișier jurnal"
+
+#: templates/wp-admin/advanced/export-settings.php:4
+msgid "Download the saved settings, for use on another site or as a backup. The file <strong>contains your Google client secret</strong>, so keep it private. The connection to Google Drive is not exported."
+msgstr "Descarcă setările salvate, pentru a le folosi pe alt site sau ca rezervă. Fișierul <strong>conține secretul clientului tău Google</strong>, deci nu-l face public. Conexiunea la Google Drive nu este exportată."
+
+#: admin.php:447
+msgid "Download to your computer"
+msgstr "Descarcă pe calculatorul tău"
+
+#: admin.php:518
+msgid "Downloading backup files if needed"
+msgstr "Descarc fișierele de backup, dacă este nevoie"
+
+#: templates/wp-admin/settings/tab-backups.php:30
+msgid "Drop your backup files"
+msgstr "Trage aici fișierele de backup"
+
+#: backup.php:2040
+msgid "Dumping routines: "
+msgstr "Export rutinele: "
+
+#: templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Edit"
+msgstr "Editează"
+
+#: templates/wp-admin/settings/form-contents.php:114
+msgid "Email"
+msgstr "Email"
+
+#: class-ahoibackups.php:4416 restorer.php:1208
+msgid "Encrypted backups are not supported."
+msgstr "Backupurile criptate nu sunt acceptate."
+
+#: methods/googledrive.php:498
+msgid "Enter the client ID and the client secret, and save the settings, before you connect to Google Drive."
+msgstr "Completează ID-ul și secretul clientului și salvează setările înainte să te conectezi la Google Drive."
+
+#: ahoibackups.php:314 class-ahoibackups.php:1258 class-ahoibackups.php:1302
+#: includes/class-filesystem-functions.php:471
+#: includes/class-storage-methods-interface.php:276
+#: methods/googledrive.php:1407
+msgid "Error"
+msgstr "Eroare"
+
+#: class-ahoibackups.php:1326
+msgid "Error - failed to download the file"
+msgstr "Eroare - nu am putut să descarc fișierul"
+
+#: admin.php:440 restorer.php:396
+msgid "Error data:"
+msgstr "Datele erorii:"
+
+#: restorer.php:773
+msgid "Error message"
+msgstr "Mesaj de eroare"
+
+#: class-ahoibackups.php:1258 class-ahoibackups.php:1302
+msgid "Error opening local file: Failed to download"
+msgstr "Eroare la deschiderea fișierului local: descărcarea a eșuat"
+
+#: admin.php:99 admin.php:441 class-ahoibackups.php:4705
+#: includes/class-search-replace.php:341 includes/class-search-replace.php:591
+#: restorer.php:597
+msgid "Error:"
+msgstr "Eroare:"
+
+#. translators: %s: Error message
+#: admin.php:1804 admin.php:1834 admin.php:1850 class-ahoibackups.php:911
+#: class-ahoibackups.php:918 class-ahoibackups.php:4682
+#, php-format
+msgid "Error: %s"
+msgstr "Eroare: %s"
+
+#: methods/googledrive.php:1280 methods/googledrive.php:1286
+msgid "Error: Failed to open local file"
+msgstr "Eroare: nu am putut să deschid fișierul local"
+
+#: admin.php:474
+msgid "Error: The chosen file is corrupt."
+msgstr "Eroare: fișierul ales este deteriorat."
+
+#: admin.php:847 admin.php:857
+msgid "Error: invalid path"
+msgstr "Eroare: cale invalidă"
+
+#: admin.php:436
+msgid "Error: the server sent an empty response."
+msgstr "Eroare: serverul a trimis un răspuns gol."
+
+#: admin.php:439
+msgid "Error: the server sent us a response which we did not understand."
+msgstr "Eroare: serverul a trimis un răspuns pe care nu l-am înțeles."
+
+#: admin.php:1611
+msgid "Error: unexpected file read fail"
+msgstr "Eroare: citirea fișierului a eșuat neașteptat"
+
+#: class-ahoibackups.php:3326
+msgid "Errors encountered:"
+msgstr "Erori întâlnite:"
+
+#: admin.php:438
+msgid "Errors:"
+msgstr "Erori:"
+
+#. translators: %s: Number of Hours.
+#: ahoibackups.php:226
+#, php-format
+msgid "Every %s hours"
+msgstr "La fiecare %s ore"
+
+#. translators: %s: Number of Hours.
+#: ahoibackups.php:227
+msgid "Every hour"
+msgstr "În fiecare oră"
+
+#: templates/wp-admin/settings/exclude-modal.php:4
+msgid "Exclude files/directories"
+msgstr "Exclude fișiere/directoare"
+
+#: admin.php:3018
+msgid "Exclude these from"
+msgstr "Exclude acestea din"
+
+#: admin.php:442 admin.php:1387 templates/wp-admin/settings/tab-backups.php:14
+msgid "Existing backups"
+msgstr "Backupuri existente"
+
+#. translators: %s: Old path
+#: restorer.php:1618
+#, php-format
+msgid "Existing unremoved folders from a previous restore exist (please use the \"Delete old folders\" button to delete them before trying again): %s"
+msgstr "Există directoare rămase de la o restaurare anterioară (folosește butonul „Șterge directoarele vechi” pentru a le șterge înainte să încerci din nou): %s"
+
+#: includes/class-http-error-descriptions.php:53
+msgid "Expectation Failed"
+msgstr "Cerință neîndeplinită"
+
+#: templates/wp-admin/advanced/advanced-tools.php:10
+msgid "Export / import settings"
+msgstr "Exportă / importă setări"
+
+#: templates/wp-admin/advanced/export-settings.php:3
+#: templates/wp-admin/advanced/export-settings.php:5
+msgid "Export settings"
+msgstr "Exportă setările"
+
+#: admin.php:3179
+msgid "External database"
+msgstr "Bază de date externă"
+
+#. translators: %s: Database connection details
+#: class-ahoibackups.php:1755
+#, php-format
+msgid "External database (%s)"
+msgstr "Bază de date externă (%s)"
+
+#: includes/class-wpadmin-commands.php:509
+msgid "Extra database"
+msgstr "Bază de date suplimentară"
+
+#: admin.php:2685 admin.php:2703 admin.php:2734 admin.php:2744 backup.php:2040
+msgid "Failed"
+msgstr "Eșuat"
+
+#: includes/class-http-error-descriptions.php:57
+msgid "Failed Dependency"
+msgstr "Dependență eșuată"
+
+#: backup.php:1839
+msgid "Failed to backup database table:"
+msgstr "Nu am putut să fac backup pentru tabelul:"
+
+#: restorer.php:1204
+msgid "Failed to create a temporary directory"
+msgstr "Nu am putut să creez un director temporar"
+
+#: restorer.php:912
+msgid "Failed to delete working directory after restoring."
+msgstr "Nu am putut să șterg directorul de lucru după restaurare."
+
+#: restorer.php:916
+msgid "Failed to find a manifest file in the backup."
+msgstr "Nu am găsit un fișier manifest în backup."
+
+#: restorer.php:2897
+msgid "Failed to find database file"
+msgstr "Nu am găsit fișierul bazei de date"
+
+#: restorer.php:2918
+msgid "Failed to open database file"
+msgstr "Nu am putut să deschid fișierul bazei de date"
+
+#: backup.php:1961
+msgid "Failed to open database file for reading:"
+msgstr "Nu am putut să deschid pentru citire fișierul bazei de date:"
+
+#: class-ahoibackups.php:4437
+msgid "Failed to open database file."
+msgstr "Nu am putut să deschid fișierul bazei de date."
+
+#. translators: %s: Directory path
+#: backup.php:3154
+#, php-format
+msgid "Failed to open directory (check the file permissions and ownership): %s"
+msgstr "Nu am putut să deschid directorul (verifică permisiunile și proprietarul): %s"
+
+#: backup.php:1684
+msgid "Failed to open directory for reading:"
+msgstr "Nu am putut să deschid directorul pentru citire:"
+
+#. translators: %s: Directory path
+#: includes/class-wpadmin-commands.php:466
+#, php-format
+msgid "Failed to open directory: %s."
+msgstr "Nu am putut să deschid directorul: %s."
+
+#. translators: 1: Zip file path, 2: Error message
+#: backup.php:4011 backup.php:4338
+#, php-format
+msgid "Failed to open the zip file (%1$s) - %2$s"
+msgstr "Nu am putut să deschid fișierul zip (%1$s) - %2$s"
+
+#: restorer.php:917
+msgid "Failed to read from the working directory."
+msgstr "Nu am putut să citesc din directorul de lucru."
+
+#: restorer.php:915
+msgid "Failed to read the manifest file from backup."
+msgstr "Nu am putut să citesc fișierul manifest din backup."
+
+#: backup.php:1586
+msgid "Failed to set the connection charset to a compatible UTF8 character set; aborting"
+msgstr "Nu am putut să setez un set de caractere compatibil UTF8 pentru conexiune; opresc operația"
+
+#: restorer.php:914
+msgid "Failed to unpack the archive"
+msgstr "Nu am putut să dezarhivez arhiva"
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:736 methods/googledrive.php:815
+#: methods/googledrive.php:835 methods/googledrive.php:841
+#, php-format
+msgid "Failed to upload to %s"
+msgstr "Încărcarea în %s a eșuat"
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4657
+#, php-format
+msgid "Failed: the %s operation was not able to start."
+msgstr "Eșuat: operația %s nu a putut să pornească."
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4663
+#, php-format
+msgid "Failed: we did not understand the result returned by the %s operation."
+msgstr "Eșuat: nu am înțeles rezultatul returnat de operația %s."
+
+#. translators: 1: File name, 2: Actual file size, 3: Expected file size
+#: includes/class-wpadmin-commands.php:180
+#, php-format
+msgid "File (%1$s) was found, but has a different size (%2$s) from what was expected (%3$s) - it may be corrupt."
+msgstr "Am găsit fișierul (%1$s), dar are o dimensiune (%2$s) diferită de cea așteptată (%3$s) - este posibil să fie deteriorat."
+
+#: includes/class-storage-methods-interface.php:239
+msgid "File is not locally present - needs retrieving from remote storage"
+msgstr "Fișierul nu există local - trebuie preluat din stocarea la distanță"
+
+#: class-ahoibackups.php:4234 methods/googledrive.php:1407
+msgid "File not found"
+msgstr "Nu am găsit fișierul"
+
+#. translators: %s: File path
+#: includes/class-wpadmin-commands.php:171
+#, php-format
+msgid "File not found (you need to upload it): %s"
+msgstr "Nu am găsit fișierul (trebuie să-l încarci): %s"
+
+#: admin.php:444 admin.php:1689
+msgid "File ready."
+msgstr "Fișierul este gata."
+
+#. translators: %s: File name
+#: includes/class-wpadmin-commands.php:174
+#, php-format
+msgid "File was found, but is zero-sized (you need to re-upload it): %s"
+msgstr "Am găsit fișierul, dar are dimensiunea zero (trebuie să-l încarci din nou): %s"
+
+#: templates/wp-admin/settings/exclude-modal.php:11
+#: templates/wp-admin/settings/exclude-modal.php:27
+msgid "File/directory"
+msgstr "Fișier/director"
+
+#: admin.php:225 admin.php:4310
+#: templates/wp-admin/settings/form-contents.php:100
+#: templates/wp-admin/settings/take-backup.php:15
+msgid "Files"
+msgstr "Fișiere"
+
+#: class-ahoibackups.php:3307
+msgid "Files (database backup has not completed)"
+msgstr "Fișiere (backupul bazei de date nu s-a terminat)"
+
+#: admin.php:225 class-ahoibackups.php:3305
+msgid "Files and database"
+msgstr "Fișiere și bază de date"
+
+#. translators: %s: Backup Source.
+#: admin.php:3223
+#, php-format
+msgid "Files and database WordPress backup (created by %s)"
+msgstr "Backup WordPress pentru fișiere și baza de date (creat de %s)"
+
+#. translators: %s: Backup Source.
+#: admin.php:3223
+#, php-format
+msgid "Files backup (created by %s)"
+msgstr "Backup pentru fișiere (creat de %s)"
+
+#: templates/wp-admin/settings/form-contents.php:6
+msgid "Files backup schedule"
+msgstr "Programul pentru fișiere"
+
+#: restorer.php:1890
+msgid "Files found:"
+msgstr "Fișiere găsite:"
+
+#: class-ahoibackups.php:3307
+msgid "Files only (database was not part of this particular schedule)"
+msgstr "Numai fișiere (baza de date nu a făcut parte din acest program)"
+
+#: templates/wp-admin/settings/exclude-modal.php:20
+msgid "Files/Directories containing the given characters in their names"
+msgstr "Fișiere/directoare care conțin în nume anumite caractere"
+
+#: restorer.php:678
+msgid "Final checks"
+msgstr "Verificări finale"
+
+#. translators: %s: Stored routine name
+#: admin.php:516 admin.php:3807
+msgid "Finished"
+msgstr "Terminat"
+
+#: templates/wp-admin/settings/form-contents.php:75
+msgid "Folder"
+msgstr "Director"
+
+#: admin.php:2938
+msgid "Follow this link to attempt to create the directory and set the permissions"
+msgstr "Folosește această legătură pentru a încerca să creezi directorul și să setezi permisiunile"
+
+#: admin.php:3810
+msgid "Follow this link to download the log file for this restoration."
+msgstr "Folosește această legătură pentru a descărca fișierul jurnal al acestei restaurări."
+
+#: includes/class-http-error-descriptions.php:52
+msgid "For example, if the client asked for a part of the file that lies beyond the end of the file."
+msgstr "De exemplu, dacă clientul a cerut o parte din fișier aflată după sfârșitul fișierului."
+
+#: includes/class-http-error-descriptions.php:51
+msgid "For example, the client uploads an image as image/svg+xml, but the server requires that images use a different format."
+msgstr "De exemplu, clientul încarcă o imagine ca image/svg+xml, dar serverul cere ca imaginile să aibă alt format."
+
+#: includes/class-http-error-descriptions.php:39
+msgid "Forbidden."
+msgstr "Interzis."
+
+#: ahoibackups.php:230
+msgid "Fortnightly"
+msgstr "La două săptămâni"
+
+#: includes/class-http-error-descriptions.php:26
+msgid "Found (Previously \"Moved temporarily\")."
+msgstr "Găsit (anterior „Mutat temporar”)."
+
+#. translators: 1: Charset found, 2: Changed charset to
+#: restorer.php:3517
+#, php-format
+msgid "Found SET NAMES %1$s, but changing to %2$s as suggested by WPDB::determine_charset()."
+msgstr "Am găsit SET NAMES %1$s, dar îl schimb în %2$s, cum sugerează WPDB::determine_charset()."
+
+#: restorer.php:2668
+msgid "Found and replaced existing table foreign key constraints as the table prefix has changed."
+msgstr "Am găsit și am înlocuit constrângerile de chei externe ale tabelelor, deoarece prefixul tabelelor s-a schimbat."
+
+#: admin.php:2330
+msgid "Free disk space in account:"
+msgstr "Spațiu liber în cont:"
+
+#: class-ahoibackups.php:3296
+msgid "Full backup"
+msgstr "Backup complet"
+
+#: includes/class-http-error-descriptions.php:78
+msgid "Further extensions to the request are required for the server to fulfil it."
+msgstr "Pentru ca serverul să poată răspunde la cerere, sunt necesare extensii suplimentare."
+
+#: admin.php:486
+msgid "Further information may be found in the browser JavaScript console, and the server PHP error logs."
+msgstr "Poți găsi mai multe informații în consola JavaScript a navigatorului și în jurnalele de erori PHP ale serverului."
+
+#: includes/class-http-error-descriptions.php:73
+msgid "Gateway Timeout"
+msgstr "Timp expirat la gateway"
+
+#: includes/class-http-error-descriptions.php:72
+msgid "Generally, this is a temporary state."
+msgstr "De obicei, este o stare temporară."
+
+#: includes/class-http-error-descriptions.php:46
+msgid "Gone"
+msgstr "Dispărut"
+
+#. translators: %s: Storage provider name
+#. translators: 1: Storage provider name, 2: Available bytes, 3: File size
+#. translators: 1: Storage provider name, 2: File size limit, 3: File size in
+#. GB, 4: File size in bytes
+#: methods/googledrive.php:372 methods/googledrive.php:689
+#: methods/googledrive.php:737 methods/googledrive.php:784
+#: methods/googledrive.php:797 methods/googledrive.php:816
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: methods/googledrive.php:387
+msgid "Google Drive list files: failed to access parent folder"
+msgstr "Listare fișiere Google Drive: nu am putut să accesez directorul părinte"
+
+#: templates/wp-admin/settings/form-contents.php:94
+msgid "Google only accepts sites with a public domain name which use https. You can use the same client for several sites: add the redirect URI of each one."
+msgstr "Google acceptă numai site-uri cu un nume de domeniu public, care folosesc https. Poți să folosești același client pentru mai multe site-uri: adaugă URI-ul de redirecționare al fiecăruia."
+
+#: admin.php:504
+msgid "HTML was detected in the response."
+msgstr "A fost detectat cod HTML în răspuns."
+
+#: includes/class-http-error-descriptions.php:74
+msgid "HTTP Version Not Supported"
+msgstr "Versiune HTTP neacceptată"
+
+#: admin.php:485
+msgid "HTTP code:"
+msgstr "Cod HTTP:"
+
+#: methods/googledrive.php:882
+msgid "Have not yet obtained an access token from Google - you need to authorise or re-authorise your connection to Google Drive."
+msgstr "Încă nu am obținut un token de acces de la Google - trebuie să autorizezi sau să reautorizezi conexiunea la Google Drive."
+
+#: templates/wp-admin/advanced/cron-events.php:8
+msgid "Hook name"
+msgstr "Nume cârlig"
+
+#: templates/wp-admin/settings/form-contents.php:87
+msgid "How to get the client ID and the client secret"
+msgstr "Cum obții ID-ul și secretul clientului"
+
+#: admin.php:452
+msgid "However, Ahoi Backups archives are standard zip/SQL files - so if you are sure that your file has the right format, then you can rename it to match that pattern."
+msgstr "Totuși, arhivele Ahoi Backups sunt fișiere zip/SQL standard - dacă ești sigur că fișierul tău are formatul corect, poți să-l redenumești ca să se potrivească acestui model."
+
+#: methods/googledrive.php:649 methods/googledrive.php:662
+msgid "However, subsequent access attempts failed:"
+msgstr "Totuși, încercările următoare de acces au eșuat:"
+
+#: includes/class-wpadmin-commands.php:254
+msgid "If all is well, then now press Restore again to proceed."
+msgstr "Dacă totul este în regulă, apasă din nou Restaurează pentru a continua."
+
+#: includes/class-wpadmin-commands.php:229
+msgid "If all is well, then press Restore to proceed."
+msgstr "Dacă totul este în regulă, apasă Restaurează pentru a continua."
+
+#: admin.php:3933
+msgid "If making a request for support, please include this information:"
+msgstr "Dacă soliciți ajutor, te rog să incluzi aceste informații:"
+
+#: backup.php:2107
+msgid "If not, you will need to either remove data from this table, or contact your hosting company to request more resources."
+msgstr "Dacă nu, va trebui fie să înlături date din acest tabel, fie să ceri mai multe resurse firmei de găzduire."
+
+#: admin.php:2938
+msgid "If that is unsuccessful check the permissions on your server or change it to another directory that is writable by your web server process."
+msgstr "Dacă nu reușești, verifică permisiunile de pe server sau schimbă-l cu un alt director, în care procesul serverului web poate să scrie."
+
+#: restorer.php:2874
+msgid "If these happen, then you will need to manually restore the file via phpMyAdmin or another method."
+msgstr "Dacă se întâmplă asta, va trebui să restaurezi manual fișierul, prin phpMyAdmin sau altă metodă."
+
+#: admin.php:3280
+msgid "If you are seeing more backups than you expect, then it is probably because the deletion of old backup sets does not happen until a fresh backup completes."
+msgstr "Dacă vezi mai multe backupuri decât te aștepți, probabil că seturile vechi nu sunt șterse decât după ce se termină un backup nou."
+
+#: class-ahoibackups.php:4937
+msgid "If you do not want to restore all your database tables, then choose some to exclude here."
+msgstr "Dacă nu vrei să restaurezi toate tabelele bazei de date, alege aici tabelele de exclus."
+
+#: admin.php:428
+msgid "If you exclude both the database and the files, then you have excluded everything!"
+msgstr "Dacă excluzi și baza de date, și fișierele, ai exclus totul!"
+
+#: restorer.php:563
+msgid "If you had anything necessary in your WordPress directory then you will need to re-add it manually from the zip file."
+msgstr "Dacă aveai ceva necesar în directorul WordPress, va trebui să adaugi din nou manual acele fișiere din arhiva zip."
+
+#. translators: %s: Maximum execution time in seconds
+#: includes/class-wpadmin-commands.php:116
+msgid "If you have a lot of data to import, and if the restore operation times out, then you will need to ask your web hosting company for ways to raise this limit (or attempt the restoration piece-by-piece)."
+msgstr "Dacă ai multe date de importat și restaurarea depășește timpul permis, va trebui să întrebi firma de găzduire cum se poate mări această limită (sau să încerci restaurarea pe bucăți)."
+
+#: admin.php:526
+msgid "If you proceed with the restoration then some of the restore options will be lost and you may get unexpected results."
+msgstr "Dacă mergi mai departe cu restaurarea, unele opțiuni de restaurare se vor pierde și este posibil să obții rezultate neașteptate."
+
+#: class-ahoibackups.php:4603
+msgid "If you want to restore a multisite backup, you should first set up your WordPress installation as a multisite."
+msgstr "Dacă vrei să restaurezi un backup multi-site, configurează mai întâi instalarea WordPress ca multi-site."
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4700
+msgid "If you wish to restore it, then you must set the constant AHOIBACKUPS_ALLOW_ANY_SET_NAMES and then try again; this should only be done if the backup was created by a third-party tool which you know handles encoding correctly, to avoid corruption."
+msgstr "Dacă vrei să-l restaurezi, trebuie să setezi constanta AHOIBACKUPS_ALLOW_ANY_SET_NAMES și să încerci din nou; fă asta numai dacă backupul a fost creat cu o unealtă terță despre care știi că tratează corect codificarea, pentru a evita deteriorarea datelor."
+
+#: templates/wp-admin/advanced/export-settings.php:6
+#: templates/wp-admin/advanced/export-settings.php:10
+msgid "Import settings"
+msgstr "Importă setări"
+
+#: templates/wp-admin/settings/form-contents.php:89
+msgid "In the <a href=\"https://console.cloud.google.com/\" target=\"_blank\" rel=\"noopener\">Google Cloud console</a>, create a project and turn on the Google Drive API."
+msgstr "În <a href=\"https://console.cloud.google.com/\" target=\"_blank\" rel=\"noopener\">consola Google Cloud</a>, creează un proiect și activează Google Drive API."
+
+#: includes/class-http-error-descriptions.php:30
+msgid "In this case, the request should be repeated with another URI; however, future requests should still use the original URI."
+msgstr "În acest caz, cererea trebuie repetată cu alt URI; totuși, cererile viitoare trebuie să folosească în continuare URI-ul original."
+
+#: class-ahoibackups.php:4948
+msgid "Include all tables not listed below"
+msgstr "Include toate tabelele care nu sunt în lista de mai jos"
+
+#: templates/wp-admin/settings/form-contents.php:103
+msgid "Include in files backup"
+msgstr "Include în backupul fișierelor"
+
+#: templates/wp-admin/settings/backupnow-modal.php:3
+msgid "Include your database in the backup"
+msgstr "Include baza de date în backup"
+
+#: templates/wp-admin/settings/backupnow-modal.php:6
+msgid "Include your files in the backup"
+msgstr "Include fișierele în backup"
+
+#: class-ahoibackups.php:3312 class-ahoibackups.php:3313
+msgid "Incomplete"
+msgstr "Incomplet"
+
+#: class-ahoibackups.php:3296
+msgid "Incremental"
+msgstr "Incremental"
+
+#: templates/wp-admin/advanced/db-size.php:16
+msgid "Index size"
+msgstr "Dimensiune index"
+
+#: includes/class-http-error-descriptions.php:24
+msgid "Indicates multiple options for the resource from which the client may choose (via agent-driven content negotiation)."
+msgstr "Indică mai multe opțiuni pentru resursă, din care clientul poate să aleagă (prin negocierea conținutului de către agent)."
+
+#: includes/class-http-error-descriptions.php:45
+msgid "Indicates that the request could not be processed because of conflict in the current state of the resource, such as an edit conflict between multiple simultaneous updates."
+msgstr "Indică faptul că cererea nu a putut fi procesată din cauza unui conflict în starea curentă a resursei, de exemplu un conflict de editare între mai multe actualizări simultane."
+
+#: includes/class-http-error-descriptions.php:28
+msgid "Indicates that the resource has not been modified since the version specified by the request headers If-Modified-Since or If-None-Match."
+msgstr "Indică faptul că resursa nu a fost modificată față de versiunea specificată în antetele cererii If-Modified-Since sau If-None-Match."
+
+#: includes/class-http-error-descriptions.php:46
+msgid "Indicates that the resource requested is no longer available and will not be available again."
+msgstr "Indică faptul că resursa cerută nu mai este disponibilă și nu va mai fi disponibilă."
+
+#: includes/class-http-error-descriptions.php:58
+msgid "Indicates that the server is unwilling to risk processing a request that might be replayed."
+msgstr "Indică faptul că serverul nu vrea să riște procesarea unei cereri care ar putea fi repetată."
+
+#: backup.php:3095
+msgid "Infinite recursion: consult your log for more information"
+msgstr "Recursivitate infinită: consultă jurnalul pentru mai multe informații"
+
+#: includes/class-http-error-descriptions.php:76
+msgid "Insufficient Storage"
+msgstr "Spațiu de stocare insuficient"
+
+#: includes/class-http-error-descriptions.php:79
+msgid "Intended for use by intercepting proxies used to control access to the network (e.g., \"captive portals\" used to require agreement to Terms of Service before granting full Internet access via a Wi-Fi hotspot)."
+msgstr "Folosit de proxy-urile de interceptare care controlează accesul la rețea (de ex. „portaluri captive” care cer acceptarea unor termeni înainte de a permite accesul la internet printr-un punct Wi-Fi)."
+
+#: includes/class-http-error-descriptions.php:61
+msgid "Intended for use with rate-limiting schemes."
+msgstr "Folosit împreună cu limitarea numărului de cereri."
+
+#: includes/class-http-error-descriptions.php:60
+msgid "Intended to prevent the 'lost update' problem, where a client GETs a resource's state, modifies it, and PUTs it back to the server, when meanwhile a third party has modified the state on the server, leading to a conflict."
+msgstr "Previne problema „actualizării pierdute”, când un client preia starea unei resurse, o modifică și o trimite înapoi la server, iar între timp o terță parte a modificat starea de pe server, ceea ce duce la un conflict."
+
+#: includes/class-http-error-descriptions.php:69
+msgid "Internal Server Error"
+msgstr "Eroare internă de server"
+
+#: templates/wp-admin/advanced/cron-events.php:9
+msgid "Interval"
+msgstr "Interval"
+
+#: admin.php:707
+msgid "It can be switched off in the expert settings."
+msgstr "Poate fi dezactivat din setările avansate."
+
+#: restorer.php:2938
+msgid "It is not known whether the SQL mode could be correctly set; to continue the restore you must define AHOIBACKUPS_ALLOW_SQL_MODE_FAILURE as true."
+msgstr "Nu știu dacă modul SQL a putut fi setat corect; pentru a continua restaurarea trebuie să definești AHOIBACKUPS_ALLOW_SQL_MODE_FAILURE ca true."
+
+#: restorer.php:900
+msgid "It must be restored manually."
+msgstr "Trebuie restaurat manual."
+
+#. translators: %s: Job ID
+#: admin.php:2603
+#, php-format
+msgid "Job ID: %s"
+msgstr "ID sarcină: %s"
+
+#: admin.php:1427
+msgid "Job deleted"
+msgstr "Sarcină ștearsă"
+
+#: admin.php:4303
+msgid "Known backups (raw)"
+msgstr "Backupuri cunoscute (date brute)"
+
+#: templates/wp-admin/settings/take-backup.php:39
+msgid "Last log message"
+msgstr "Ultimul mesaj din jurnal"
+
+#: class-ahoibackups.php:3387
+msgid "Latest status:"
+msgstr "Ultima stare:"
+
+#: includes/class-http-error-descriptions.php:47
+msgid "Length Required"
+msgstr "Lungime obligatorie"
+
+#: class-ahoibackups.php:4522
+msgid "Links to images and other content on the pages will continue to use https, so check that the site can be reached over https."
+msgstr "Legăturile către imagini și alt conținut din pagini vor folosi în continuare https, deci verifică dacă site-ul poate fi accesat prin https."
+
+#: admin.php:490
+msgid "Loading log file"
+msgstr "Încarc fișierul jurnal"
+
+#: admin.php:470
+msgid "Loading..."
+msgstr "Încarc..."
+
+#: admin.php:493
+msgid "Local backup upload has started; please check the log file to see the upload progress"
+msgstr "Încărcarea backupului local a început; consultă fișierul jurnal pentru a vedea progresul"
+
+#: admin.php:1324
+msgid "Local files deleted:"
+msgstr "Fișiere locale șterse:"
+
+#: includes/class-http-error-descriptions.php:56
+msgid "Locked"
+msgstr "Blocat"
+
+#: templates/wp-admin/settings/form-contents.php:132
+msgid "Log more information about the backup process, and show debugging output from all plugins on this page"
+msgstr "Înregistrează mai multe informații despre procesul de backup și arată în această pagină mesajele de depanare ale tuturor modulelor"
+
+#: templates/wp-admin/settings/tab-backups.php:19
+msgid "Look inside the backup directory on your web server for backups which you have placed there yourself."
+msgstr "Caută în directorul de backup de pe serverul web backupuri pe care le-ai pus tu acolo."
+
+#: templates/wp-admin/settings/tab-backups.php:21
+msgid "Look inside your Google Drive folder for existing backups."
+msgstr "Caută backupuri existente în directorul tău din Google Drive."
+
+#. translators: 1: Entity type, 2: File name
+#: restorer.php:575
+#, php-format
+msgid "Looking for %1$s archive: file name: %2$s"
+msgstr "Caut arhiva %1$s: nume fișier: %2$s"
+
+#: includes/class-http-error-descriptions.php:77
+msgid "Loop Detected"
+msgstr "Buclă detectată"
+
+#. translators: Short date format, see
+#. https://www.php.net/manual/datetime.format.php
+#: class-ahoibackups.php:5295
+msgid "M d, Y G:i"
+msgstr "j M Y, H:i"
+
+#: admin.php:2248
+msgid "Memory limit"
+msgstr "Limită de memorie"
+
+#: includes/class-http-error-descriptions.php:41
+msgid "Method Not Allowed"
+msgstr "Metodă nepermisă"
+
+#: includes/class-http-error-descriptions.php:54
+msgid "Misdirected Request"
+msgstr "Cerere direcționată greșit"
+
+#: admin.php:522
+msgid "Missing pages:"
+msgstr "Pagini lipsă:"
+
+#: ahoibackups.php:231
+msgid "Monthly"
+msgstr "Lunar"
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:188
+msgid "Most likely, WordPress did not correctly unpack the plugin when installing it."
+msgstr "Cel mai probabil, WordPress nu a despachetat corect modulul la instalare."
+
+#: ahoibackups.php:314
+msgid "Most likely, WordPress malfunctioned when copying the plugin files."
+msgstr "Cel mai probabil, WordPress nu a copiat corect fișierele modulului."
+
+#: includes/class-http-error-descriptions.php:25
+msgid "Moved Permanently."
+msgstr "Mutat permanent."
+
+#: restorer.php:904
+msgid "Moving old data out of the way..."
+msgstr "Mut din drum datele vechi..."
+
+#: restorer.php:905
+msgid "Moving unpacked backup into place..."
+msgstr "Mut la locul lui backupul despachetat..."
+
+#: includes/class-http-error-descriptions.php:24
+msgid "Multiple Choices."
+msgstr "Mai multe opțiuni."
+
+#: class-ahoibackups.php:1805
+msgid "Must-use plugins"
+msgstr "Module obligatorii"
+
+#. translators: %s: Username
+#: methods/googledrive.php:693
+#, php-format
+msgid "Name: %s."
+msgstr "Nume: %s."
+
+#: admin.php:703
+msgid "Neither the PHP zip module nor a zip executable are available on your webserver."
+msgstr "Pe serverul web nu sunt disponibile nici modulul PHP zip, nici un executabil zip."
+
+#: includes/class-http-error-descriptions.php:79
+msgid "Network Authentication Required"
+msgstr "Autentificare în rețea obligatorie"
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:130
+msgid "Next"
+msgstr "Următorul"
+
+#: templates/wp-admin/advanced/cron-events.php:10
+msgid "Next run"
+msgstr "Următoarea rulare"
+
+#: templates/wp-admin/settings/take-backup.php:12
+msgid "Next scheduled backups"
+msgstr "Următoarele backupuri programate"
+
+#: admin.php:2311
+msgid "No"
+msgstr "Nu"
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:372
+#, php-format
+msgid "No %s settings were found"
+msgstr "Nu am găsit setări pentru %s"
+
+#: admin.php:2898
+msgid "No backup has been completed"
+msgstr "Niciun backup nu s-a terminat"
+
+#: admin.php:678
+msgid "No backups can run (even &quot;Backup Now&quot;) unless either you have set up a facility to call the scheduler manually, or until it is enabled."
+msgstr "Niciun backup nu poate rula (nici măcar „Fă backup acum”) decât dacă ai configurat o metodă de a porni manual planificatorul sau până când acesta este activat."
+
+#: backup.php:1634
+msgid "No database tables found"
+msgstr "Nu am găsit tabele în baza de date"
+
+#: admin.php:1703
+msgid "No local copy present."
+msgstr "Nu există o copie locală."
+
+#: class-ahoibackups.php:514
+msgid "No log files were found."
+msgstr "Nu am găsit fișiere jurnal."
+
+#: includes/class-updater.php:219
+msgid "No published release was found on GitHub."
+msgstr "Nu am găsit nicio versiune publicată pe GitHub."
+
+#: methods/googledrive.php:598
+msgid "No refresh token was received from Google."
+msgstr "Nu am primit de la Google un token de reîmprospătare."
+
+#: includes/class-wpadmin-commands.php:94
+msgid "No such backup set exists"
+msgstr "Nu există un astfel de set de backup"
+
+#: admin.php:3136
+msgid "None"
+msgstr "Niciunul"
+
+#: includes/class-http-error-descriptions.php:42
+msgid "Not Acceptable"
+msgstr "Inacceptabil"
+
+#: includes/class-http-error-descriptions.php:78
+msgid "Not Extended"
+msgstr "Neextins"
+
+#: includes/class-http-error-descriptions.php:40
+msgid "Not Found."
+msgstr "Nu am găsit."
+
+#: includes/class-http-error-descriptions.php:70
+msgid "Not Implemented"
+msgstr "Neimplementat"
+
+#: includes/class-http-error-descriptions.php:28
+msgid "Not Modified."
+msgstr "Nemodificat."
+
+#: templates/wp-admin/settings/form-contents.php:62
+msgid "Not connected. Fill in the client ID and the client secret, and save the settings. The button for connecting will then be shown here."
+msgstr "Neconectat. Completează ID-ul și secretul clientului, apoi salvează setările. Butonul de conectare va apărea aici."
+
+#: admin.php:2291
+msgid "Not installed"
+msgstr "Neinstalat"
+
+#: admin.php:2635
+msgid "Note: the progress bar below is based on stages, NOT time."
+msgstr "Notă: bara de progres de mai jos arată etapele, NU timpul."
+
+#: admin.php:198 admin.php:215 admin.php:222 admin.php:264 admin.php:292
+msgid "Nothing currently scheduled"
+msgstr "Nu este programat nimic"
+
+#: admin.php:472
+msgid "Nothing yet logged"
+msgstr "Încă nu există înregistrări în jurnal"
+
+#: admin.php:707
+msgid "Notice"
+msgstr "Notificare"
+
+#: includes/class-wpadmin-commands.php:252
+msgid "Now press Restore again to proceed."
+msgstr "Acum apasă din nou Restaurează pentru a continua."
+
+#: includes/class-wpadmin-commands.php:227
+msgid "Now press Restore to proceed."
+msgstr "Acum apasă Restaurează pentru a continua."
+
+#: admin.php:2689 admin.php:2700 admin.php:2737 admin.php:2741
+#: includes/class-storage-methods-interface.php:267 restorer.php:595
+msgid "OK"
+msgstr "OK"
+
+#: admin.php:1543 includes/class-commands.php:317
+msgid "OK."
+msgstr "OK."
+
+#: includes/class-http-error-descriptions.php:50
+msgid "Often the result of too much data being encoded as a query-string of a GET request, in which it should be converted to a POST request."
+msgstr "Apare de obicei când sunt trimise prea multe date în adresa unei cereri GET; în acest caz ar trebui folosită o cerere POST."
+
+#: restorer.php:3344
+msgid "Old ABSPATH:"
+msgstr "ABSPATH vechi:"
+
+#: admin.php:2650
+msgid "Old folder removal failed for some reason."
+msgstr "Directoarele vechi nu au putut fi înlăturate."
+
+#: admin.php:2648
+msgid "Old folders successfully removed."
+msgstr "Directoarele vechi au fost înlăturate cu succes."
+
+#: restorer.php:2515 restorer.php:3315 restorer.php:3404
+msgid "Old table prefix:"
+msgstr "Prefix vechi al tabelelor:"
+
+#: includes/class-wpadmin-commands.php:795
+msgid "Once"
+msgstr "O dată"
+
+#: includes/class-backup-history.php:734
+msgid "One or more backups has been added from scanning remote storage; note that these backups will not be automatically deleted through the \"retain\" settings; if/when you wish to delete them then you must do so manually."
+msgstr "Unul sau mai multe backupuri au fost adăugate după scanarea stocării la distanță; aceste backupuri nu vor fi șterse automat după setările de păstrare; dacă vrei să le ștergi, trebuie să o faci manual."
+
+#: admin.php:3094 templates/wp-admin/settings/backupnow-modal.php:18
+#: templates/wp-admin/settings/existing-backups-table.php:51
+msgid "Only allow this backup to be deleted manually (i.e. keep it even if retention limits are hit)."
+msgstr "Permite numai ștergerea manuală a acestui backup (îl păstrează chiar dacă este atinsă limita de păstrare)."
+
+#: includes/class-wpadmin-commands.php:132
+msgid "Only the WordPress database can be restored; you will need to deal with the external database manually."
+msgstr "Numai baza de date WordPress poate fi restaurată; de baza de date externă va trebui să te ocupi manual."
+
+#: class-ahoibackups.php:4603
+msgid "Only the first site of the network will be accessible."
+msgstr "Numai primul site din rețea va fi accesibil."
+
+#: admin.php:4338
+msgid "Options (raw)"
+msgstr "Opțiuni (date brute)"
+
+#: class-ahoibackups.php:1821
+msgid "Others"
+msgstr "Altele"
+
+#: includes/class-wpadmin-commands.php:229
+#: includes/class-wpadmin-commands.php:254
+msgid "Otherwise, cancel and correct any problems first."
+msgstr "Altfel, anulează și rezolvă mai întâi problemele."
+
+#: admin.php:450
+msgid "PHP information"
+msgstr "Informații PHP"
+
+#: class-ahoibackups.php:4524
+msgid "Pages may contain links to images and other content over http, which browsers may block on a site which uses https."
+msgstr "Paginile ar putea conține legături către imagini și alt conținut prin http, pe care navigatoarele le pot bloca pe un site care folosește https."
+
+#: includes/class-http-error-descriptions.php:49
+msgid "Payload Too Large"
+msgstr "Cerere prea mare"
+
+#: admin.php:2240
+msgid "Peak memory usage"
+msgstr "Maximul de memorie folosită"
+
+#: includes/class-http-error-descriptions.php:31
+msgid "Permanent Redirect."
+msgstr "Redirecționare permanentă."
+
+#: templates/wp-admin/settings/existing-backups-table.php:119
+msgid "Please allow time for the communications with the remote storage to complete."
+msgstr "Așteaptă până se termină comunicarea cu stocarea la distanță."
+
+#: class-ahoibackups.php:2900
+msgid "Please check the backup directory and ensure it is writable so that backups may continue."
+msgstr "Verifică dacă directorul de backup poate fi scris, pentru ca backupurile să poată continua."
+
+#: admin.php:523
+msgid "Please check the error log for more details"
+msgstr "Verifică jurnalul de erori pentru mai multe detalii"
+
+#: admin.php:486
+msgid "Please check the following:"
+msgstr "Verifică următoarele:"
+
+#: admin.php:474
+msgid "Please choose a valid Ahoi Backups export file."
+msgstr "Alege un fișier valid, exportat din Ahoi Backups."
+
+#: methods/googledrive.php:471
+msgid "Please create a new Google Drive project and reconnect with Ahoi Backups."
+msgstr "Creează un proiect nou Google Drive și reconectează-l la Ahoi Backups."
+
+#: admin.php:498
+msgid "Please enter a file extension, like zip"
+msgstr "Introdu o extensie de fișier, de ex. zip"
+
+#: admin.php:499
+msgid "Please enter a valid file extension"
+msgstr "Introdu o extensie de fișier validă"
+
+#: admin.php:501
+msgid "Please enter a valid file name prefix"
+msgstr "Introdu un prefix valid pentru numele fișierului"
+
+#: admin.php:500
+msgid "Please enter characters that begin the filename which you would like to exclude"
+msgstr "Introdu caracterele cu care începe numele fișierelor pe care vrei să le excluzi"
+
+#: admin.php:502
+msgid "Please enter part of the file name"
+msgstr "Introdu o parte din numele fișierului"
+
+#: admin.php:471
+msgid "Please fill in the required information."
+msgstr "Completează informațiile obligatorii."
+
+#: admin.php:4245
+msgid "Please refresh the settings page and try again"
+msgstr "Reîmprospătează pagina de setări și încearcă din nou"
+
+#: admin.php:4210
+msgid "Please reload the settings page before trying to save settings."
+msgstr "Reîncarcă pagina de setări înainte să încerci să salvezi setările."
+
+#: admin.php:496
+msgid "Please select a file/folder which you would like to exclude"
+msgstr "Selectează fișierul/directorul pe care vrei să-l excluzi"
+
+#: admin.php:497
+msgid "Please select a folder in which the files/directories you would like to exclude are located"
+msgstr "Selectează directorul în care se află fișierele/directoarele pe care vrei să le excluzi"
+
+#: admin.php:462
+msgid "Please select at least one, and then try again."
+msgstr "Selectează cel puțin una, apoi încearcă din nou."
+
+#: restorer.php:2400
+msgid "Please supply the requested information, and then continue."
+msgstr "Completează informațiile cerute, apoi continuă."
+
+#: methods/googledrive.php:73
+msgid "Please try to connect again."
+msgstr "Încearcă să te conectezi din nou."
+
+#: class-ahoibackups.php:1802
+msgid "Plugin"
+msgstr "Modul"
+
+#: templates/wp-admin/settings/tab-about.php:23
+msgid "Plugin page"
+msgstr "Pagina modulului"
+
+#: class-ahoibackups.php:1802
+msgid "Plugins"
+msgstr "Module"
+
+#: backup.php:3173
+msgid "Possible causes include that the link points to an invalid or inaccessible location."
+msgstr "O cauză posibilă este că legătura trimite la o locație invalidă sau inaccesibilă."
+
+#: includes/class-http-error-descriptions.php:48
+msgid "Precondition Failed"
+msgstr "Condiție prealabilă neîndeplinită"
+
+#: includes/class-http-error-descriptions.php:60
+msgid "Precondition Required"
+msgstr "Condiție prealabilă obligatorie"
+
+#: admin.php:519
+msgid "Preparing backup files"
+msgstr "Pregătesc fișierele de backup"
+
+#: admin.php:3245
+msgid "Press here to download or browse"
+msgstr "Apasă aici pentru a descărca sau răsfoi"
+
+#: includes/class-http-error-descriptions.php:49
+msgid "Previously called \"Request Entity Too Large\"."
+msgstr "Anterior numit „Entitatea cererii prea mare”."
+
+#. translators: %s: Table engine and table name
+#: restorer.php:2716
+#, php-format
+msgid "Processing table (%s)"
+msgstr "Procesez tabelul (%s)"
+
+#: includes/class-http-error-descriptions.php:43
+msgid "Proxy Authentication Required"
+msgstr "Autentificare proxy obligatorie"
+
+#: admin.php:2516
+msgid "Pruning old backup sets"
+msgstr "Elimin seturile vechi de backup"
+
+#: includes/class-http-error-descriptions.php:52
+msgid "Range Not Satisfiable"
+msgstr "Interval nesatisfăcut"
+
+#: admin.php:451
+msgid "Raw backup history"
+msgstr "Istoricul brut al backupurilor"
+
+#: templates/wp-admin/advanced/db-size.php:14
+msgid "Records"
+msgstr "Înregistrări"
+
+#: templates/wp-admin/advanced/db-size.php:8
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+#: admin.php:469
+msgid "Reload the page and try again."
+msgstr "Reîncarcă pagina și încearcă din nou."
+
+#: admin.php:1325
+msgid "Remote files deleted:"
+msgstr "Fișiere șterse din stocarea la distanță:"
+
+#: templates/wp-admin/settings/form-contents.php:29
+msgid "Remote storage"
+msgstr "Stocare la distanță"
+
+#. translators: %s: Remote storage name
+#: templates/wp-admin/settings/existing-backups-table.php:58
+#, php-format
+msgid "Remote storage: %s"
+msgstr "Stocare la distanță: %s"
+
+#: admin.php:2645
+msgid "Remove old directories"
+msgstr "Înlătură directoarele vechi"
+
+#: admin.php:2645
+msgid "Remove old folders"
+msgstr "Înlătură directoarele vechi"
+
+#: templates/wp-admin/settings/form-contents.php:111
+msgid "Reporting"
+msgstr "Raportare"
+
+#: includes/class-http-error-descriptions.php:62
+msgid "Request Header Fields Too Large"
+msgstr "Câmpurile antetului cererii sunt prea mari"
+
+#: includes/class-http-error-descriptions.php:44
+msgid "Request Timeout"
+msgstr "Timpul cererii a expirat"
+
+#. translators: 1: Database/table character set unique code
+#: restorer.php:3534
+#, php-format
+msgid "Requested character set (%1$s) is not allowed in SET NAMES."
+msgstr "Setul de caractere cerut (%1$s) nu este permis în SET NAMES."
+
+#. translators: 1: Requested character set, 2: Fallback character set.
+#. translators: 1: Requested charset, 2: Fallback charset
+#: restorer.php:2656 restorer.php:3526
+#, php-format
+msgid "Requested character set (%1$s) is not present - changing to %2$s."
+msgstr "Setul de caractere cerut (%1$s) nu există - îl schimb în %2$s."
+
+#. translators: 1: Table collation name that does not exist, 2: Table collation
+#. name to change to
+#: restorer.php:2713
+#, php-format
+msgid "Requested table collation (%1$s) is not present - changing to %2$s."
+msgid_plural "Requested table collations (%1$s) are not present - changing to %2$s."
+msgstr[0] "Colaționarea cerută a tabelului (%1$s) nu există - o schimb în %2$s."
+msgstr[1] "Colaționările cerute ale tabelelor (%1$s) nu există - le schimb în %2$s."
+msgstr[2] "Colaționările cerute ale tabelelor (%1$s) nu există - le schimb în %2$s."
+
+#. translators: %s: Table engine name
+#: restorer.php:2608
+#, php-format
+msgid "Requested table engine (%s) is not present - changing to MyISAM."
+msgstr "Motorul de tabel cerut (%s) nu există - îl schimb în MyISAM."
+
+#: admin.php:449
+msgid "Requesting start of backup..."
+msgstr "Cer pornirea backupului..."
+
+#: templates/wp-admin/settings/tab-backups.php:19
+msgid "Rescan local folder for new backup sets"
+msgstr "Rescanează directorul local pentru seturi noi de backup"
+
+#: templates/wp-admin/settings/tab-backups.php:21
+msgid "Rescan remote storage"
+msgstr "Rescanează stocarea la distanță"
+
+#: admin.php:426
+msgid "Rescanning (looking for backups that you have uploaded manually into the internal backup store)..."
+msgstr "Rescanez (caut backupuri pe care le-ai încărcat manual în directorul de backup)..."
+
+#: admin.php:427
+msgid "Rescanning remote and local storage for backup sets..."
+msgstr "Rescanez stocarea la distanță și cea locală pentru seturi de backup..."
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:43
+msgid "Restoration"
+msgstr "Restaurare"
+
+#: admin.php:3794
+msgid "Restoration progress:"
+msgstr "Progresul restaurării:"
+
+#: admin.php:464 admin.php:3330
+msgid "Restore"
+msgstr "Restaurează"
+
+#: admin.php:3781 templates/wp-admin/settings/delete-and-restore-modals.php:38
+msgid "Restore backup"
+msgstr "Restaurează backupul"
+
+#: admin.php:521
+msgid "Restore error:"
+msgstr "Eroare la restaurare:"
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:67
+msgid "Restore operations are disabled"
+msgstr "Operațiile de restaurare sunt dezactivate"
+
+#. translators: %s: Constant name (DISALLOW_FILE_MODS)
+#: restorer.php:667
+#, php-format
+msgid "Restore operations are disabled by the %s constant."
+msgstr "Operațiile de restaurare sunt dezactivate de constanta %s."
+
+#. translators: 1: the total number of files already restored, 2: the total
+#. number of files to be restored
+#: admin.php:511
+#, php-format
+msgid "Restoring %1$s files out of %2$s"
+msgstr "Restaurez fișierul %1$s din %2$s"
+
+#. translators: %s: Stored routine name
+#: admin.php:515
+#, php-format
+msgid "Restoring stored routine: %s"
+msgstr "Restaurez rutina stocată: %s"
+
+#. translators: %s: Database table name
+#: admin.php:513
+#, php-format
+msgid "Restoring table: %s"
+msgstr "Restaurez tabelul: %s"
+
+#: restorer.php:906
+msgid "Restoring the database (on a large site this can take a long time - if it times out (which can happen if your web hosting company has configured your hosting to limit resources) then you should use a different method, such as phpMyAdmin)..."
+msgstr "Restaurez baza de date (pe un site mare poate dura mult - dacă timpul permis expiră (de exemplu, dacă firma de găzduire limitează resursele), folosește altă metodă, cum ar fi phpMyAdmin)..."
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:54
+msgid "Restoring will replace this site's themes, plugins, uploads, database and/or other content directories (according to what is contained in the backup set, and your selection)."
+msgstr "Restaurarea va înlocui temele, modulele, încărcările, baza de date și/sau alte directoare de conținut ale acestui site (în funcție de ce conține setul de backup și de ce alegi)."
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:48
+msgid "Retrieving (if necessary) and preparing backup files..."
+msgstr "Preiau (dacă este nevoie) și pregătesc fișierele de backup..."
+
+#: admin.php:2652 admin.php:3722 admin.php:3734 admin.php:3745 admin.php:3981
+msgid "Return to Ahoi Backups configuration"
+msgstr "Înapoi la configurarea Ahoi Backups"
+
+#. translators: %s: SQL line
+#: restorer.php:3772
+#, php-format
+msgid "SQL remained at the end of the backup that could not be executed: %s"
+msgstr "La sfârșitul backupului a rămas cod SQL care nu a putut fi executat: %s"
+
+#: templates/wp-admin/settings/form-contents.php:157
+msgid "SSL certificates"
+msgstr "Certificate SSL"
+
+#: admin.php:529
+msgid "Save Changes"
+msgstr "Salvează modificările"
+
+#: admin.php:522
+msgid "Saving the permalinks again, in Settings > Permalinks, usually solves this."
+msgstr "De obicei, problema se rezolvă dacă salvezi din nou legăturile permanente, în Setări > Legături permanente."
+
+#: templates/wp-admin/settings/form-contents.php:2
+msgid "Schedule"
+msgstr "Program"
+
+#: admin.php:489
+msgid "Search"
+msgstr "Caută"
+
+#: includes/class-search-replace.php:98
+msgid "Search and replacing table:"
+msgstr "Caut și înlocuiesc în tabelul:"
+
+#: templates/wp-admin/advanced/db-size.php:6
+msgid "Search for table"
+msgstr "Caută un tabel"
+
+#: includes/class-http-error-descriptions.php:27
+msgid "See Other."
+msgstr "Vezi altundeva."
+
+#: admin.php:526
+msgid "See the browser console log for more information."
+msgstr "Vezi jurnalul consolei navigatorului pentru mai multe informații."
+
+#: includes/class-updater.php:143
+msgid "See the releases page on GitHub."
+msgstr "Vezi pagina cu versiuni de pe GitHub."
+
+#: class-ahoibackups.php:4941
+msgid "Select All"
+msgstr "Selectează tot"
+
+#: admin.php:488
+msgid "Select a file to view information about it"
+msgstr "Selectează un fișier pentru a vedea informații despre el"
+
+#: templates/wp-admin/settings/exclude-modal.php:33
+msgid "Select a file/folder which you would like to exclude"
+msgstr "Selectează fișierul/directorul pe care vrei să-l excluzi"
+
+#: templates/wp-admin/settings/exclude-modal.php:8
+msgid "Select a way to exclude files or directories from the backup"
+msgstr "Alege o metodă de a exclude fișiere sau directoare din backup"
+
+#: templates/wp-admin/settings/exclude-modal.php:78
+msgid "Select the folder in which the files or sub-directories you would like to exclude are located"
+msgstr "Selectează directorul în care se află fișierele sau subdirectoarele pe care vrei să le excluzi"
+
+#: templates/wp-admin/settings/upload-backups-modal.php:3
+msgid "Select the remote storage destinations you want to upload this backup set to"
+msgstr "Selectează destinațiile de stocare la distanță în care vrei să încarci acest set de backup"
+
+#. translators: %s: email address
+#: templates/wp-admin/settings/form-contents.php:120
+#, php-format
+msgid "Send a report after each backup to %s"
+msgstr "Trimite un raport după fiecare backup la %s"
+
+#: templates/wp-admin/settings/form-contents.php:30
+msgid "Send backups to Google Drive"
+msgstr "Trimite backupurile în Google Drive"
+
+#: admin.php:4123
+msgid "Send this backup to Google Drive"
+msgstr "Trimite acest backup în Google Drive"
+
+#: admin.php:731
+msgid "Sending backups to Google Drive is turned on, but Google Drive is not connected."
+msgstr "Trimiterea backupurilor în Google Drive este activată, dar Google Drive nu este conectat."
+
+#: includes/class-http-error-descriptions.php:72
+msgid "Service Unavailable"
+msgstr "Serviciu indisponibil"
+
+#: templates/wp-admin/settings/form-contents.php:90
+msgid "Set up the OAuth consent screen and publish the app (\"In production\"). While it is in testing, Google ends the connection after 7 days."
+msgstr "Configurează ecranul de consimțământ OAuth și publică aplicația („In production”). Cât timp este în testare, Google închide conexiunea după 7 zile."
+
+#: restorer.php:2944
+msgid "Setting the database connection character et failed; aborting restore operation."
+msgstr "Nu am putut să setez setul de caractere al conexiunii la baza de date; opresc restaurarea."
+
+#: admin.php:627 admin.php:2028
+msgid "Settings"
+msgstr "Setări"
+
+#: templates/wp-admin/settings/form-contents.php:128
+msgid "Show advanced settings"
+msgstr "Arată setările avansate"
+
+#: templates/wp-admin/settings/existing-backups-table.php:109
+msgid "Show all backups..."
+msgstr "Arată toate backupurile..."
+
+#: templates/wp-admin/settings/existing-backups-table.php:109
+msgid "Show more backups..."
+msgstr "Arată mai multe backupuri..."
+
+#: admin.php:2360
+msgid "Show raw backup and file list"
+msgstr "Arată datele brute ale backupurilor și lista de fișiere"
+
+#: restorer.php:3297
+msgid "Site home:"
+msgstr "Adresa site-ului:"
+
+#: templates/wp-admin/advanced/advanced-tools.php:6
+#: templates/wp-admin/advanced/site-info.php:3
+msgid "Site information"
+msgstr "Informații despre site"
+
+#: class-ahoibackups.php:4610 restorer.php:3330
+msgid "Site information:"
+msgstr "Informații despre site:"
+
+#: templates/wp-admin/advanced/advanced-tools.php:7
+#: templates/wp-admin/advanced/total-size.php:3
+msgid "Site size"
+msgstr "Dimensiunea site-ului"
+
+#. translators: %s: Database size in MB
+#: class-ahoibackups.php:1759
+#, php-format
+msgid "Size: %s MB"
+msgstr "Dimensiune: %s MB"
+
+#: restorer.php:3318
+msgid "Skipped tables:"
+msgstr "Tabele omise:"
+
+#: restorer.php:563
+msgid "Skipping restoration of WordPress core when importing a single site into a multisite installation."
+msgstr "Omit restaurarea nucleului WordPress la importul unui singur site într-o instalare multi-site."
+
+#. translators: 1: Table name, 2: Last table name
+#: restorer.php:3955
+#, php-format
+msgid "Skipping table %1$s: already restored on a prior run; next table to restore: %2$s"
+msgstr "Omit tabelul %1$s: a fost deja restaurat la o rulare anterioară; următorul tabel de restaurat: %2$s"
+
+#. translators: %s: Table name to be excluded (could be users or usermeta)
+#: restorer.php:3946
+#, php-format
+msgid "Skipping table %s: this table will not be restored"
+msgstr "Omit tabelul %s: acest tabel nu va fi restaurat"
+
+#. translators: %s: Table name to be excluded (user's chosen)
+#: restorer.php:3949
+#, php-format
+msgid "Skipping table %s: user has chosen not to restore this table"
+msgstr "Omit tabelul %s: ai ales să nu restaurezi acest tabel"
+
+#: restorer.php:578
+msgid "Skipping: this archive was already restored."
+msgstr "Omis: această arhivă a fost deja restaurată."
+
+#: admin.php:435
+msgid "Some files are still downloading or being processed - please wait."
+msgstr "Unele fișiere încă se descarcă sau se procesează - așteaptă."
+
+#: admin.php:1915
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Regret, nu ai permisiunea să accesezi această pagină."
+
+#: methods/googledrive.php:524
+msgid "Specifically, you are looking for the component that sends output (most likely PHP warnings/errors) before the page begins."
+msgstr "Mai exact, trebuie să găsești componenta care trimite conținut (cel mai probabil avertizări/erori PHP) înainte să înceapă pagina."
+
+#: templates/wp-admin/settings/form-contents.php:135
+msgid "Split archives every"
+msgstr "Împarte arhivele la fiecare"
+
+#: restorer.php:3249
+msgid "Split line to avoid exceeding maximum packet size"
+msgstr "Am împărțit linia pentru a nu depăși dimensiunea maximă a pachetului"
+
+#: admin.php:1543 admin.php:1558 includes/class-commands.php:317
+msgid "Start backup"
+msgstr "Pornește backupul"
+
+#: templates/wp-admin/settings/form-contents.php:39
+msgid "Status"
+msgstr "Stare"
+
+#: includes/class-http-error-descriptions.php:40
+msgid "Subsequent requests by the client are permissible."
+msgstr "Clientul poate să facă cereri ulterioare."
+
+#: methods/googledrive.php:685
+msgid "Success"
+msgstr "Succes"
+
+#: class-ahoibackups.php:3297
+msgid "Successful"
+msgstr "Reușit"
+
+#: class-ahoibackups.php:3355
+msgid "Successful with warnings"
+msgstr "Reușit, cu avertizări"
+
+#: class-ahoibackups.php:4600 restorer.php:3325
+msgid "Such a backup cannot be restored here."
+msgstr "Un astfel de backup nu poate fi restaurat aici."
+
+#: admin.php:3671 admin.php:3680
+msgid "Sufficient information about the in-progress restoration operation could not be found."
+msgstr "Nu am găsit informații suficiente despre restaurarea în desfășurare."
+
+#. translators: 1: Table name, 2: Row count
+#: backup.php:2104
+#, php-format
+msgid "Table %1$s has very many rows (%2$s) - we hope your web hosting company gives you enough resources to dump out that table in the backup."
+msgstr "Tabelul %1$s are foarte multe rânduri (%2$s) - sperăm că firma de găzduire îți oferă destule resurse pentru a-l exporta în backup."
+
+#: templates/wp-admin/advanced/db-size.php:13
+msgid "Table name"
+msgstr "Nume tabel"
+
+#. translators: %s: String 'option' for table
+#. translators: %s: String 'usermeta' for table
+#: restorer.php:4482 restorer.php:4568
+#, php-format
+msgid "Table prefix has changed: changing %s table field(s) accordingly:"
+msgstr "Prefixul tabelelor s-a schimbat: modific corespunzător %s câmpuri din tabel:"
+
+#: admin.php:2225
+msgid "Table prefix:"
+msgstr "Prefix tabele:"
+
+#: templates/wp-admin/settings/take-backup.php:44
+msgid "Take a new backup"
+msgstr "Fă un backup nou"
+
+#: includes/class-http-error-descriptions.php:26
+msgid "Tells the client to look at (browse to) another URL."
+msgstr "Îi spune clientului să acceseze alt URL."
+
+#: includes/class-http-error-descriptions.php:30
+msgid "Temporary Redirect."
+msgstr "Redirecționare temporară."
+
+#: admin.php:486
+msgid "That you are attempting to upload a zip file previously created by Ahoi Backups."
+msgstr "Dacă fișierul zip pe care încerci să-l încarci a fost creat anterior de Ahoi Backups."
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:520
+#, php-format
+msgid "The %s authentication could not go ahead, because something else on your site is breaking it."
+msgstr "Autentificarea %s nu a putut continua, deoarece altceva de pe site-ul tău o împiedică."
+
+#. translators: %s: DISALLOW_FILE_MODS constant name, wrapped in a <code> tag
+#: templates/wp-admin/settings/delete-and-restore-modals.php:72
+#, php-format
+msgid "The %s constant is currently active on this site."
+msgstr "Constanta %s este activă pe acest site."
+
+#: admin.php:664 templates/wp-admin/settings/take-backup.php:8
+msgid "The 'Backup Now' button is disabled as your backup directory is not writable (go to the 'Settings' tab and find the relevant option)."
+msgstr "Butonul „Fă backup acum” este dezactivat deoarece directorul de backup nu poate fi scris (mergi la fila „Setări” și caută opțiunea corespunzătoare)."
+
+#: restorer.php:4302
+msgid "The Database connection has been closed and cannot be reopened."
+msgstr "Conexiunea la baza de date a fost închisă și nu poate fi redeschisă."
+
+#. translators: %s: Maximum execution time in seconds
+#: includes/class-wpadmin-commands.php:115
+#, php-format
+msgid "The PHP setup on this webserver allows only %s seconds for PHP to run, and does not allow this limit to be raised."
+msgstr "Configurația PHP a acestui server web permite rularea PHP numai %s secunde și nu permite mărirea acestei limite."
+
+#: includes/class-http-error-descriptions.php:50
+msgid "The URI provided was too long for the server to process"
+msgstr "URI-ul trimis a fost prea lung pentru a fi procesat de server"
+
+#: restorer.php:1749 restorer.php:1798
+msgid "The WordPress content folder (wp-content) was not found in this zip file."
+msgstr "Nu am găsit directorul de conținut WordPress (wp-content) în acest fișier zip."
+
+#: class-ahoibackups.php:4946
+msgid "The amount of database tables scanned is near or over the php_max_input_vars value so some tables maybe truncated."
+msgstr "Numărul de tabele scanate este aproape de valoarea php_max_input_vars sau o depășește, deci este posibil ca unele tabele să fie trunchiate."
+
+#. translators: %s: Memory limit in MB
+#: class-ahoibackups.php:700
+#, php-format
+msgid "The amount of memory (RAM) allowed for PHP is very low (%s Mb) - you should increase it to avoid failures due to insufficient memory (consult your web hosting company for more help)"
+msgstr "Memoria (RAM) permisă pentru PHP este foarte mică (%s MB) - ar trebui să o mărești pentru a evita erorile din lipsă de memorie (cere ajutor firmei de găzduire)"
+
+#. translators: 1: Max execution time, 2: Recommended value
+#. translators: 1: Execution time in seconds, 2: Recommended execution time in
+#. seconds
+#: admin.php:672 class-ahoibackups.php:704
+#, php-format
+msgid "The amount of time allowed for WordPress plugins to run is very low (%1$s seconds) - you should increase it to avoid backup failures due to time-outs (consult your web hosting company for more help - it is the max_execution_time PHP setting; the recommended value is %2$s seconds or more)"
+msgstr "Timpul permis pentru rularea modulelor WordPress este foarte scurt (%1$s secunde) - ar trebui să-l mărești pentru a evita eșuarea backupurilor (cere ajutor firmei de găzduire - este setarea PHP max_execution_time; valoarea recomandată este de cel puțin %2$s secunde)"
+
+#: includes/class-filesystem-functions.php:363
+#: includes/class-filesystem-functions.php:385
+msgid "The attempt to undo the double-compression failed."
+msgstr "Încercarea de a anula dubla comprimare a eșuat."
+
+#: includes/class-filesystem-functions.php:387
+msgid "The attempt to undo the double-compression succeeded."
+msgstr "Dubla comprimare a fost anulată cu succes."
+
+#: admin.php:486
+msgid "The available memory on the server."
+msgstr "Memoria disponibilă pe server."
+
+#: includes/class-wpadmin-commands.php:231
+#: includes/class-wpadmin-commands.php:256
+msgid "The backup archive files have been processed, but with some errors."
+msgstr "Arhivele de backup au fost procesate, dar cu unele erori."
+
+#: includes/class-wpadmin-commands.php:229
+#: includes/class-wpadmin-commands.php:254
+msgid "The backup archive files have been processed, but with some warnings."
+msgstr "Arhivele de backup au fost procesate, dar cu unele avertizări."
+
+#: includes/class-wpadmin-commands.php:227
+#: includes/class-wpadmin-commands.php:252
+msgid "The backup archive files have been successfully processed."
+msgstr "Arhivele de backup au fost procesate cu succes."
+
+#: includes/class-storage-methods-interface.php:333
+msgid "The backup archive for this file could not be found."
+msgstr "Nu am găsit arhiva de backup pentru acest fișier."
+
+#: class-ahoibackups.php:3220
+msgid "The backup attempt has finished, apparently unsuccessfully"
+msgstr "Încercarea de backup s-a terminat, aparent fără succes"
+
+#: backup.php:1646
+msgid "The backup directory is not writable (or disk space is full) - the database backup is expected to shortly fail."
+msgstr "Directorul de backup nu poate fi scris (sau discul este plin) - este de așteptat ca backupul bazei de date să eșueze în scurt timp."
+
+#: admin.php:2930
+msgid "The backup directory is writable."
+msgstr "Directorul de backup poate fi scris."
+
+#: admin.php:481 admin.php:2439
+msgid "The backup has finished running"
+msgstr "Backupul s-a terminat"
+
+#: class-ahoibackups.php:3223
+msgid "The backup has not finished; a resumption is scheduled"
+msgstr "Backupul nu s-a terminat; este programată o reluare"
+
+#: class-ahoibackups.php:2228
+msgid "The backup is being aborted for a repeated failure to progress."
+msgstr "Backupul este oprit deoarece nu a progresat după mai multe încercări."
+
+#: restorer.php:600
+msgid "The backup records do not contain information about the proper size of this file."
+msgstr "Înregistrările backupului nu conțin informații despre dimensiunea corectă a acestui fișier."
+
+#: class-ahoibackups.php:3206
+msgid "The backup succeeded (with warnings) and is now complete"
+msgstr "Backupul a reușit (cu avertizări) și acum este complet"
+
+#: class-ahoibackups.php:3200
+msgid "The backup succeeded and is now complete"
+msgstr "Backupul a reușit și acum este complet"
+
+#: admin.php:482
+msgid "The backup was aborted"
+msgstr "Backupul a fost oprit"
+
+#: class-ahoibackups.php:3196 class-ahoibackups.php:3302
+msgid "The backup was aborted by the user"
+msgstr "Backupul a fost oprit de utilizator"
+
+#: includes/class-http-error-descriptions.php:44
+msgid "The client MAY repeat the request without modifications at any later time."
+msgstr "Clientul POATE să repete oricând cererea, fără modificări."
+
+#: includes/class-http-error-descriptions.php:52
+msgid "The client has asked for a portion of the file (byte serving), but the server cannot supply that portion"
+msgstr "Clientul a cerut o porțiune din fișier, dar serverul nu poate să o furnizeze"
+
+#: methods/googledrive.php:471
+msgid "The client has been deleted from the Google Drive API console."
+msgstr "Clientul a fost șters din consola Google Drive API."
+
+#: includes/class-http-error-descriptions.php:43
+msgid "The client must first authenticate itself with the proxy."
+msgstr "Clientul trebuie mai întâi să se autentifice la proxy."
+
+#: includes/class-http-error-descriptions.php:79
+msgid "The client needs to authenticate to gain network access"
+msgstr "Clientul trebuie să se autentifice pentru a primi acces la rețea"
+
+#: includes/class-http-error-descriptions.php:59
+msgid "The client should switch to a different protocol such as TLS/1.3, given in the Upgrade header field."
+msgstr "Clientul ar trebui să treacă la alt protocol, cum ar fi TLS/1.3, indicat în câmpul Upgrade din antet."
+
+#: backup.php:1888 backup.php:1890
+msgid "The database backup has failed"
+msgstr "Backupul bazei de date a eșuat"
+
+#. translators: %s: MySQL version
+#: class-ahoibackups.php:4684
+#, php-format
+msgid "The database backup uses MySQL features not available in the old MySQL version (%s) that this site is running on."
+msgstr "Backupul bazei de date folosește funcționalități MySQL care nu sunt disponibile în versiunea MySQL veche (%s) pe care rulează acest site."
+
+#: includes/class-filesystem-functions.php:356
+msgid "The database file appears to have been compressed twice - probably the website you downloaded it from had a mis-configured webserver."
+msgstr "Fișierul bazei de date pare să fi fost comprimat de două ori - probabil că site-ul de pe care l-ai descărcat avea un server web configurat greșit."
+
+#: class-ahoibackups.php:4416 restorer.php:1208
+msgid "The database file is encrypted."
+msgstr "Fișierul bazei de date este criptat."
+
+#. translators: %s: Database size in KB
+#: class-ahoibackups.php:4423
+#, php-format
+msgid "The database is too small to be a valid WordPress database (size: %s Kb)."
+msgstr "Baza de date este prea mică pentru a fi o bază de date WordPress validă (dimensiune: %s KB)."
+
+#: class-ahoibackups.php:4945
+msgid "The database scan was taking too long and consequently the list of all tables in the database could not be completed."
+msgstr "Scanarea bazei de date a durat prea mult, deci lista tuturor tabelelor nu a putut fi completată."
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4730
+#, php-format
+msgid "The database server that this WordPress site is running on doesn't support the character set (%s) which you are trying to import."
+msgid_plural "The database server that this WordPress site is running on doesn't support the character sets (%s) which you are trying to import."
+msgstr[0] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă setul de caractere (%s) pe care încerci să-l imporți."
+msgstr[1] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă seturile de caractere (%s) pe care încerci să le imporți."
+msgstr[2] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă seturile de caractere (%s) pe care încerci să le imporți."
+
+#. translators: %s: Collations
+#: class-ahoibackups.php:4770
+#, php-format
+msgid "The database server that this WordPress site is running on doesn't support the collation (%s) used in the database which you are trying to import."
+msgid_plural "The database server that this WordPress site is running on doesn't support multiple collations (%s) used in the database which you are trying to import."
+msgstr[0] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă colaționarea (%s) folosită în baza de date pe care încerci să o imporți."
+msgstr[1] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă mai multe colaționări (%s) folosite în baza de date pe care încerci să o imporți."
+msgstr[2] "Serverul bazei de date pe care rulează acest site WordPress nu acceptă mai multe colaționări (%s) folosite în baza de date pe care încerci să o imporți."
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4700
+#, php-format
+msgid "The database uses disallowed connection character set(s): (%s)."
+msgstr "Baza de date folosește seturi de caractere nepermise pentru conexiune: (%s)."
+
+#: restorer.php:1288
+msgid "The directory does not exist"
+msgstr "Directorul nu există"
+
+#: restorer.php:1285
+msgid "The directory does not exist, and the attempt to create it failed"
+msgstr "Directorul nu există, iar încercarea de a-l crea a eșuat"
+
+#: admin.php:4493
+msgid "The download link is broken or the backup file is no longer available"
+msgstr "Legătura de descărcare nu funcționează sau fișierul de backup nu mai este disponibil"
+
+#: admin.php:4491
+msgid "The download link is broken, you may have clicked the link from untrusted source"
+msgstr "Legătura de descărcare nu funcționează; poate ai dat clic pe legătură dintr-o sursă nesigură"
+
+#: admin.php:902
+msgid "The email protocol does not allow a remote backup to be retrieved from an email that has been sent."
+msgstr "Protocolul de email nu permite preluarea unui backup dintr-un email trimis."
+
+#: admin.php:503
+msgid "The exclusion rule which you are trying to add already exists"
+msgstr "Regula de excludere pe care încerci să o adaugi există deja"
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:187
+#, php-format
+msgid "The expected file %s is missing from your Ahoi Backups installation."
+msgstr "Fișierul %s lipsește din instalarea Ahoi Backups."
+
+#. translators: %s: List of corrupted files
+#: admin.php:4430
+#, php-format
+msgid "The file %s has a \"byte order mark\" (BOM) at its beginning."
+msgid_plural "The files %s have a \"byte order mark\" (BOM) at their beginning."
+msgstr[0] "Fișierul %s are la început un „marcaj de ordine a octeților” (BOM)."
+msgstr[1] "Fișierele %s au la început un „marcaj de ordine a octeților” (BOM)."
+msgstr[2] "Fișierele %s au la început un „marcaj de ordine a octeților” (BOM)."
+
+#: admin.php:486
+msgid "The file failed to upload."
+msgstr "Fișierul nu a putut fi încărcat."
+
+#: admin.php:2805
+msgid "The folder exists, but your webserver does not have permission to write to it."
+msgstr "Directorul există, dar serverul web nu are permisiunea să scrie în el."
+
+#: templates/wp-admin/settings/form-contents.php:78
+msgid "The folder is created in your Google Drive. The plugin can only see the files which it has created itself."
+msgstr "Directorul este creat în Google Drive-ul tău. Modulul poate să vadă numai fișierele create de el."
+
+#: includes/class-updater.php:168
+msgid "The folder of the update could not be renamed."
+msgstr "Directorul actualizării nu a putut fi redenumit."
+
+#: admin.php:2800
+msgid "The folder was created, but we had to change its file permissions to 777 (world-writable) to be able to write to it."
+msgstr "Directorul a fost creat, dar a trebuit să-i schimbăm permisiunile în 777 (poate fi scris de oricine) pentru a putea scrie în el."
+
+#. translators: %s: Entity that cannot be restored
+#: templates/wp-admin/settings/delete-and-restore-modals.php:103
+#, php-format
+msgid "The following entity cannot be restored automatically: \"%s\"."
+msgstr "Următorul element nu poate fi restaurat automat: „%s”."
+
+#: class-ahoibackups.php:453
+msgid "The given file was not found, or could not be read."
+msgstr "Fișierul dat nu a fost găsit sau nu a putut fi citit."
+
+#: admin.php:1619 admin.php:1623 class-ahoibackups.php:509
+msgid "The log file could not be read."
+msgstr "Fișierul jurnal nu a putut fi citit."
+
+#: class-ahoibackups.php:3359
+msgid "The log file has been attached to this email."
+msgstr "Fișierul jurnal este atașat la acest email."
+
+#: admin.php:526
+msgid "The number of restore options that will be sent exceeds the configured maximum in your PHP configuration (max_input_vars)."
+msgstr "Numărul opțiunilor de restaurare care vor fi trimise depășește maximul configurat în PHP (max_input_vars)."
+
+#: includes/class-http-error-descriptions.php:60
+msgid "The origin server requires the request to be conditional"
+msgstr "Serverul de origine cere ca cererea să fie condiționată"
+
+#. translators: %s: Remote storage service name.
+#: includes/class-storage-methods-interface.php:335
+#, php-format
+msgid "The remote storage method in use (%s) does not allow us to retrieve files."
+msgstr "Metoda de stocare la distanță folosită (%s) nu ne permite să preluăm fișiere."
+
+#: methods/googledrive.php:73
+msgid "The reply from Google could not be verified."
+msgstr "Răspunsul de la Google nu a putut fi verificat."
+
+#: includes/class-http-error-descriptions.php:39
+msgid "The request contained valid data and was understood by the server, but the server is refusing action."
+msgstr "Cererea conține date valide și a fost înțeleasă de server, dar serverul refuză acțiunea."
+
+#: includes/class-http-error-descriptions.php:47
+msgid "The request did not specify the length of its content, which is required by the requested resource."
+msgstr "Cererea nu a specificat lungimea conținutului, obligatorie pentru resursa cerută."
+
+#: includes/class-http-error-descriptions.php:51
+msgid "The request entity has a media type which the server or resource does not support"
+msgstr "Cererea are un tip media pe care serverul sau resursa nu îl acceptă"
+
+#: includes/class-http-error-descriptions.php:57
+msgid "The request failed because it depended on another request and that request failed (e.g., a PROPPATCH)."
+msgstr "Cererea a eșuat deoarece depindea de altă cerere, care a eșuat (de ex. un PROPPATCH)."
+
+#: includes/class-http-error-descriptions.php:49
+msgid "The request is larger than the server is willing or able to process"
+msgstr "Cererea este mai mare decât poate sau acceptă serverul să proceseze"
+
+#: admin.php:2786
+msgid "The request to the filesystem to create the directory failed."
+msgstr "Cererea către sistemul de fișiere pentru crearea directorului a eșuat."
+
+#: includes/class-http-error-descriptions.php:54
+msgid "The request was directed at a server that is not able to produce a response (for example because of connection reuse)."
+msgstr "Cererea a ajuns la un server care nu poate să dea un răspuns (de exemplu, din cauza reutilizării conexiunii)."
+
+#: includes/class-http-error-descriptions.php:55
+msgid "The request was well-formed but was unable to be followed due to semantic errors."
+msgstr "Cererea a fost formulată corect, dar nu a putut fi urmată din cauza unor erori semantice."
+
+#: includes/class-http-error-descriptions.php:40
+msgid "The requested resource could not be found but may be available in the future"
+msgstr "Resursa cerută nu a fost găsită, dar ar putea fi disponibilă în viitor"
+
+#: includes/class-http-error-descriptions.php:29
+msgid "The requested resource is available only through a proxy, the address for which is provided in the response."
+msgstr "Resursa cerută este disponibilă numai printr-un proxy, a cărui adresă este în răspuns."
+
+#: includes/class-http-error-descriptions.php:42
+msgid "The requested resource is capable of generating only content not acceptable according to the Accept headers sent in the request."
+msgstr "Resursa cerută poate să genereze numai conținut neacceptat de antetele Accept trimise în cerere."
+
+#: includes/class-http-error-descriptions.php:56
+msgid "The resource that is being accessed is locked."
+msgstr "Resursa accesată este blocată."
+
+#: includes/class-http-error-descriptions.php:27
+msgid "The response to the request can be found under another URI using the GET method."
+msgstr "Răspunsul la cerere poate fi găsit la alt URI, cu metoda GET."
+
+#. translators: %s: Operation nonce
+#: admin.php:3792
+#, php-format
+msgid "The restore operation has begun (%s)."
+msgstr "Operația de restaurare a început (%s)."
+
+#: admin.php:430
+msgid "The restore operation has begun."
+msgstr "Operația de restaurare a început."
+
+#: admin.php:678
+msgid "The scheduler is disabled in your WordPress install, via the DISABLE_WP_CRON setting."
+msgstr "Planificatorul este dezactivat în instalarea ta WordPress, prin setarea DISABLE_WP_CRON."
+
+#: includes/class-http-error-descriptions.php:72
+msgid "The server cannot handle the request (because it is overloaded or down for maintenance)"
+msgstr "Serverul nu poate să trateze cererea (este supraîncărcat sau oprit pentru mentenanță)"
+
+#: includes/class-http-error-descriptions.php:53
+msgid "The server cannot meet the requirements of the Expect request-header field."
+msgstr "Serverul nu poate să îndeplinească cerințele câmpului Expect din antetul cererii."
+
+#: includes/class-http-error-descriptions.php:37
+msgid "The server cannot or will not process the request due to an apparent client error (e.g., malformed request syntax, size too large, invalid request message framing, or deceptive request routing)."
+msgstr "Serverul nu poate sau nu vrea să proceseze cererea din cauza unei erori aparente a clientului (de ex. sintaxă greșită, dimensiune prea mare, mesaj invalid sau rutare înșelătoare)."
+
+#: includes/class-http-error-descriptions.php:77
+msgid "The server detected an infinite loop while processing the request."
+msgstr "Serverul a detectat o buclă infinită la procesarea cererii."
+
+#: includes/class-http-error-descriptions.php:48
+msgid "The server does not meet one of the preconditions that the requester put on the request header fields."
+msgstr "Serverul nu îndeplinește una dintre condițiile prealabile din antetul cererii."
+
+#: includes/class-http-error-descriptions.php:74
+msgid "The server does not support the HTTP protocol version used in the request."
+msgstr "Serverul nu acceptă versiunea protocolului HTTP folosită în cerere."
+
+#: includes/class-http-error-descriptions.php:70
+msgid "The server either does not recognize the request method, or it lacks the ability to fulfil the request"
+msgstr "Serverul fie nu recunoaște metoda cererii, fie nu poate să o îndeplinească"
+
+#: includes/class-http-error-descriptions.php:76
+msgid "The server is unable to store the representation needed to complete the request."
+msgstr "Serverul nu poate să stocheze reprezentarea necesară pentru a termina cererea."
+
+#: includes/class-http-error-descriptions.php:62
+msgid "The server is unwilling to process the request because either an individual header field, or all the header fields collectively, are too large."
+msgstr "Serverul nu acceptă să proceseze cererea deoarece un câmp din antet sau toate câmpurile împreună sunt prea mari."
+
+#: includes/class-http-error-descriptions.php:44
+msgid "The server timed out waiting for the request"
+msgstr "Timpul de așteptare al serverului pentru cerere a expirat"
+
+#: includes/class-http-error-descriptions.php:73
+msgid "The server was acting as a gateway or proxy and did not receive a timely response from the upstream server."
+msgstr "Serverul a funcționat ca gateway sau proxy și nu a primit la timp un răspuns de la serverul din amonte."
+
+#: includes/class-http-error-descriptions.php:71
+msgid "The server was acting as a gateway or proxy and received an invalid response from the upstream server."
+msgstr "Serverul a funcționat ca gateway sau proxy și a primit un răspuns invalid de la serverul din amonte."
+
+#. translators: 1: Old PHP version, 2: PHP
+#. translators: 1: PHP version, 2: PHP
+#: class-ahoibackups.php:4575 class-ahoibackups.php:4582
+#, php-format
+msgid "The site in this backup was running on a webserver with version %1$s of %2$s."
+msgstr "Site-ul din acest backup rula pe un server web cu versiunea %1$s a %2$s."
+
+#. translators: charset
+#: restorer.php:3545
+msgid "The site owner has used AHOIBACKUPS_ALLOW_ANY_SET_NAMES to allow this."
+msgstr "Proprietarul site-ului a folosit AHOIBACKUPS_ALLOW_ANY_SET_NAMES pentru a permite asta."
+
+#: templates/wp-admin/advanced/total-size.php:4
+msgid "The size of the files before they are compressed. Files which are excluded in the saved settings are not counted."
+msgstr "Dimensiunea fișierelor înainte de comprimare. Fișierele excluse în setările salvate nu sunt numărate."
+
+#: templates/wp-admin/advanced/cron-events.php:4
+msgid "The tasks which Ahoi Backups has scheduled on this site."
+msgstr "Sarcinile programate de Ahoi Backups pe acest site."
+
+#: includes/class-http-error-descriptions.php:61
+msgid "The user has sent too many requests in a given amount of time"
+msgstr "Utilizatorul a trimis prea multe cereri într-un interval de timp"
+
+#. translators: %s: Error message
+#: restorer.php:4282
+#, php-format
+msgctxt "The user is being told the number of times an error has happened, e.g. An error (27) occurred"
+msgid "An error (%s) occurred:"
+msgstr "A apărut o eroare (%s):"
+
+#: class-ahoibackups.php:4930
+msgid "The users and usermeta tables will be excluded from the restore to prevent conflicts with the existing multisite user structure."
+msgstr "Tabelele users și usermeta vor fi excluse din restaurare pentru a preveni conflictele cu structura existentă a utilizatorilor din multi-site."
+
+#: admin.php:432
+msgid "The web server returned an error code (try again, or check your web server logs)"
+msgstr "Serverul web a returnat un cod de eroare (încearcă din nou sau verifică jurnalele serverului web)"
+
+#. translators: 1: Old site URL, 2: Current site URL
+#: class-ahoibackups.php:4513
+#, php-format
+msgid "The website address in the backup set (%1$s) is slightly different from that of the site now (%2$s)."
+msgstr "Adresa site-ului din setul de backup (%1$s) este ușor diferită de cea a site-ului de acum (%2$s)."
+
+#. translators: %s: Error message
+#: backup.php:4396
+#, php-format
+msgid "The zip engine returned the message: %s."
+msgstr "Motorul zip a returnat mesajul: %s."
+
+#: restorer.php:398
+msgid "The zip file could not be read. It is probably incomplete or damaged: try to download or upload it again."
+msgstr "Fișierul zip nu a putut fi citit. Probabil este incomplet sau deteriorat: încearcă să-l descarci sau să-l încarci din nou."
+
+#: backup.php:4398
+msgid "The zip program of the server cannot create files this large: choose a smaller size for splitting archives in the settings."
+msgstr "Programul zip al serverului nu poate să creeze fișiere atât de mari: alege în setări o dimensiune mai mică pentru împărțirea arhivelor."
+
+#: class-ahoibackups.php:1803
+msgid "Theme"
+msgstr "Temă"
+
+#: class-ahoibackups.php:1803
+msgid "Themes"
+msgstr "Teme"
+
+#: class-ahoibackups.php:4568
+msgid "There are no guarantees that WordPress can handle this."
+msgstr "Nu există nicio garanție că WordPress poate să gestioneze asta."
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4916
+msgid "Therefore it is advised that you take a fresh backup on the source site, using a later version."
+msgstr "De aceea, îți recomandăm să faci un backup nou pe site-ul sursă, cu o versiune mai recentă."
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4923
+msgid "Therefore, affected tables on the current site which already exist will not be replaced by default, to avoid corrupting them (you can review this in the list of tables below)."
+msgstr "De aceea, tabelele afectate care există deja pe site-ul curent nu vor fi înlocuite implicit, pentru a nu le deteriora (poți să verifici asta în lista de tabele de mai jos)."
+
+#: admin.php:902
+msgid "Therefore, please download the attachment from the original backup email and upload it using the \"Upload backup files\" facility in the \"Existing Backups\" tab."
+msgstr "De aceea, descarcă atașamentul din emailul original de backup și încarcă-l cu „Încarcă fișiere de backup”, din secțiunea „Backupuri existente”."
+
+#: admin.php:528
+msgid "Therefore, please reload the page."
+msgstr "De aceea, reîncarcă pagina."
+
+#: includes/class-http-error-descriptions.php:25
+#: includes/class-http-error-descriptions.php:31
+msgid "This and all future requests should be directed to the given URI."
+msgstr "Această cerere și toate cele viitoare trebuie direcționate către URI-ul dat."
+
+#: admin.php:3891
+msgid "This backup does not exist in the backup history - restoration aborted."
+msgstr "Acest backup nu există în istoricul backupurilor - restaurarea a fost oprită."
+
+#. translators: 1: Address of the site in the backup, 2: Address of this site
+#: class-ahoibackups.php:4377
+#, php-format
+msgid "This backup is from a site with a different address (%1$s) than this one (%2$s)."
+msgstr "Acest backup este de pe un site cu o adresă (%1$s) diferită de a acestuia (%2$s)."
+
+#: class-ahoibackups.php:4860
+msgid "This backup is of a site with an empty table prefix, which WordPress does not officially support; the results may be unreliable."
+msgstr "Acest backup este al unui site cu prefix de tabele gol, pe care WordPress nu îl acceptă oficial; rezultatele pot fi nesigure."
+
+#: includes/class-wpadmin-commands.php:208
+msgid "This backup set contains incremental backups of your files; please select the time you wish to restore your files to"
+msgstr "Acest set de backup conține backupuri incrementale ale fișierelor; selectează momentul la care vrei să restaurezi fișierele"
+
+#. translators: 1: Old scheme, 2: Current scheme
+#: class-ahoibackups.php:4520
+#, php-format
+msgid "This backup set is of this site, but at the time of the backup you were using %1$s, whereas the site now uses %2$s."
+msgstr "Acest set de backup este al acestui site, dar la momentul backupului foloseai %1$s, iar acum site-ul folosește %2$s."
+
+#: includes/class-wpadmin-commands.php:120
+msgid "This backup set was not known by Ahoi Backups to be created by the current WordPress installation, but was either found in remote storage, or was sent from a remote site."
+msgstr "Ahoi Backups nu știe ca acest set de backup să fi fost creat de instalarea WordPress curentă: a fost găsit în stocarea la distanță sau trimis de pe alt site."
+
+#. translators: %s: Backup tool name
+#: admin.php:1824
+#, php-format
+msgid "This backup was created by %s, and can be imported."
+msgstr "Acest backup a fost creat de %s și poate fi importat."
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4915 class-ahoibackups.php:4922
+#, php-format
+msgid "This backup was created by a version of UpdraftPlus (%s) which did not correctly backup tables with composite primary keys (such as the term_relationships table, which records tags and product attributes)."
+msgstr "Acest backup a fost creat de o versiune UpdraftPlus (%s) care nu salva corect tabelele cu chei primare compuse (cum ar fi tabelul term_relationships, care păstrează etichetele și atributele produselor)."
+
+#. translators: %s: link to the Settings tab
+#: admin.php:4120
+#, php-format
+msgid "This backup will only be stored on your web server. You can connect Google Drive in the %s."
+msgstr "Acest backup va fi stocat numai pe serverul tău web. Poți să conectezi Google Drive în %s."
+
+#: admin.php:4218
+msgid "This button is disabled because your backup directory is not writable (see the settings)."
+msgstr "Acest buton este dezactivat deoarece directorul de backup nu poate fi scris (vezi setările)."
+
+#: templates/wp-admin/settings/tab-backups.php:5
+msgid "This can corrupt backups that you download from here."
+msgstr "Asta poate să deterioreze backupurile pe care le descarci de aici."
+
+#: admin.php:522
+msgid "This could mean that your .htaccess file has incorrect contents, is missing, or that your webserver is missing an equivalent mechanism."
+msgstr "Asta ar putea însemna că fișierul .htaccess are un conținut greșit, lipsește sau că serverul web nu are un mecanism echivalent."
+
+#. translators: %s: Excluded database tables
+#: class-ahoibackups.php:4882
+#, php-format
+msgid "This database backup has the following non-core WordPress database tables excluded: %s"
+msgstr "Din acest backup al bazei de date sunt excluse următoarele tabele care nu țin de nucleul WordPress: %s"
+
+#. translators: %s: Missing WordPress tables
+#: class-ahoibackups.php:4878
+#, php-format
+msgid "This database backup is missing core WordPress tables: %s"
+msgstr "Din acest backup al bazei de date lipsesc tabele din nucleul WordPress: %s"
+
+#. translators: %s: String '5.5'
+#: restorer.php:4332
+#, php-format
+msgid "This database needs to be deployed on MySQL version %s or later."
+msgstr "Această bază de date are nevoie de MySQL versiunea %s sau mai nouă."
+
+#. translators: %s: Error message
+#: admin.php:1805
+msgid "This file could not be uploaded"
+msgstr "Acest fișier nu a putut fi încărcat"
+
+#: includes/class-backup-history.php:546
+msgid "This file does not appear to be an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
+msgstr "Acest fișier nu pare să fie o arhivă de backup Ahoi Backups (aceste fișiere sunt .zip sau .gz și au un nume de forma: backup_(dată)_(nume site)_(cod)_(tip).(zip|gz))."
+
+#: admin.php:452 admin.php:453
+msgid "This file is not an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
+msgstr "Acest fișier nu este o arhivă de backup Ahoi Backups (aceste fișiere sunt .zip sau .gz și au un nume de forma: backup_(dată)_(nume site)_(cod)_(tip).(zip|gz))."
+
+#: templates/wp-admin/settings/form-contents.php:145
+msgid "This has no effect as long as backups are not sent to Google Drive."
+msgstr "Nu are niciun efect cât timp backupurile nu sunt trimise în Google Drive."
+
+#: includes/class-filesystem-functions.php:131
+msgid "This is a count of the contents of your Ahoi directory"
+msgstr "Acesta este totalul conținutului din directorul Ahoi"
+
+#. translators: %s: Directory path
+#: includes/class-wpadmin-commands.php:467
+msgid "This is normally caused by file permissions."
+msgstr "De obicei, cauza sunt permisiunile fișierelor."
+
+#. translators: 1: Old site URL, 2: Current site URL
+#: class-ahoibackups.php:4514
+msgid "This is not expected to be a problem for restoring the site, as long as visits to the former address still reach the site."
+msgstr "Nu ar trebui să fie o problemă pentru restaurarea site-ului, cât timp vizitele la adresa veche ajung tot la site."
+
+#. translators: %s: Current PHP version
+#: class-ahoibackups.php:4584
+#, php-format
+msgid "This is older than the server which you are now restoring onto (version %s)."
+msgstr "Este mai veche decât cea a serverului pe care restaurezi acum (versiunea %s)."
+
+#: templates/wp-admin/settings/form-contents.php:153
+msgid "This is relative to your content directory (usually wp-content). Do not place it inside your uploads or plugins directory, because backups would then contain earlier backups."
+msgstr "Calea este relativă la directorul de conținut (de obicei wp-content). Nu-l pune în directorul de încărcări sau de module, deoarece backupurile ar conține atunci backupurile anterioare."
+
+#. translators: %s: Current PHP version
+#: class-ahoibackups.php:4577
+#, php-format
+msgid "This is significantly newer than the server which you are now restoring onto (version %s)."
+msgstr "Este mult mai nouă decât cea a serverului pe care restaurezi acum (versiunea %s)."
+
+#: admin.php:527
+msgid "This is usually caused by your dashboard page having been open a long time, and the included security tokens having since expired."
+msgstr "De obicei, cauza este că pagina din panoul de control a stat deschisă mult timp, iar token-urile de securitate au expirat."
+
+#. translators: %s: Object type
+#: admin.php:1853
+#, php-format
+msgid "This looks like a file created by Ahoi Backups, but this install does not know about this type of object: %s."
+msgstr "Pare un fișier creat de Ahoi Backups, dar această instalare nu cunoaște acest tip de obiect: %s."
+
+#: includes/class-http-error-descriptions.php:39
+msgid "This may be due to the user not having the necessary permissions for a resource or needing an account of some sort, or attempting a prohibited action (e.g. creating a duplicate record where only one is allowed)."
+msgstr "Cauza poate fi că utilizatorul nu are permisiunile necesare pentru resursă, are nevoie de un cont sau a încercat o acțiune interzisă (de ex. crearea unei înregistrări duplicate acolo unde este permisă doar una)."
+
+#: admin.php:3778
+msgid "This may prevent the restore procedure from being able to proceed."
+msgstr "Asta ar putea împiedica restaurarea să continue."
+
+#. translators: %s: List of missing archives with description
+#: includes/class-wpadmin-commands.php:196
+#, php-format
+msgid "This multi-archive backup set appears to have the following archives missing: %s"
+msgstr "Din acest set de backup cu mai multe arhive par să lipsească următoarele arhive: %s"
+
+#: methods/googledrive.php:598
+msgid "This often means that the client secret is wrong."
+msgstr "De multe ori, asta înseamnă că secretul clientului este greșit."
+
+#: class-ahoibackups.php:4945 class-ahoibackups.php:4946
+msgid "This option will ensure all tables not found will be backed up."
+msgstr "Cu această opțiune, toate tabelele care nu sunt găsite vor fi incluse în backup."
+
+#: restorer.php:4330
+msgid "This problem is caused by trying to restore a database on a very old MySQL version that is incompatible with the source database."
+msgstr "Problema apare când încerci să restaurezi o bază de date pe o versiune MySQL foarte veche, incompatibilă cu baza de date sursă."
+
+#: templates/wp-admin/advanced/wipe-settings.php:4
+msgid "This puts all the settings back to their defaults, removes the connection to Google Drive, and stops backups which are in progress. Your existing backups are not deleted."
+msgstr "Readuce toate setările la valorile implicite, înlătură conexiunea la Google Drive și oprește backupurile în desfășurare. Backupurile existente nu sunt șterse."
+
+#: restorer.php:1626
+msgid "This version of Ahoi Backups does not know how to handle this type of foreign backup"
+msgstr "Această versiune Ahoi Backups nu știe să lucreze cu acest tip de backup extern"
+
+#: templates/wp-admin/advanced/wipe-settings.php:8
+msgid "This will delete all your Ahoi Backups settings - are you sure you want to do this?"
+msgstr "Vor fi șterse toate setările Ahoi Backups - sigur vrei să faci asta?"
+
+#: admin.php:477
+msgid "This will import data from:"
+msgstr "Vor fi importate date din:"
+
+#: templates/wp-admin/settings/take-backup.php:23
+msgid "Time now"
+msgstr "Ora curentă"
+
+#: restorer.php:2874
+msgid "Timeouts are much more likely."
+msgstr "Depășirea timpului permis este mult mai probabilă."
+
+#: admin.php:3891
+msgid "Timestamp:"
+msgstr "Marcaj de timp:"
+
+#: backup.php:2040
+msgid "To be able to backup the routines, you must be the user named as the routine DEFINER(s), have the SHOW_ROUTINE privilege (for MySQL 8.0.20+ users), have the SELECT privilege at the global level, or have the CREATE ROUTINE, ALTER ROUTINE, or EXECUTE privilege granted at a scope that includes the routines."
+msgstr "Pentru a putea include rutinele în backup, trebuie să fii utilizatorul numit ca DEFINER al rutinei, să ai privilegiul SHOW_ROUTINE (pentru MySQL 8.0.20+), să ai privilegiul SELECT la nivel global sau să ai privilegiul CREATE ROUTINE, ALTER ROUTINE sau EXECUTE acordat la un nivel care include rutinele."
+
+#: admin.php:703
+msgid "To get faster backups, ask your web hosting provider how to turn on the PHP zip module on your hosting."
+msgstr "Pentru backupuri mai rapide, întreabă firma de găzduire cum se activează modulul PHP zip."
+
+#. translators: %s: Remote storage service name.
+#: includes/class-storage-methods-interface.php:336
+msgid "To perform any restoration using Ahoi Backups, you will need to obtain a copy of this file and place it inside the Ahoi Backups working folder"
+msgstr "Pentru a face o restaurare cu Ahoi Backups, trebuie să obții o copie a acestui fișier și să o pui în directorul de lucru Ahoi Backups"
+
+#. translators: %s: Filename (wp-config.php)
+#: templates/wp-admin/settings/delete-and-restore-modals.php:83
+#, php-format
+msgid "To restore this site, temporarily remove or set this constant to false in %s, perform the restore, then re-enable the constant."
+msgstr "Pentru a restaura acest site, înlătură temporar constanta sau seteaz-o la false în %s, fă restaurarea, apoi reactivează constanta."
+
+#: restorer.php:669
+msgid "To restore this site, temporarily remove the constant from wp-config.php or set it to false."
+msgstr "Pentru a restaura acest site, înlătură temporar constanta din wp-config.php sau seteaz-o la false."
+
+#. translators: %s: The character set
+#: restorer.php:4339
+#, php-format
+msgid "To use this backup, your database server needs to support the %s character set."
+msgstr "Pentru a folosi acest backup, serverul bazei de date trebuie să accepte setul de caractere %s."
+
+#: includes/class-http-error-descriptions.php:58
+msgid "Too Early"
+msgstr "Prea devreme"
+
+#: includes/class-http-error-descriptions.php:61
+msgid "Too Many Requests"
+msgstr "Prea multe cereri"
+
+#: restorer.php:4352
+msgid "Too many database errors have occurred - aborting"
+msgstr "Au apărut prea multe erori în baza de date - opresc"
+
+#: admin.php:3141
+msgid "Total backup size:"
+msgstr "Dimensiunea totală a backupului:"
+
+#: templates/wp-admin/advanced/db-size.php:4
+msgid "Total size"
+msgstr "Dimensiune totală"
+
+#: includes/class-http-error-descriptions.php:75
+msgid "Transparent content negotiation for the request results in a circular reference."
+msgstr "Negocierea transparentă a conținutului pentru cerere duce la o referință circulară."
+
+#: methods/googledrive.php:523
+msgid "Try disabling your other plugins and switching to a default theme."
+msgstr "Încearcă să dezactivezi celelalte module și să comuți la o temă implicită."
+
+#: methods/googledrive.php:525
+msgid "Turning off any debugging settings may also help)."
+msgstr "Poate ajuta și dezactivarea setărilor de depanare)."
+
+#: templates/wp-admin/advanced/db-size.php:17
+msgid "Type"
+msgstr "Tip"
+
+#: templates/wp-admin/settings/exclude-modal.php:64
+msgid "Type a file prefix"
+msgstr "Scrie un prefix de fișier"
+
+#: templates/wp-admin/settings/exclude-modal.php:52
+msgid "Type an extension like zip"
+msgstr "Scrie o extensie, de ex. zip"
+
+#: includes/class-http-error-descriptions.php:50
+msgid "URI Too Long"
+msgstr "URI prea lung"
+
+#: includes/class-http-error-descriptions.php:38
+msgid "Unauthorized."
+msgstr "Neautorizat."
+
+#: includes/class-http-error-descriptions.php:63
+msgid "Unavailable For Legal Reasons"
+msgstr "Indisponibil din motive legale"
+
+#: class-ahoibackups.php:486
+msgid "Under Maintenance"
+msgstr "În mentenanță"
+
+#: admin.php:431
+msgid "Unexpected response:"
+msgstr "Răspuns neașteptat:"
+
+#: admin.php:2123
+msgid "Unfinished restoration"
+msgstr "Restaurare neterminată"
+
+#: admin.php:2559
+msgid "Unknown"
+msgstr "Necunoscut"
+
+#: class-ahoibackups.php:3316
+msgid "Unknown/unexpected error"
+msgstr "Eroare necunoscută/neașteptată"
+
+#. translators: %d: Number of overdue scheduled tasks
+#: admin.php:722
+msgid "Unless this is a development site, this means that the scheduler in your WordPress install is not working properly."
+msgstr "Dacă acesta nu este un site de dezvoltare, înseamnă că planificatorul din instalarea ta WordPress nu funcționează corect."
+
+#: templates/wp-admin/advanced/advanced-tools.php:2
+msgid "Unless you have a problem, you can completely ignore everything here."
+msgstr "Dacă nu ai o problemă, poți să ignori complet tot ce este aici."
+
+#: restorer.php:903
+msgid "Unpacking backup..."
+msgstr "Despachetez backupul..."
+
+#: includes/class-http-error-descriptions.php:55
+msgid "Unprocessable Entity"
+msgstr "Entitate neprocesabilă"
+
+#: class-ahoibackups.php:3317
+msgid "Unsuccessful"
+msgstr "Nereușit"
+
+#: class-ahoibackups.php:3341
+msgid "Unsuccessful due to number of errors"
+msgstr "Nereușit din cauza numărului de erori"
+
+#: includes/class-http-error-descriptions.php:51
+msgid "Unsupported Media Type"
+msgstr "Tip media neacceptat"
+
+#. translators: 1: Current file number, 2: Total number of files
+#: includes/class-filesystem-functions.php:596
+#, php-format
+msgid "Unzip progress: %1$d out of %2$d files"
+msgstr "Progres dezarhivare: %1$d din %2$d fișiere"
+
+#: ahoibackups.php:127
+msgid "UpdraftPlus is also active, and both plugins use the same settings and backup history."
+msgstr "UpdraftPlus este și el activ, iar ambele module folosesc aceleași setări și același istoric al backupurilor."
+
+#: includes/class-http-error-descriptions.php:59
+msgid "Upgrade Required"
+msgstr "Trecere la alt protocol obligatorie"
+
+#: admin.php:461 admin.php:3400
+msgid "Upload"
+msgstr "Încarcă"
+
+#: templates/wp-admin/settings/upload-backups-modal.php:2
+msgid "Upload backup"
+msgstr "Încarcă backupul"
+
+#: templates/wp-admin/settings/tab-backups.php:18
+msgid "Upload backup files"
+msgstr "Încarcă fișiere de backup"
+
+#: admin.php:456
+msgid "Upload error"
+msgstr "Eroare la încărcare"
+
+#: admin.php:455
+msgid "Upload error:"
+msgstr "Eroare la încărcare:"
+
+#. translators: 1: Storage provider name, 2: File size limit, 3: File size in
+#. GB, 4: File size in bytes
+#: methods/googledrive.php:796
+#, php-format
+msgid "Upload expected to fail: the %1$s limit for any single file is %2$s, whereas this file is %3$s GB (%4$d bytes)"
+msgstr "Este de așteptat ca încărcarea să eșueze: limita %1$s pentru un singur fișier este %2$s, iar acest fișier are %3$s GB (%4$d octeți)"
+
+#: admin.php:3124
+msgid "Uploaded to:"
+msgstr "Încărcat în:"
+
+#: admin.php:2503
+msgid "Uploading files to remote storage"
+msgstr "Încarc fișierele în stocarea la distanță"
+
+#: class-ahoibackups.php:1804
+msgid "Uploads"
+msgstr "Încărcări"
+
+#: restorer.php:3308
+msgid "Uploads URL:"
+msgstr "URL încărcări:"
+
+#: includes/class-http-error-descriptions.php:29
+msgid "Use Proxy."
+msgstr "Folosește un proxy."
+
+#: templates/wp-admin/settings/form-contents.php:160
+msgid "Use the server's certificates instead of the ones which come with the plugin"
+msgstr "Folosește certificatele serverului în locul celor incluse în modul"
+
+#: includes/class-http-error-descriptions.php:70
+msgid "Usually this implies future availability (e.g., a new feature of a web-service API)."
+msgstr "De obicei, asta înseamnă că va fi disponibil în viitor (de ex. o funcționalitate nouă a unui API de serviciu web)."
+
+#: includes/class-http-error-descriptions.php:75
+msgid "Variant Also Negotiates"
+msgstr "Varianta negociază și ea"
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:42
+msgid "Verifications"
+msgstr "Verificări"
+
+#: admin.php:3797
+msgid "Verifying"
+msgstr "Verificare"
+
+#: templates/wp-admin/settings/tab-about.php:15
+msgid "Version"
+msgstr "Versiune"
+
+#. translators: %s: version number
+#: includes/class-updater.php:223
+#, php-format
+msgid "Version %s is available."
+msgstr "Versiunea %s este disponibilă."
+
+#: admin.php:2439 admin.php:3447
+msgid "View Log"
+msgstr "Vezi jurnalul"
+
+#: admin.php:2520
+msgid "Waiting until scheduled time to retry because of errors"
+msgstr "Aștept ora programată pentru o nouă încercare, din cauza erorilor"
+
+#: admin.php:670 admin.php:678 admin.php:685 admin.php:695 admin.php:703
+#: admin.php:719
+msgid "Warning"
+msgstr "Avertizare"
+
+#: admin.php:522 class-ahoibackups.php:4603 class-ahoibackups.php:4703
+#: restorer.php:3769 restorer.php:4105
+msgid "Warning:"
+msgstr "Avertizare:"
+
+#. translators: %s: Warning message
+#. translators: %s: Warning message.
+#: admin.php:2616 admin.php:2880
+#, php-format
+msgid "Warning: %s"
+msgstr "Avertizare: %s"
+
+#: admin.php:3778
+msgid "Warning: If you can still read these words after the page finishes loading, then there is a JavaScript or jQuery problem in the site."
+msgstr "Avertizare: dacă mai poți citi aceste cuvinte după ce pagina s-a încărcat complet, există o problemă JavaScript sau jQuery pe site."
+
+#: restorer.php:2874
+msgid "Warning: PHP safe_mode is active on your server."
+msgstr "Avertizare: PHP safe_mode este activ pe serverul tău."
+
+#: admin.php:525
+msgid "Warning: if you continue, you will add all backups stored in the configured remote storage directory (whichever site they were created by)."
+msgstr "Avertizare: dacă mergi mai departe, vei adăuga toate backupurile din directorul de stocare la distanță configurat (indiferent de site-ul care le-a creat)."
+
+#: class-ahoibackups.php:3346
+msgid "Warnings encountered (note: this is for information; the backup has completed successfully)"
+msgstr "Avertizări întâlnite (notă: sunt doar informative; backupul s-a terminat cu succes)"
+
+#: class-ahoibackups.php:3348
+msgid "Warnings encountered:"
+msgstr "Avertizări întâlnite:"
+
+#: admin.php:437
+msgid "Warnings:"
+msgstr "Avertizări:"
+
+#: restorer.php:3051
+msgid "We will attempt to restore by simply emptying the tables; this should work as long as a) you are restoring from a WordPress version with the same database structure, and b) Your imported database does not contain any tables which are not already present on the importing site."
+msgstr "Vom încerca restaurarea doar prin golirea tabelelor; ar trebui să funcționeze dacă a) restaurezi dintr-o versiune WordPress cu aceeași structură a bazei de date și b) baza de date importată nu conține tabele care nu există deja pe site-ul în care imporți."
+
+#. translators: %s: Error message
+#: restorer.php:3105
+#, php-format
+msgid "We will attempt to restore by simply emptying the tables; this should work as long as you are restoring from a WordPress version with the same database structure (%s)"
+msgstr "Vom încerca restaurarea doar prin golirea tabelelor; ar trebui să funcționeze dacă restaurezi dintr-o versiune WordPress cu aceeași structură a bazei de date (%s)"
+
+#: admin.php:2207
+msgid "Web server:"
+msgstr "Server web:"
+
+#: admin.php:2231 includes/class-filesystem-functions.php:131
+msgid "Web-server disk space in use by Ahoi Backups"
+msgstr "Spațiu pe disc folosit de Ahoi Backups pe serverul web"
+
+#: ahoibackups.php:229
+msgid "Weekly"
+msgstr "Săptămânal"
+
+#: templates/wp-admin/settings/tab-about.php:3
+msgid "What this plugin does"
+msgstr "Ce face acest modul"
+
+#: includes/class-http-error-descriptions.php:27
+msgid "When received in response to a POST (or PUT/DELETE), the client should presume that the server has received the data and should issue a new GET request to the given URI"
+msgstr "Când îl primește ca răspuns la un POST (sau PUT/DELETE), clientul ar trebui să presupună că serverul a primit datele și să trimită o nouă cerere GET la URI-ul dat"
+
+#: admin.php:478
+msgid "Which was exported on:"
+msgstr "Care a fost exportat la:"
+
+#: templates/wp-admin/advanced/advanced-tools.php:11
+#: templates/wp-admin/advanced/wipe-settings.php:3
+#: templates/wp-admin/advanced/wipe-settings.php:8
+msgid "Wipe settings"
+msgstr "Șterge setările"
+
+#: templates/wp-admin/settings/form-contents.php:26
+msgid "Without Google Drive, backups are only stored on your web server: if the server is lost, so are the backups."
+msgstr "Fără Google Drive, backupurile sunt stocate numai pe serverul tău web: dacă pierzi serverul, pierzi și backupurile."
+
+#: includes/class-wpadmin-commands.php:512
+msgid "WordPress Core"
+msgstr "Nucleul WordPress"
+
+#: class-ahoibackups.php:3385
+msgid "WordPress backup is complete"
+msgstr "Backupul WordPress este complet"
+
+#. translators: %d: Number of overdue scheduled tasks
+#: admin.php:721
+#, php-format
+msgid "WordPress has a number (%d) of scheduled tasks which are overdue."
+msgstr "WordPress are un număr (%d) de sarcini programate întârziate."
+
+#: templates/wp-admin/settings/form-contents.php:106
+msgid "WordPress itself is not included: you can download it again from WordPress.org."
+msgstr "WordPress în sine nu este inclus: poți să-l descarci din nou de pe WordPress.org."
+
+#: templates/wp-admin/settings/tab-about.php:11
+msgid "WordPress itself is not part of a backup: you can download it again at any time from WordPress.org. The wp-config.php file is not included either, so keep a copy of it."
+msgstr "WordPress în sine nu face parte din backup: poți să-l descarci oricând din nou de pe WordPress.org. Nici fișierul wp-config.php nu este inclus, deci păstrează o copie a lui."
+
+#: admin.php:2308 admin.php:2311
+msgid "Yes"
+msgstr "Da"
+
+#. translators: 1: Old WP version, 2: Current WP version
+#: class-ahoibackups.php:4565
+#, php-format
+msgid "You are importing from a newer version of WordPress (%1$s) into an older one (%2$s)."
+msgstr "Imporți dintr-o versiune WordPress mai nouă (%1$s) într-una mai veche (%2$s)."
+
+#. translators: 1: Archive count, 2: Total size.
+#: admin.php:3248
+msgid "You are missing one or more archives from this multi-archive set."
+msgstr "Îți lipsesc una sau mai multe arhive din acest set cu mai multe arhive."
+
+#: class-ahoibackups.php:4930
+msgid "You are restoring a single site backup into a multisite installation."
+msgstr "Restaurezi backupul unui singur site într-o instalare multi-site."
+
+#: class-ahoibackups.php:4600 restorer.php:913 restorer.php:3325
+msgid "You are running on WordPress multisite - but your backup is not of a multisite site."
+msgstr "Rulezi WordPress multi-site, dar backupul nu este al unui multi-site."
+
+#. translators: 1: Webserver type, 2: Missing module
+#. translators: 1: String 'Apache', 2: String 'mod_rewrite'
+#: class-ahoibackups.php:4538 restorer.php:1938
+#, php-format
+msgid "You are using the %1$s webserver, but do not seem to have the %2$s module loaded."
+msgstr "Folosești serverul web %1$s, dar se pare că modulul %2$s nu este încărcat."
+
+#. translators: %s: directory
+#: templates/wp-admin/settings/tab-backups.php:40
+#, php-format
+msgid "You can also copy the files into %s yourself (e.g. via FTP), and then rescan the local folder."
+msgstr "Poți și să copiezi singur fișierele în %s (de ex. prin FTP), apoi să rescanezi directorul local."
+
+#: class-ahoibackups.php:4733
+msgid "You can choose another suitable character set instead and continue with the restoration at your own risk."
+msgstr "Poți să alegi alt set de caractere potrivit și să continui restaurarea pe propriul risc."
+
+#: class-ahoibackups.php:4773
+msgid "You can choose another suitable collation instead and continue with the restoration (at your own risk)."
+msgstr "Poți să alegi altă colaționare potrivită și să continui restaurarea (pe propriul risc)."
+
+#: admin.php:462
+msgid "You did not select any components to restore."
+msgstr "Nu ai selectat nicio componentă de restaurat."
+
+#: ahoibackups.php:314
+msgid "You do not have Ahoi Backups completely installed - please de-install and install it again."
+msgstr "Ahoi Backups nu este instalat complet - dezinstalează-l și instalează-l din nou."
+
+#. translators: %s: Time ago
+#: admin.php:2125
+#, php-format
+msgid "You have an unfinished restoration operation, begun %s ago."
+msgstr "Ai o restaurare neterminată, începută acum %s."
+
+#: admin.php:429
+msgid "You have chosen to backup files, but no file entities have been selected"
+msgstr "Ai ales să faci backup pentru fișiere, dar nu ai selectat niciun tip de fișiere"
+
+#. translators: %s: Free disk space
+#: admin.php:687
+#, php-format
+msgid "You have less than %s of free disk space on the disk which Ahoi Backups is configured to use to create backups."
+msgstr "Ai mai puțin de %s spațiu liber pe discul pe care Ahoi Backups creează backupurile."
+
+#: admin.php:466 admin.php:468
+msgid "You have made changes to your settings, and not saved."
+msgstr "Ai modificat setările și nu le-ai salvat."
+
+#: admin.php:505
+msgid "You have not selected a restore path for your chosen backups"
+msgstr "Nu ai selectat o cale de restaurare pentru backupurile alese"
+
+#: admin.php:443 includes/class-backup-history.php:135
+msgid "You have not yet made any backups."
+msgstr "Încă nu ai făcut niciun backup."
+
+#: admin.php:473
+msgid "You have not yet selected a file to import."
+msgstr "Încă nu ai selectat un fișier de importat."
+
+#: includes/class-updater.php:225
+msgid "You have the latest version."
+msgstr "Ai ultima versiune."
+
+#: admin.php:504
+msgid "You may have a security module on your webserver blocking the restoration operation."
+msgstr "Este posibil ca un modul de securitate de pe serverul web să blocheze restaurarea."
+
+#: includes/class-filesystem-functions.php:816
+msgid "You may have run out of disk space."
+msgstr "Este posibil să nu mai ai spațiu pe disc."
+
+#: admin.php:707
+msgid "You may see debugging notices on this page not just from Ahoi Backups, but from any other plugin installed."
+msgstr "Este posibil să vezi în această pagină mesaje de depanare nu doar de la Ahoi Backups, ci de la orice alt modul instalat."
+
+#: admin.php:2650
+msgid "You may want to do this manually."
+msgstr "Poate vrei să faci asta manual."
+
+#: admin.php:494
+msgid "You must select at least one remote storage destination to upload this backup set to."
+msgstr "Trebuie să selectezi cel puțin o destinație de stocare la distanță în care să încarci acest set de backup."
+
+#. translators: %s: MySQL version
+#: class-ahoibackups.php:4685
+msgid "You must upgrade MySQL to be able to use this database."
+msgstr "Trebuie să actualizezi MySQL pentru a putea folosi această bază de date."
+
+#: templates/wp-admin/settings/take-backup.php:3
+msgid "You need to turn on JavaScript in your browser to use this page."
+msgstr "Trebuie să activezi JavaScript în navigator pentru a folosi această pagină."
+
+#: restorer.php:908
+msgid "You should check the file ownerships and permissions in your WordPress installation"
+msgstr "Ar trebui să verifici proprietarii și permisiunile fișierelor din instalarea WordPress"
+
+#: admin.php:2800
+msgid "You should check with your hosting provider that this will not cause any problems"
+msgstr "Ar trebui să verifici cu firma de găzduire că asta nu va cauza probleme"
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:188
+msgid "You should de-install and then re-install the plugin (your settings and data will be retained)."
+msgstr "Ar trebui să dezinstalezi și să reinstalezi modulul (setările și datele vor fi păstrate)."
+
+#. translators: 1: Module name, 2: Sample url
+#. translators: 1: String 'mod_rewrite', 2: String
+#. 'http://example.com/my-page/'
+#: class-ahoibackups.php:4540 restorer.php:1940
+#, php-format
+msgid "You should enable %1$s to make any pretty permalinks (e.g. %2$s) work"
+msgstr "Ar trebui să activezi %1$s pentru ca legăturile permanente personalizate (de ex. %2$s) să funcționeze"
+
+#: includes/class-wpadmin-commands.php:120
+msgid "You should make sure that this really is a backup set intended for use on this website, before you restore (rather than a backup set of an unrelated website)."
+msgstr "Înainte să restaurezi, asigură-te că acesta este într-adevăr un set de backup pentru acest site (nu al unui site fără legătură cu el)."
+
+#. translators: %s: PHP
+#: class-ahoibackups.php:4579
+#, php-format
+msgid "You should only proceed if you cannot update the current server and are confident (or willing to risk) that your plugins/themes/etc are compatible with the older %s version."
+msgstr "Continuă numai dacă nu poți să actualizezi serverul curent și ai încredere (sau accepți riscul) că modulele, temele etc. sunt compatibile cu versiunea mai veche %s."
+
+#. translators: %s: PHP
+#: class-ahoibackups.php:4586
+#, php-format
+msgid "You should only proceed if you have checked and are confident (or willing to risk) that your plugins/themes/etc are compatible with the new %s version."
+msgstr "Continuă numai dacă ai verificat și ai încredere (sau accepți riscul) că modulele, temele etc. sunt compatibile cu noua versiune %s."
+
+#: admin.php:2373
+msgid "You should press this button to delete them as soon as you have verified that the restoration worked."
+msgstr "Apasă acest buton pentru a le șterge imediat ce ai verificat că restaurarea a funcționat."
+
+#: admin.php:468
+msgid "You should save your changes to ensure that they are used for making your backup."
+msgstr "Salvează modificările pentru a fi folosite la crearea backupului."
+
+#: admin.php:1543 includes/class-commands.php:317
+msgid "You should soon see activity in the \"Last log message\" field below."
+msgstr "În curând ar trebui să vezi activitate în câmpul „Ultimul mesaj din jurnal” de mai jos."
+
+#: templates/wp-admin/settings/form-contents.php:60
+msgid "You will be sent to Google to give your permission."
+msgstr "Vei fi trimis la Google pentru a-ți da permisiunea."
+
+#: admin.php:1763
+msgid "You will find more information about this in the Settings section."
+msgstr "Găsești mai multe informații despre asta în secțiunea Setări."
+
+#: includes/class-wpadmin-commands.php:231
+#: includes/class-wpadmin-commands.php:256
+msgid "You will need to cancel and correct any problems before retrying."
+msgstr "Va trebui să anulezi și să rezolvi problemele înainte să încerci din nou."
+
+#: admin.php:2805
+msgid "You will need to consult with your web hosting provider to find out how to set permissions for a WordPress plugin to write to the directory."
+msgstr "Va trebui să întrebi firma de găzduire cum se setează permisiunile pentru ca un modul WordPress să poată scrie în director."
+
+#. translators: %s: Entity that cannot be restored
+#: templates/wp-admin/settings/delete-and-restore-modals.php:104
+msgid "You will need to restore it manually."
+msgstr "Va trebui să-l restaurezi manual."
+
+#. translators: 1: Storage provider name, 2: Percentage used, 3: Available
+#. quota in MB
+#: methods/googledrive.php:646
+#, php-format
+msgid "Your %1$s quota usage: %2$s %% used, %3$s available"
+msgstr "Cota ta %1$s: %2$s %% folosit, %3$s disponibil"
+
+#: admin.php:1979
+msgid "Your PHP memory limit (set by your web hosting company) is very low."
+msgstr "Limita de memorie PHP (setată de firma de găzduire) este foarte mică."
+
+#: backup.php:2040
+msgid "Your WordPress database user doesn't have sufficient privileges to read these stored routines."
+msgstr "Utilizatorul bazei de date WordPress nu are privilegii suficiente pentru a citi aceste rutine stocate."
+
+#: restorer.php:390
+msgid "Your WordPress install has old directories from its state before you restored (technical information: these are suffixed with -old)."
+msgstr "Instalarea ta WordPress are directoare vechi, din starea de dinaintea restaurării (informație tehnică: au sufixul -old)."
+
+#: admin.php:2373
+msgid "Your WordPress install has old folders from its state before you restored a backup (technical information: these are suffixed with -old)."
+msgstr "Instalarea ta WordPress are directoare vechi, din starea de dinaintea restaurării unui backup (informație tehnică: au sufixul -old)."
+
+#: templates/wp-admin/settings/tab-backups.php:5
+msgid "Your WordPress installation has a problem with outputting extra whitespace."
+msgstr "Instalarea ta WordPress are o problemă: afișează spații albe în plus."
+
+#: admin.php:1972
+msgid "Your backup has been restored."
+msgstr "Backupul tău a fost restaurat."
+
+#: class-ahoibackups.php:4603
+msgid "Your backup is of a WordPress multisite install; but this site is not."
+msgstr "Backupul tău este al unei instalări WordPress multi-site, dar acest site nu este multi-site."
+
+#: class-ahoibackups.php:4743
+msgid "Your chosen character set to use instead:"
+msgstr "Setul de caractere ales în loc:"
+
+#: class-ahoibackups.php:4796
+msgid "Your chosen replacement collation"
+msgstr "Colaționarea înlocuitoare aleasă"
+
+#: restorer.php:3051
+msgid "Your database user does not have permission to create tables."
+msgstr "Utilizatorul bazei de date nu are permisiunea să creeze tabele."
+
+#: restorer.php:3048 restorer.php:3097
+msgid "Your database user does not have permission to drop tables"
+msgstr "Utilizatorul bazei de date nu are permisiunea să șteargă tabele"
+
+#: restorer.php:3103
+msgid "Your database user does not have permission to drop tables."
+msgstr "Utilizatorul bazei de date nu are permisiunea să șteargă tabele."
+
+#. translators: %s: Available disk space in MB
+#: class-ahoibackups.php:732
+#, php-format
+msgid "Your free disk space is very low - only %s Mb remain"
+msgstr "Spațiul liber pe disc este foarte mic - au rămas doar %s MB"
+
+#. translators: %s: Remaining free space in MB
+#. translators: %s: Available disk space in MB
+#: backup.php:4386 class-ahoibackups.php:718
+#, php-format
+msgid "Your free space in your hosting account is very low - only %s Mb remain"
+msgstr "Spațiul liber din contul tău de găzduire este foarte mic - au rămas doar %s MB"
+
+#. translators: %s: The process that requires the functions.
+#: includes/class-filesystem-functions.php:334
+#, php-format
+msgid "Your hosting company must enable these functions before %s can work."
+msgstr "Firma de găzduire trebuie să activeze aceste funcții pentru ca %s să poată funcționa."
+
+#: templates/wp-admin/settings/backupnow-modal.php:11
+msgid "Your saved settings also affect what is backed up - e.g. files excluded."
+msgstr "Setările salvate influențează și ele ce intră în backup, de ex. fișierele excluse."
+
+#: admin.php:4245
+msgid "Your settings failed to save."
+msgstr "Setările nu au putut fi salvate."
+
+#: admin.php:4240
+msgid "Your settings have been saved."
+msgstr "Setările au fost salvate."
+
+#: admin.php:1960
+msgid "Your settings have been wiped."
+msgstr "Setările au fost șterse."
+
+#. translators: %s: List of disabled PHP functions.
+#: includes/class-filesystem-functions.php:331
+#, php-format
+msgid "Your web server's PHP installation has these functions disabled: %s."
+msgstr "Instalarea PHP a serverului web are aceste funcții dezactivate: %s."
+
+#. translators: %s: Web server name
+#: admin.php:697
+#, php-format
+msgid "Your website is hosted using the %s web server."
+msgstr "Site-ul tău este găzduit pe serverul web %s."
+
+#: class-ahoibackups.php:2115
+msgid "Your website is visited infrequently and its scheduled tasks run late. A real cron job on the server which calls wp-cron.php solves this."
+msgstr "Site-ul tău este vizitat rar, iar sarcinile programate rulează cu întârziere. Problema se rezolvă cu o sarcină cron reală pe server, care apelează wp-cron.php."
+
+#. translators: %s: Server path.
+#: admin.php:3006
+#, php-format
+msgid "Your wp-content directory server path: %s"
+msgstr "Calea pe server a directorului wp-content: %s"
+
+#: backup.php:4053
+msgid "a second attempt is being made (upon further failure it will be skipped)"
+msgstr "se face o a doua încercare (dacă eșuează din nou, va fi omis)"
+
+#: templates/wp-admin/settings/upload-backups-modal.php:11
+msgid "already uploaded"
+msgstr "deja încărcat"
+
+#: templates/wp-admin/settings/form-contents.php:19
+msgid "and keep this many scheduled backups:"
+msgstr "și păstrează acest număr de backupuri programate:"
+
+#: templates/wp-admin/settings/exclude-modal.php:90
+msgid "anywhere in their names"
+msgstr "oriunde în nume"
+
+#: includes/class-wpadmin-commands.php:518
+msgid "archive"
+msgstr "arhivă"
+
+#: templates/wp-admin/settings/exclude-modal.php:89
+msgid "at the beginning of their names"
+msgstr "la începutul numelui"
+
+#: templates/wp-admin/settings/exclude-modal.php:91
+msgid "at the end of their names"
+msgstr "la sfârșitul numelui"
+
+#: includes/class-filesystem-functions.php:117
+msgid "calculate"
+msgstr "calculează"
+
+#: admin.php:433
+msgid "calculating..."
+msgstr "calculez..."
+
+#: backup.php:4406
+msgid "check your log for more details."
+msgstr "verifică jurnalul pentru mai multe detalii."
+
+#: templates/wp-admin/settings/backupnow-modal.php:7
+msgid "choose which"
+msgstr "alege care"
+
+#: templates/wp-admin/advanced/total-size.php:13
+msgid "count"
+msgstr "calculează"
+
+#: backup.php:1575
+msgid "database connection attempt failed."
+msgstr "încercarea de conectare la baza de date a eșuat."
+
+#: methods/googledrive.php:1450
+msgid "download: failed: file not found"
+msgstr "descărcare eșuată: nu am găsit fișierul"
+
+#: methods/googledrive.php:738
+msgid "failed to access parent folder"
+msgstr "nu am putut să accesez directorul părinte"
+
+#. translators: 1: String 'file', 2: Upgrade folder path with random file name
+#: restorer.php:1599
+msgid "file"
+msgstr "fișier"
+
+#. translators: 1: File number, 2: Total files
+#: admin.php:2511
+#, php-format
+msgid "file %1$d of %2$d"
+msgstr "fișierul %1$d din %2$d"
+
+#: restorer.php:597
+msgid "file is size:"
+msgstr "dimensiunea fișierului:"
+
+#. translators: %s: Number of files
+#: class-ahoibackups.php:1693 class-ahoibackups.php:1696
+#, php-format
+msgid "files: %s"
+msgstr "fișiere: %s"
+
+#. translators: 1: String 'folder', 2: Upgrade folder path
+#: restorer.php:1586
+msgid "folder"
+msgstr "director"
+
+#: admin.php:2923
+msgctxt "i.e. Non-automatic"
+msgid "Manual"
+msgstr "Manual"
+
+#. translators: %d: Seconds ago
+#: admin.php:507
+#, php-format
+msgid "last activity: %d seconds ago"
+msgstr "ultima activitate: acum %d secunde"
+
+#. translators: %s: Last activity
+#: admin.php:2586
+#, php-format
+msgid "last activity: %ss ago"
+msgstr "ultima activitate: acum %ss"
+
+#. translators: %d: Resumption count
+#: admin.php:2580
+#, php-format
+msgid "next resumption: %d"
+msgstr "următoarea reluare: %d"
+
+#: backup.php:1888
+msgid "no options or sitemeta table was found"
+msgstr "nu am găsit niciun tabel options sau sitemeta"
+
+#. translators: %d: Seconds until resumption
+#: admin.php:509
+#, php-format
+msgid "no recent activity; will offer resumption after: %d seconds"
+msgstr "nicio activitate recentă; voi oferi reluarea după: %d secunde"
+
+#: admin.php:3049
+msgid "none present"
+msgstr "niciunul prezent"
+
+#: admin.php:2938
+msgid "or, to reset this option"
+msgstr "sau, pentru a reseta această opțiune"
+
+#: backup.php:1632
+msgid "please wait for the rescheduled attempt"
+msgstr "așteaptă încercarea reprogramată"
+
+#: admin.php:2938
+msgid "press here"
+msgstr "apasă aici"
+
+#: admin.php:2232 includes/class-filesystem-functions.php:110
+msgid "refresh"
+msgstr "reîmprospătează"
+
+#: admin.php:484
+msgid "remote files deleted"
+msgstr "fișiere șterse din stocarea la distanță"
+
+#: admin.php:2291
+msgid "required for some remote storage providers"
+msgstr "necesar pentru unii furnizori de stocare la distanță"
+
+#. translators: %s: The process that requires the functions.
+#: includes/class-filesystem-functions.php:335 restorer.php:2912
+msgid "restoration"
+msgstr "restaurare"
+
+#. translators: %d: Number of rows.
+#: includes/class-search-replace.php:145
+#, php-format
+msgid "rows: %d"
+msgstr "rânduri: %d"
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4658 restorer.php:4664
+msgid "search and replace"
+msgstr "caută și înlocuiește"
+
+#. translators: %s: link to the Settings tab
+#: admin.php:4120
+msgid "settings"
+msgstr "setări"
+
+#. translators: %s: String 'PHP'
+#: admin.php:2256
+msgid "show PHP information (phpinfo)"
+msgstr "arată informațiile PHP (phpinfo)"
+
+#: admin.php:2634
+msgid "show log"
+msgstr "arată jurnalul"
+
+#: admin.php:2635
+msgid "stop"
+msgstr "oprește"
+
+#. translators: %s: Table name
+#: admin.php:2552
+#, php-format
+msgid "table: %s"
+msgstr "tabel: %s"
+
+#: admin.php:99
+msgid "template not found"
+msgstr "nu am găsit șablonul"
+
+#: includes/class-search-replace.php:591 restorer.php:4284
+msgid "the database query being run was:"
+msgstr "interogarea rulată pe baza de date era:"
+
+#: backup.php:1890
+msgid "the options table was not found"
+msgstr "nu am găsit tabelul options"
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:21
+msgid "these backup sets"
+msgstr "aceste seturi de backup"
+
+#: templates/wp-admin/settings/exclude-modal.php:87
+msgid "these characters"
+msgstr "aceste caractere"
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:15
+msgid "this backup set"
+msgstr "acest set de backup"
+
+#: backup.php:4057
+msgid "two unsuccessful attempts were made to include it, and it will now be omitted from the backup"
+msgstr "s-au făcut două încercări nereușite de a-l include și acum va fi omis din backup"
+
+#: admin.php:3168 admin.php:3217
+msgid "unknown source"
+msgstr "sursă necunoscută"
+
+#: restorer.php:2720
+msgid "will restore as:"
+msgstr "va fi restaurat ca:"
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:688
+#, php-format
+msgid "you have authenticated your %s account."
+msgstr "ți-ai autentificat contul %s."
+
+#: backup.php:4404
+msgid "your web hosting account is full."
+msgstr "contul tău de găzduire web este plin."
+
+#: admin.php:2321
+msgid "zip executable found:"
+msgstr "executabil zip găsit:"

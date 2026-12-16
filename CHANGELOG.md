@@ -2,6 +2,11 @@
 
 All notable changes to Ahoi Backups are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.1
+
+- Added the Romanian translation, and the template for other languages.
+- Dates are shown in the language of the site.
+
 ## 1.0.0
 
 First release of Ahoi Backups, a GPL fork of UpdraftPlus 1.26.17.

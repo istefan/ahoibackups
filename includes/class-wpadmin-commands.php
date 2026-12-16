@@ -211,7 +211,7 @@ class AhoiBackups_WPAdmin_Commands extends AhoiBackups_Commands {
 						$first_timestamp = $incremental_sets[0];
 						
 						foreach ($incremental_sets as $set_timestamp) {
-							$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $set_timestamp), 'M d, Y G:i');
+							$pretty_date = AhoiBackups::format_date($set_timestamp);
 							$esc_pretty_date = esc_attr($pretty_date);
 							$incremental_select_html .= '<option value="'.$set_timestamp.'" '.selected($set_timestamp, $first_timestamp, false).'>'.$esc_pretty_date.'</option>';
 						}
@@ -499,7 +499,7 @@ class AhoiBackups_WPAdmin_Commands extends AhoiBackups_Commands {
 		$file = $backup_history[$params['timestamp']][$params['type']];
 
 		// Get date in human readable form
-		$pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $params['timestamp']), 'M d, Y G:i');
+		$pretty_date = AhoiBackups::format_date($params['timestamp']);
 
 		$backupable_entities = $ahoibackups->get_backupable_file_entities(true, true);
 		

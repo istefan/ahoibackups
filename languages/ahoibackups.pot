@@ -1,0 +1,4061 @@
+# Copyright (C) 2026 Stefan Iftimie
+# This file is distributed under the GPL-3.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ahoi Backups\n"
+"Report-Msgid-Bugs-To: https://github.com/istefan/ahoibackups/issues\n"
+"POT-Creation-Date: 2026-12-16 12:12+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ahoibackups\n"
+
+#. translators: 1: Table name, 2: Row number requiring manual change.
+#: includes/class-search-replace.php:343
+#, php-format
+msgid "\"%1$s\" has no primary key, manual change needed on row %2$s."
+msgstr ""
+
+#. translators: 1: Number of hours, 2: Number of minutes
+#: includes/class-wpadmin-commands.php:789
+#, php-format
+msgid "%1$d hours and %2$d minutes"
+msgstr ""
+
+#. translators: 1: Number of hours, 2: Number of minutes
+#: includes/class-wpadmin-commands.php:786
+#, php-format
+msgid "%1$d hours and %2$d minutes ago"
+msgstr ""
+
+#. translators: 1: String 'Free disk space MB', 2: Free disk space in percentage
+#: admin.php:2332
+#, php-format
+msgid "%1$s (%2$s used)"
+msgstr ""
+
+#. translators: 1: Entity name, 2: Directory path
+#: backup.php:295
+#, php-format
+msgid "%1$s - could not back this entity up; the corresponding directory does not exist (%2$s)"
+msgstr ""
+
+#. translators: 1: Checksum type, 2: Checksum value
+#: class-ahoibackups.php:1765 class-ahoibackups.php:1771
+#, php-format
+msgid "%1$s checksum: %2$s"
+msgstr ""
+
+#. translators: 1: Method name, 2: Error message
+#: class-ahoibackups.php:417
+#, php-format
+msgid "%1$s error: %2$s"
+msgstr ""
+
+#. translators: 1: Minutes, 2: Seconds
+#: admin.php:2120
+#, php-format
+msgid "%1$s minutes, %2$s seconds"
+msgstr ""
+
+#. translators: 1: File path, 2: Readlink output
+#: backup.php:3170
+#, php-format
+msgid "%1$s: unfollowable link - could not be followed to back up (readlink=%2$s)."
+msgstr ""
+
+#. translators: %s: Log name
+#: class-ahoibackups.php:1099
+#, php-format
+msgid "%s Error: Failed to open local file"
+msgstr ""
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:576
+#, php-format
+msgid "%s authorization failed"
+msgstr ""
+
+#. translators: %s: Log name
+#: class-ahoibackups.php:1215
+#, php-format
+msgid "%s error - failed to re-assemble chunks"
+msgstr ""
+
+#. translators: %s: Restoration type
+#: templates/wp-admin/settings/delete-and-restore-modals.php:115
+#, php-format
+msgid "%s restoration options:"
+msgstr ""
+
+#. translators: %s: String 'PHP'
+#. translators: %s: String 'MySQL'
+#. translators: %s: String 'Curl'
+#. translators: %s: String 'OpenSSL'
+#: admin.php:2255 admin.php:2267 admin.php:2295 admin.php:2302
+#, php-format
+msgid "%s version:"
+msgstr ""
+
+#. translators: %s: File path
+#: backup.php:3201 backup.php:3231
+#, php-format
+msgid "%s: unreadable file - could not be backed up"
+msgstr ""
+
+#. translators: %s: File path
+#: backup.php:3131
+#, php-format
+msgid "%s: unreadable file - could not be backed up (check the file permissions and ownership)"
+msgstr ""
+
+#. translators: 1: Archive count, 2: Total size.
+#: admin.php:3247
+#, php-format
+msgid "(%1$d archive(s) in set, total %2$s)."
+msgstr ""
+
+#: admin.php:3278 admin.php:3280
+msgid "(Not finished)"
+msgstr ""
+
+#: options.php:55
+msgid "(Nothing has been logged yet)"
+msgstr ""
+
+#. translators: %s: Seconds until resumption
+#: admin.php:2582
+#, php-format
+msgid "(after %ss)"
+msgstr ""
+
+#: admin.php:3326
+msgid "(backup set imported from remote location)"
+msgstr ""
+
+#: admin.php:454
+msgid "(make sure that you were trying to upload a zip file previously created by Ahoi Backups)"
+msgstr ""
+
+#: admin.php:3018
+msgid "(the asterisk character matches zero or more characters)"
+msgstr ""
+
+#: admin.php:467
+msgctxt "(verb)"
+msgid "Download"
+msgstr ""
+
+#. translators: %s: Old WP versions
+#: class-ahoibackups.php:4499
+#, php-format
+msgid "(version: %s)"
+msgstr ""
+
+#: class-ahoibackups.php:1769
+msgid "(when decrypted)"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:8
+msgid "<strong>Google Drive.</strong> Connect your account in the Settings tab, and your backups are stored away from your web server."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:7
+msgid "<strong>Manual backups.</strong> Press \"Backup Now\" before you update plugins or make larger changes."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:9
+msgid "<strong>Restore.</strong> Choose a backup in the list and press \"Restore\". You can restore everything, or only some components."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:6
+msgid "<strong>Scheduled backups.</strong> By default, a backup runs every week and the last 2 are kept. You can change both in the Settings tab."
+msgstr ""
+
+#. translators: 1: Exception class, 2: Exception message
+#. translators: 1: Exception class, 2: Error message
+#. translators: 1: Exception class, 2: Exception message.
+#. translators: 1: Class name, 2: Exception message
+#: backup.php:623 class-ahoibackups.php:2284 class-ahoibackups.php:2356 includes/class-search-replace.php:299 includes/class-storage-methods-interface.php:317 restorer.php:749
+#, php-format
+msgid "A PHP exception (%1$s) has occurred: %2$s"
+msgstr ""
+
+#. translators: 1: Exception class, 2: Exception message
+#. translators: 1: Exception class, 2: Error message
+#. translators: 1: Fatal error class, 2: Error message.
+#. translators: 1: Class name, 2: Exception message
+#: backup.php:629 class-ahoibackups.php:2293 class-ahoibackups.php:2363 includes/class-search-replace.php:306 includes/class-storage-methods-interface.php:327 restorer.php:760
+#, php-format
+msgid "A PHP fatal error (%1$s) has occurred: %2$s"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:138
+msgid "A backup is split into several archives when it gets larger than this. Larger archives need more server resources."
+msgstr ""
+
+#: restorer.php:3536
+msgid "A forbidden SET NAMES command was encountered."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:69
+msgid "A generic error message, given when an unexpected condition was encountered and no more specific message is suitable."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:41
+msgid "A request method is not supported for the requested resource; for example, a GET request on a form that requires data to be presented via POST, or a PUT request on a read-only resource."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:63
+msgid "A server operator has received a legal demand to deny access to a resource or to a set of resources that includes the requested resource."
+msgstr ""
+
+#. translators: 1: File name, 2: File size in MB
+#: backup.php:4047
+#, php-format
+msgid "A very large file was encountered: %1$s (size: %2$s Mb)"
+msgstr ""
+
+#: backup.php:4402
+msgid "A zip error occurred"
+msgstr ""
+
+#: admin.php:3933
+msgid "ABORT: Could not find the information on which entities to restore."
+msgstr ""
+
+#: class-ahoibackups.php:3303
+msgid "Aborted"
+msgstr ""
+
+#: admin.php:2030 templates/wp-admin/settings/tab-about.php:12
+msgid "About"
+msgstr ""
+
+#. translators: 1: Storage provider name, 2: Available bytes, 3: File size
+#: methods/googledrive.php:783
+#, php-format
+msgid "Account full: your %1$s account has only %2$d bytes left, but the file to be uploaded is %3$d bytes"
+msgstr ""
+
+#: methods/googledrive.php:865 methods/googledrive.php:866
+msgid "Account is not authorized."
+msgstr ""
+
+#: admin.php:445 admin.php:2652 admin.php:3722 admin.php:3734 admin.php:3745 templates/wp-admin/settings/existing-backups-table.php:13
+msgid "Actions"
+msgstr ""
+
+#: admin.php:3813
+msgid "Activity log"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-settings-modal/exclude-panel-submit.php:5 templates/wp-admin/settings/file-backup-exclude.php:22
+msgid "Add an exclusion rule"
+msgstr ""
+
+#. translators: %s: Backup entity
+#: templates/wp-admin/settings/file-backup-exclude.php:20
+#, php-format
+msgid "Add an exclusion rule for %s"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:95
+msgid "Add exclusion rule"
+msgstr ""
+
+#: admin.php:2029
+msgid "Advanced Tools"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:127
+msgid "Advanced settings"
+msgstr ""
+
+#: admin.php:3399
+msgid "After pressing this button, you can select where to upload your backup from a list of your currently saved remote storage locations"
+msgstr ""
+
+#: admin.php:3329
+msgid "After pressing this button, you will be given the option to choose which components you wish to restore"
+msgstr ""
+
+#: options.php:101 options.php:102 templates/wp-admin/settings/delete-and-restore-modals.php:5 templates/wp-admin/settings/header.php:3
+msgid "Ahoi Backups"
+msgstr ""
+
+#: admin.php:1979
+msgid "Ahoi Backups attempted to raise it but was unsuccessful."
+msgstr ""
+
+#. translators: %s: Free disk space
+#: admin.php:688
+msgid "Ahoi Backups could well run out of space."
+msgstr ""
+
+#. translators: 1: Address of the site in the backup, 2: Address of this site
+#: class-ahoibackups.php:4377
+msgid "Ahoi Backups does not change addresses in the database: after restoring the database, WordPress will use the address from the backup."
+msgstr ""
+
+#: restorer.php:900
+msgid "Ahoi Backups is not able to directly restore this kind of entity."
+msgstr ""
+
+#: class-ahoibackups.php:2900
+msgid "Ahoi Backups is unable to perform backups as your backup directory is not writable or the disk space is full."
+msgstr ""
+
+#. translators: 1: String 'folder', 2: Upgrade folder path
+#. translators: 1: String 'file', 2: Upgrade folder path with random file name
+#: restorer.php:1585 restorer.php:1598
+#, php-format
+msgid "Ahoi Backups needed to create a %1$s in your content directory, but failed - please check your file permissions and enable the access (%2$s)"
+msgstr ""
+
+#: class-ahoibackups.php:453 class-ahoibackups.php:509 class-ahoibackups.php:514
+msgid "Ahoi Backups notice:"
+msgstr ""
+
+#. translators: %s: Site name
+#: class-ahoibackups.php:3495
+#, php-format
+msgid "Ahoi Backups on %s"
+msgstr ""
+
+#: restorer.php:3350
+msgid "Ahoi Backups plugin slug:"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:4
+msgid "Ahoi Backups saves a copy of your website (the database, plugins, themes, uploads and the other files in wp-content) and can put that copy back when something goes wrong."
+msgstr ""
+
+#. translators: %s: Ahoi Backups version
+#: admin.php:4208
+#, php-format
+msgid "Ahoi Backups seems to have been updated to version (%s), which is different to the version running when this settings page was loaded."
+msgstr ""
+
+#: class-ahoibackups.php:4934
+msgid "Ahoi Backups was unable to find any tables when scanning the database backup; it maybe corrupt."
+msgstr ""
+
+#: class-ahoibackups.php:4887
+msgid "Ahoi Backups was unable to find the table prefix when scanning the database backup."
+msgstr ""
+
+#: admin.php:707
+msgid "Ahoi Backups's debug mode is on."
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:17
+msgid "All files beginning with given characters"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:61 templates/wp-admin/settings/exclude-modal.php:63
+msgid "All files beginning with these characters"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:14 templates/wp-admin/settings/exclude-modal.php:49 templates/wp-admin/settings/exclude-modal.php:51
+msgid "All files with this extension"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:85
+msgid "All files/directories containing "
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:73
+msgid "All files/directories containing the given characters in their names"
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:74
+msgid "All restore operations (including database) are disabled."
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:31
+msgid "Also delete from remote storage"
+msgstr ""
+
+#. translators: %s: SQL line
+#: restorer.php:4108
+#, php-format
+msgid "An SQL line that is larger than the maximum packet size and cannot be split was found; this line will not be processed, but will be dropped: %s"
+msgstr ""
+
+#. translators: %s: translated "INSERT (options)"
+#. translators: %s: String 'INSERT (options)'
+#. translators: %s: String 'CREATE TABLE'
+#. translators: %s: String 'SET NAMES'
+#: restorer.php:3374 restorer.php:4238 restorer.php:4315 restorer.php:4337
+#, php-format
+msgid "An error occurred on the first %s command - aborting run"
+msgstr ""
+
+#: admin.php:659
+msgid "An error occurred when fetching storage module options: "
+msgstr ""
+
+#. translators: 1: Last database error, 2: SQL create function statement.
+#: includes/class-database-utility.php:761
+#, php-format
+msgid "An error occurred while attempting to check the support of stored routines creation (%1$s %2$s)"
+msgstr ""
+
+#. translators: 1: Last database error, 2: Additional error details.
+#: includes/class-database-utility.php:830
+#, php-format
+msgid "An error occurred while attempting to retrieve routine status (%1$s %2$s)"
+msgstr ""
+
+#. translators: %s: Last error and last query information from $wpdb
+#: restorer.php:2471
+#, php-format
+msgid "An error occurred while attempting to retrieve the MySQL global log_bin_trust_function_creators variable %s"
+msgstr ""
+
+#. translators: 1: Last database error, 2: Last executed SQL query.
+#: includes/class-database-utility.php:843
+#, php-format
+msgid "An error occurred while attempting to retrieve the routine SQL/DDL statement (%1$s %2$s)"
+msgstr ""
+
+#. translators: %s: Last error and last query information from $wpdb
+#: restorer.php:2479
+#, php-format
+msgid "An error occurred while attempting to set a new value to the MySQL global log_bin_trust_function_creators variable %s"
+msgstr ""
+
+#: backup.php:2055
+msgid "An error occurred whilst closing the final database file"
+msgstr ""
+
+#. translators: 1: number of characters, 2: first characters
+#: restorer.php:3278
+#, php-format
+msgid "An excessively long SQL comment line (%1$d characters, %2$s) has occurred; this indicates corruption."
+msgstr ""
+
+#. translators: %s: Server path.
+#: admin.php:3007
+msgid "Any other directories found inside wp-content"
+msgstr ""
+
+#: admin.php:486
+msgid "Any settings in your .htaccess or web.config file that affects the maximum upload or post size."
+msgstr ""
+
+#: admin.php:2352
+msgid "Apache modules"
+msgstr ""
+
+#: restorer.php:592
+msgid "Archive is expected to be size:"
+msgstr ""
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:15 templates/wp-admin/settings/delete-and-restore-modals.php:21
+#, php-format
+msgid "Are you sure that you wish to remove %s from Ahoi Backups?"
+msgstr ""
+
+#: admin.php:495
+msgid "Are you sure you want to remove this exclusion rule?"
+msgstr ""
+
+#: restorer.php:2936
+msgid "At least one incompatible SQL mode remains set; the  restore cannot continue"
+msgstr ""
+
+#: admin.php:208
+msgid "At the same time as the files backup"
+msgstr ""
+
+#: admin.php:522
+msgid "Attempts by the browser to access some pages have returned a \"not found (404)\" error."
+msgstr ""
+
+#: admin.php:520
+msgid "Attempts by the browser to contact the website failed."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:38
+msgid "Authentication is required and has failed or has not yet been provided."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:19
+msgid "Author"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:83
+msgid "Authorized redirect URI"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-settings-modal/exclude-panel-heading.php:6
+msgid "Back..."
+msgstr ""
+
+#. translators: %s: Blog name
+#: class-ahoibackups.php:3366
+#, php-format
+msgid "Backed up: %s"
+msgstr ""
+
+#. Description of the plugin
+#: includes/class-updater.php:142 ahoibackups.php
+msgid "Backs up your files and database on a schedule, stores the backups on your server and in your Google Drive, and restores them with a few clicks."
+msgstr ""
+
+#: admin.php:2027
+msgid "Backup / Restore"
+msgstr ""
+
+#: admin.php:458 templates/wp-admin/settings/take-backup.php:28
+msgid "Backup Now"
+msgstr ""
+
+#: class-ahoibackups.php:2897
+msgid "Backup aborted - check your Ahoi Backups settings."
+msgstr ""
+
+#: admin.php:2479
+msgid "Backup begun"
+msgstr ""
+
+#: class-ahoibackups.php:3386
+msgid "Backup contains:"
+msgstr ""
+
+#. translators: %s: Unknown Source.
+#. translators: %s: Backup source information
+#. translators: %s: Source of the database backup file
+#: admin.php:3219 includes/class-wpadmin-commands.php:146 restorer.php:2881
+#, php-format
+msgid "Backup created by unknown source (%s) - cannot be restored."
+msgstr ""
+
+#: restorer.php:3292
+msgid "Backup created by:"
+msgstr ""
+
+#. translators: %s: Backup Source.
+#. translators: %s: The description of the accepted foreign backup type.
+#: admin.php:3215 includes/class-backup-history.php:539
+#, php-format
+msgid "Backup created by: %s."
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:12 templates/wp-admin/settings/existing-backups-table.php:64
+msgid "Backup data (click to download)"
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:11 templates/wp-admin/settings/existing-backups-table.php:46
+msgid "Backup date"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:149
+msgid "Backup directory"
+msgstr ""
+
+#. translators: %s: Backup directory path
+#: admin.php:1761 backup.php:1322
+#, php-format
+msgid "Backup directory (%s) is not writable, or does not exist."
+msgstr ""
+
+#: admin.php:1966
+msgid "Backup directory could not be created"
+msgstr ""
+
+#: admin.php:2934
+msgid "Backup directory specified does not exist."
+msgstr ""
+
+#: admin.php:2936
+msgid "Backup directory specified exists, but is not writable."
+msgstr ""
+
+#: admin.php:1968
+msgid "Backup directory successfully created."
+msgstr ""
+
+#: admin.php:3892
+msgid "Backup does not exist in the backup history"
+msgstr ""
+
+#: restorer.php:901
+msgid "Backup file not available."
+msgstr ""
+
+#: admin.php:2525
+msgid "Backup finished"
+msgstr ""
+
+#: admin.php:2359
+msgid "Backup history:"
+msgstr ""
+
+#: class-ahoibackups.php:4594
+msgid "Backup label:"
+msgstr ""
+
+#: class-ahoibackups.php:3384 class-ahoibackups.php:4497
+msgid "Backup of:"
+msgstr ""
+
+#. translators: %s: Old site
+#: restorer.php:3285
+#, php-format
+msgid "Backup of: %s"
+msgstr ""
+
+#: class-ahoibackups.php:3999
+msgid "Backup probably failed."
+msgstr ""
+
+#: admin.php:1133 includes/class-wpadmin-commands.php:495
+msgid "Backup set not found"
+msgstr ""
+
+#: admin.php:1323
+msgid "Backup sets removed:"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:71
+msgid "Bad Gateway"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:37
+msgid "Bad Request."
+msgstr ""
+
+#. translators: %s: Error message
+#: admin.php:1835
+msgid "Bad filename format - this does not look like a file created by Ahoi Backups"
+msgstr ""
+
+#: methods/googledrive.php:592
+msgid "Bad response when contacting Google:"
+msgstr ""
+
+#: admin.php:517
+msgid "Begun"
+msgstr ""
+
+#: admin.php:434
+msgid "Begun looking for this entity"
+msgstr ""
+
+#: class-ahoibackups.php:486
+msgid "Briefly unavailable for scheduled maintenance."
+msgstr ""
+
+#: admin.php:448
+msgid "Browse contents"
+msgstr ""
+
+#: admin.php:487
+msgid "Browsing zip file"
+msgstr ""
+
+#: admin.php:459 templates/wp-admin/settings/delete-and-restore-modals.php:131
+msgid "Cancel"
+msgstr ""
+
+#: class-ahoibackups.php:486
+msgid "Check back in a minute."
+msgstr ""
+
+#: includes/class-updater.php:188
+msgid "Check for updates"
+msgstr ""
+
+#: methods/googledrive.php:598
+msgid "Check it, save the settings, and then connect again."
+msgstr ""
+
+#: restorer.php:911
+msgid "Check your file permissions."
+msgstr ""
+
+#: restorer.php:910
+msgid "Check your wp-content/upgrade folder."
+msgstr ""
+
+#: class-ahoibackups.php:4819
+msgid "Choose a default for each table"
+msgstr ""
+
+#: templates/wp-admin/advanced/export-settings.php:7
+msgid "Choose a file which was exported here. It replaces all your saved settings."
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:91
+msgid "Choose the components to restore:"
+msgstr ""
+
+#: admin.php:3806
+msgid "Cleaning"
+msgstr ""
+
+#: restorer.php:907
+msgid "Cleaning up rubbish..."
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:7
+msgid "Clear"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:67
+msgid "Client ID"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:71
+msgid "Client secret"
+msgstr ""
+
+#: admin.php:463
+msgid "Close"
+msgstr ""
+
+#: admin.php:480
+msgid "Complete"
+msgstr ""
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:41
+msgid "Component selection"
+msgstr ""
+
+#: templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Confirm change"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:45
+msgid "Conflict"
+msgstr ""
+
+#: admin.php:731
+msgid "Connect Google Drive"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:55
+msgid "Connect again"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:59
+msgid "Connect to Google Drive"
+msgstr ""
+
+#. translators: %s: name of the Google account
+#: templates/wp-admin/settings/form-contents.php:50
+#, php-format
+msgid "Connected to the account of %s."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:47
+msgid "Connected."
+msgstr ""
+
+#: restorer.php:2947
+msgid "Connection character set:"
+msgstr ""
+
+#: backup.php:1575
+msgid "Connection failed: check your access details, that the database server is up, and that the network connection is not firewalled."
+msgstr ""
+
+#: admin.php:703
+msgid "Consequently, Ahoi Backups will use a built-in zip module (PclZip); this is significantly slower."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:297
+msgid "Constants"
+msgstr ""
+
+#: backup.php:375
+msgid "Consult the log file for more information."
+msgstr ""
+
+#: admin.php:689
+msgid "Contact the operator of your server (e.g. your web hosting company) to resolve this issue."
+msgstr ""
+
+#: restorer.php:3303
+msgid "Content URL:"
+msgstr ""
+
+#: admin.php:2131
+msgid "Continue restoration"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:92
+msgid "Copy the client ID and the client secret into the fields above, save the settings, and press \"Connect to Google Drive\"."
+msgstr ""
+
+#: restorer.php:902
+msgid "Copying this entity failed."
+msgstr ""
+
+#. translators: %s: Entity name
+#: backup.php:373
+#, php-format
+msgid "Could not create %s zip."
+msgstr ""
+
+#: class-ahoibackups.php:2897
+msgid "Could not create files in the backup directory."
+msgstr ""
+
+#: restorer.php:909
+msgid "Could not delete old path."
+msgstr ""
+
+#: admin.php:1433
+msgid "Could not find that job - perhaps it has already finished?"
+msgstr ""
+
+#: restorer.php:910
+msgid "Could not move new files into place."
+msgstr ""
+
+#: restorer.php:908
+msgid "Could not move old files out of the way."
+msgstr ""
+
+#: restorer.php:911
+msgid "Could not move the files into place."
+msgstr ""
+
+#: backup.php:2887
+msgid "Could not open the backup file for writing"
+msgstr ""
+
+#: restorer.php:603 restorer.php:604
+msgid "Could not read one of the files for restoration"
+msgstr ""
+
+#: class-ahoibackups.php:3983
+msgid "Could not read the directory"
+msgstr ""
+
+#: class-ahoibackups.php:3999
+msgid "Could not save backup history because we have no backup array."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:91
+msgid "Create an OAuth client ID of the type \"Web application\", and add the address above as an authorized redirect URI."
+msgstr ""
+
+#: admin.php:2538
+msgid "Created database backup"
+msgstr ""
+
+#: admin.php:2497
+msgid "Created file backup zips"
+msgstr ""
+
+#: admin.php:2549
+msgid "Creating database backup"
+msgstr ""
+
+#: admin.php:2484
+msgid "Creating file backup zips"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:9 templates/wp-admin/advanced/cron-events.php:3
+msgid "Cron events"
+msgstr ""
+
+#: admin.php:2282
+msgid "Current SQL mode:"
+msgstr ""
+
+#: admin.php:1979
+msgid "Current limit is:"
+msgstr ""
+
+#: admin.php:2244
+msgid "Current memory usage"
+msgstr ""
+
+#. translators: Date format with the name of the day, see https://www.php.net/manual/datetime.format.php
+#: class-ahoibackups.php:5293
+msgid "D, F j, Y H:i"
+msgstr ""
+
+#: ahoibackups.php:228
+msgid "Daily"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:15
+msgid "Data size"
+msgstr ""
+
+#. translators: %s: Restoration type
+#: admin.php:235 admin.php:3111 admin.php:3173 admin.php:3800 includes/class-wpadmin-commands.php:140 includes/class-wpadmin-commands.php:510
+msgid "Database"
+msgstr ""
+
+#. translators: %s: Database Source.
+#: admin.php:3176
+#, php-format
+msgid "Database (created by %s)"
+msgstr ""
+
+#: class-ahoibackups.php:3310
+msgid "Database (files backup has not completed)"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:7
+msgid "Database backup schedule"
+msgstr ""
+
+#: admin.php:2274
+msgid "Database maximum packet size:"
+msgstr ""
+
+#: class-ahoibackups.php:3310
+msgid "Database only (files were not part of this particular schedule)"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:8 templates/wp-admin/advanced/db-size.php:3
+msgid "Database size"
+msgstr ""
+
+#: ahoibackups.php:127
+msgid "Deactivate UpdraftPlus to use Ahoi Backups."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:131
+msgid "Debug mode"
+msgstr ""
+
+#: admin.php:460 admin.php:2682 admin.php:2697 admin.php:2729 admin.php:3426 templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Delete"
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:10
+msgid "Delete backup set"
+msgstr ""
+
+#: admin.php:446
+msgid "Delete from your web server"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:142
+msgid "Delete local backup"
+msgstr ""
+
+#: admin.php:2377
+msgid "Delete old folders"
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:116
+msgid "Delete selected backups"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:144
+msgid "Delete the files from your web server once they are in Google Drive"
+msgstr ""
+
+#: admin.php:3425
+msgid "Delete this backup set"
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:119
+msgid "Deleting..."
+msgstr ""
+
+#: class-ahoibackups.php:4941
+msgid "Deselect All"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:56
+msgid "Disconnect"
+msgstr ""
+
+#: admin.php:2132
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %s: Operation nonce
+#: admin.php:3793
+msgid "Do not close this page until it reports itself as having finished."
+msgstr ""
+
+#: admin.php:430
+msgid "Do not close your browser until it reports itself as having finished."
+msgstr ""
+
+#: admin.php:2635
+msgid "Do not stop the backup simply because it seems to have remained in the same place for a while - that is normal."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:161
+msgid "Do not verify certificates (not recommended: this makes the connection less secure)"
+msgstr ""
+
+#: admin.php:479
+msgid "Do you want to carry out the import?"
+msgstr ""
+
+#: admin.php:1670
+msgid "Download failed"
+msgstr ""
+
+#: admin.php:1700
+msgid "Download in progress"
+msgstr ""
+
+#: admin.php:465 admin.php:2894
+msgid "Download log file"
+msgstr ""
+
+#: admin.php:2151
+msgid "Download most recently modified log file"
+msgstr ""
+
+#: templates/wp-admin/advanced/export-settings.php:4
+msgid "Download the saved settings, for use on another site or as a backup. The file <strong>contains your Google client secret</strong>, so keep it private. The connection to Google Drive is not exported."
+msgstr ""
+
+#: admin.php:447
+msgid "Download to your computer"
+msgstr ""
+
+#: admin.php:518
+msgid "Downloading backup files if needed"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:30
+msgid "Drop your backup files"
+msgstr ""
+
+#: backup.php:2040
+msgid "Dumping routines: "
+msgstr ""
+
+#: templates/wp-admin/settings/file-backup-exclude.php:11
+msgid "Edit"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:114
+msgid "Email"
+msgstr ""
+
+#: class-ahoibackups.php:4416 restorer.php:1208
+msgid "Encrypted backups are not supported."
+msgstr ""
+
+#: methods/googledrive.php:498
+msgid "Enter the client ID and the client secret, and save the settings, before you connect to Google Drive."
+msgstr ""
+
+#: ahoibackups.php:314 class-ahoibackups.php:1258 class-ahoibackups.php:1302 includes/class-filesystem-functions.php:471 includes/class-storage-methods-interface.php:276 methods/googledrive.php:1407
+msgid "Error"
+msgstr ""
+
+#: class-ahoibackups.php:1326
+msgid "Error - failed to download the file"
+msgstr ""
+
+#: admin.php:440 restorer.php:396
+msgid "Error data:"
+msgstr ""
+
+#: restorer.php:773
+msgid "Error message"
+msgstr ""
+
+#: class-ahoibackups.php:1258 class-ahoibackups.php:1302
+msgid "Error opening local file: Failed to download"
+msgstr ""
+
+#: admin.php:99 admin.php:441 class-ahoibackups.php:4705 includes/class-search-replace.php:341 includes/class-search-replace.php:591 restorer.php:597
+msgid "Error:"
+msgstr ""
+
+#. translators: %s: Error message
+#: admin.php:1804 admin.php:1834 admin.php:1850 class-ahoibackups.php:911 class-ahoibackups.php:918 class-ahoibackups.php:4682
+#, php-format
+msgid "Error: %s"
+msgstr ""
+
+#: methods/googledrive.php:1280 methods/googledrive.php:1286
+msgid "Error: Failed to open local file"
+msgstr ""
+
+#: admin.php:474
+msgid "Error: The chosen file is corrupt."
+msgstr ""
+
+#: admin.php:847 admin.php:857
+msgid "Error: invalid path"
+msgstr ""
+
+#: admin.php:436
+msgid "Error: the server sent an empty response."
+msgstr ""
+
+#: admin.php:439
+msgid "Error: the server sent us a response which we did not understand."
+msgstr ""
+
+#: admin.php:1611
+msgid "Error: unexpected file read fail"
+msgstr ""
+
+#: class-ahoibackups.php:3326
+msgid "Errors encountered:"
+msgstr ""
+
+#: admin.php:438
+msgid "Errors:"
+msgstr ""
+
+#. translators: %s: Number of Hours.
+#: ahoibackups.php:226
+#, php-format
+msgid "Every %s hours"
+msgstr ""
+
+#. translators: %s: Number of Hours.
+#: ahoibackups.php:227
+msgid "Every hour"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:4
+msgid "Exclude files/directories"
+msgstr ""
+
+#: admin.php:3018
+msgid "Exclude these from"
+msgstr ""
+
+#: admin.php:442 admin.php:1387 templates/wp-admin/settings/tab-backups.php:14
+msgid "Existing backups"
+msgstr ""
+
+#. translators: %s: Old path
+#: restorer.php:1618
+#, php-format
+msgid "Existing unremoved folders from a previous restore exist (please use the \"Delete old folders\" button to delete them before trying again): %s"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:53
+msgid "Expectation Failed"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:10
+msgid "Export / import settings"
+msgstr ""
+
+#: templates/wp-admin/advanced/export-settings.php:3 templates/wp-admin/advanced/export-settings.php:5
+msgid "Export settings"
+msgstr ""
+
+#: admin.php:3179
+msgid "External database"
+msgstr ""
+
+#. translators: %s: Database connection details
+#: class-ahoibackups.php:1755
+#, php-format
+msgid "External database (%s)"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:509
+msgid "Extra database"
+msgstr ""
+
+#: admin.php:2685 admin.php:2703 admin.php:2734 admin.php:2744 backup.php:2040
+msgid "Failed"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:57
+msgid "Failed Dependency"
+msgstr ""
+
+#: backup.php:1839
+msgid "Failed to backup database table:"
+msgstr ""
+
+#: restorer.php:1204
+msgid "Failed to create a temporary directory"
+msgstr ""
+
+#: restorer.php:912
+msgid "Failed to delete working directory after restoring."
+msgstr ""
+
+#: restorer.php:916
+msgid "Failed to find a manifest file in the backup."
+msgstr ""
+
+#: restorer.php:2897
+msgid "Failed to find database file"
+msgstr ""
+
+#: restorer.php:2918
+msgid "Failed to open database file"
+msgstr ""
+
+#: backup.php:1961
+msgid "Failed to open database file for reading:"
+msgstr ""
+
+#: class-ahoibackups.php:4437
+msgid "Failed to open database file."
+msgstr ""
+
+#. translators: %s: Directory path
+#: backup.php:3154
+#, php-format
+msgid "Failed to open directory (check the file permissions and ownership): %s"
+msgstr ""
+
+#: backup.php:1684
+msgid "Failed to open directory for reading:"
+msgstr ""
+
+#. translators: %s: Directory path
+#: includes/class-wpadmin-commands.php:466
+#, php-format
+msgid "Failed to open directory: %s."
+msgstr ""
+
+#. translators: 1: Zip file path, 2: Error message
+#: backup.php:4011 backup.php:4338
+#, php-format
+msgid "Failed to open the zip file (%1$s) - %2$s"
+msgstr ""
+
+#: restorer.php:917
+msgid "Failed to read from the working directory."
+msgstr ""
+
+#: restorer.php:915
+msgid "Failed to read the manifest file from backup."
+msgstr ""
+
+#: backup.php:1586
+msgid "Failed to set the connection charset to a compatible UTF8 character set; aborting"
+msgstr ""
+
+#: restorer.php:914
+msgid "Failed to unpack the archive"
+msgstr ""
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:736 methods/googledrive.php:815 methods/googledrive.php:835 methods/googledrive.php:841
+#, php-format
+msgid "Failed to upload to %s"
+msgstr ""
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4657
+#, php-format
+msgid "Failed: the %s operation was not able to start."
+msgstr ""
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4663
+#, php-format
+msgid "Failed: we did not understand the result returned by the %s operation."
+msgstr ""
+
+#. translators: 1: File name, 2: Actual file size, 3: Expected file size
+#: includes/class-wpadmin-commands.php:180
+#, php-format
+msgid "File (%1$s) was found, but has a different size (%2$s) from what was expected (%3$s) - it may be corrupt."
+msgstr ""
+
+#: includes/class-storage-methods-interface.php:239
+msgid "File is not locally present - needs retrieving from remote storage"
+msgstr ""
+
+#: class-ahoibackups.php:4234 methods/googledrive.php:1407
+msgid "File not found"
+msgstr ""
+
+#. translators: %s: File path
+#: includes/class-wpadmin-commands.php:171
+#, php-format
+msgid "File not found (you need to upload it): %s"
+msgstr ""
+
+#: admin.php:444 admin.php:1689
+msgid "File ready."
+msgstr ""
+
+#. translators: %s: File name
+#: includes/class-wpadmin-commands.php:174
+#, php-format
+msgid "File was found, but is zero-sized (you need to re-upload it): %s"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:11 templates/wp-admin/settings/exclude-modal.php:27
+msgid "File/directory"
+msgstr ""
+
+#: admin.php:225 admin.php:4310 templates/wp-admin/settings/form-contents.php:100 templates/wp-admin/settings/take-backup.php:15
+msgid "Files"
+msgstr ""
+
+#: class-ahoibackups.php:3307
+msgid "Files (database backup has not completed)"
+msgstr ""
+
+#: admin.php:225 class-ahoibackups.php:3305
+msgid "Files and database"
+msgstr ""
+
+#. translators: %s: Backup Source.
+#: admin.php:3223
+#, php-format
+msgid "Files and database WordPress backup (created by %s)"
+msgstr ""
+
+#. translators: %s: Backup Source.
+#: admin.php:3223
+#, php-format
+msgid "Files backup (created by %s)"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:6
+msgid "Files backup schedule"
+msgstr ""
+
+#: restorer.php:1890
+msgid "Files found:"
+msgstr ""
+
+#: class-ahoibackups.php:3307
+msgid "Files only (database was not part of this particular schedule)"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:20
+msgid "Files/Directories containing the given characters in their names"
+msgstr ""
+
+#: restorer.php:678
+msgid "Final checks"
+msgstr ""
+
+#. translators: %s: Stored routine name
+#: admin.php:516 admin.php:3807
+msgid "Finished"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:75
+msgid "Folder"
+msgstr ""
+
+#: admin.php:2938
+msgid "Follow this link to attempt to create the directory and set the permissions"
+msgstr ""
+
+#: admin.php:3810
+msgid "Follow this link to download the log file for this restoration."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:52
+msgid "For example, if the client asked for a part of the file that lies beyond the end of the file."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:51
+msgid "For example, the client uploads an image as image/svg+xml, but the server requires that images use a different format."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:39
+msgid "Forbidden."
+msgstr ""
+
+#: ahoibackups.php:230
+msgid "Fortnightly"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:26
+msgid "Found (Previously \"Moved temporarily\")."
+msgstr ""
+
+#. translators: 1: Charset found, 2: Changed charset to
+#: restorer.php:3517
+#, php-format
+msgid "Found SET NAMES %1$s, but changing to %2$s as suggested by WPDB::determine_charset()."
+msgstr ""
+
+#: restorer.php:2668
+msgid "Found and replaced existing table foreign key constraints as the table prefix has changed."
+msgstr ""
+
+#: admin.php:2330
+msgid "Free disk space in account:"
+msgstr ""
+
+#: class-ahoibackups.php:3296
+msgid "Full backup"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:78
+msgid "Further extensions to the request are required for the server to fulfil it."
+msgstr ""
+
+#: admin.php:486
+msgid "Further information may be found in the browser JavaScript console, and the server PHP error logs."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:73
+msgid "Gateway Timeout"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:72
+msgid "Generally, this is a temporary state."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:46
+msgid "Gone"
+msgstr ""
+
+#. translators: %s: Storage provider name
+#. translators: 1: Storage provider name, 2: Available bytes, 3: File size
+#. translators: 1: Storage provider name, 2: File size limit, 3: File size in GB, 4: File size in bytes
+#: methods/googledrive.php:372 methods/googledrive.php:689 methods/googledrive.php:737 methods/googledrive.php:784 methods/googledrive.php:797 methods/googledrive.php:816
+msgid "Google Drive"
+msgstr ""
+
+#: methods/googledrive.php:387
+msgid "Google Drive list files: failed to access parent folder"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:94
+msgid "Google only accepts sites with a public domain name which use https. You can use the same client for several sites: add the redirect URI of each one."
+msgstr ""
+
+#: admin.php:504
+msgid "HTML was detected in the response."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:74
+msgid "HTTP Version Not Supported"
+msgstr ""
+
+#: admin.php:485
+msgid "HTTP code:"
+msgstr ""
+
+#: methods/googledrive.php:882
+msgid "Have not yet obtained an access token from Google - you need to authorise or re-authorise your connection to Google Drive."
+msgstr ""
+
+#: templates/wp-admin/advanced/cron-events.php:8
+msgid "Hook name"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:87
+msgid "How to get the client ID and the client secret"
+msgstr ""
+
+#: admin.php:452
+msgid "However, Ahoi Backups archives are standard zip/SQL files - so if you are sure that your file has the right format, then you can rename it to match that pattern."
+msgstr ""
+
+#: methods/googledrive.php:649 methods/googledrive.php:662
+msgid "However, subsequent access attempts failed:"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:254
+msgid "If all is well, then now press Restore again to proceed."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:229
+msgid "If all is well, then press Restore to proceed."
+msgstr ""
+
+#: admin.php:3933
+msgid "If making a request for support, please include this information:"
+msgstr ""
+
+#: backup.php:2107
+msgid "If not, you will need to either remove data from this table, or contact your hosting company to request more resources."
+msgstr ""
+
+#: admin.php:2938
+msgid "If that is unsuccessful check the permissions on your server or change it to another directory that is writable by your web server process."
+msgstr ""
+
+#: restorer.php:2874
+msgid "If these happen, then you will need to manually restore the file via phpMyAdmin or another method."
+msgstr ""
+
+#: admin.php:3280
+msgid "If you are seeing more backups than you expect, then it is probably because the deletion of old backup sets does not happen until a fresh backup completes."
+msgstr ""
+
+#: class-ahoibackups.php:4937
+msgid "If you do not want to restore all your database tables, then choose some to exclude here."
+msgstr ""
+
+#: admin.php:428
+msgid "If you exclude both the database and the files, then you have excluded everything!"
+msgstr ""
+
+#: restorer.php:563
+msgid "If you had anything necessary in your WordPress directory then you will need to re-add it manually from the zip file."
+msgstr ""
+
+#. translators: %s: Maximum execution time in seconds
+#: includes/class-wpadmin-commands.php:116
+msgid "If you have a lot of data to import, and if the restore operation times out, then you will need to ask your web hosting company for ways to raise this limit (or attempt the restoration piece-by-piece)."
+msgstr ""
+
+#: admin.php:526
+msgid "If you proceed with the restoration then some of the restore options will be lost and you may get unexpected results."
+msgstr ""
+
+#: class-ahoibackups.php:4603
+msgid "If you want to restore a multisite backup, you should first set up your WordPress installation as a multisite."
+msgstr ""
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4700
+msgid "If you wish to restore it, then you must set the constant AHOIBACKUPS_ALLOW_ANY_SET_NAMES and then try again; this should only be done if the backup was created by a third-party tool which you know handles encoding correctly, to avoid corruption."
+msgstr ""
+
+#: templates/wp-admin/advanced/export-settings.php:6 templates/wp-admin/advanced/export-settings.php:10
+msgid "Import settings"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:89
+msgid "In the <a href=\"https://console.cloud.google.com/\" target=\"_blank\" rel=\"noopener\">Google Cloud console</a>, create a project and turn on the Google Drive API."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:30
+msgid "In this case, the request should be repeated with another URI; however, future requests should still use the original URI."
+msgstr ""
+
+#: class-ahoibackups.php:4948
+msgid "Include all tables not listed below"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:103
+msgid "Include in files backup"
+msgstr ""
+
+#: templates/wp-admin/settings/backupnow-modal.php:3
+msgid "Include your database in the backup"
+msgstr ""
+
+#: templates/wp-admin/settings/backupnow-modal.php:6
+msgid "Include your files in the backup"
+msgstr ""
+
+#: class-ahoibackups.php:3312 class-ahoibackups.php:3313
+msgid "Incomplete"
+msgstr ""
+
+#: class-ahoibackups.php:3296
+msgid "Incremental"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:16
+msgid "Index size"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:24
+msgid "Indicates multiple options for the resource from which the client may choose (via agent-driven content negotiation)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:45
+msgid "Indicates that the request could not be processed because of conflict in the current state of the resource, such as an edit conflict between multiple simultaneous updates."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:28
+msgid "Indicates that the resource has not been modified since the version specified by the request headers If-Modified-Since or If-None-Match."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:46
+msgid "Indicates that the resource requested is no longer available and will not be available again."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:58
+msgid "Indicates that the server is unwilling to risk processing a request that might be replayed."
+msgstr ""
+
+#: backup.php:3095
+msgid "Infinite recursion: consult your log for more information"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:76
+msgid "Insufficient Storage"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:79
+msgid "Intended for use by intercepting proxies used to control access to the network (e.g., \"captive portals\" used to require agreement to Terms of Service before granting full Internet access via a Wi-Fi hotspot)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:61
+msgid "Intended for use with rate-limiting schemes."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:60
+msgid "Intended to prevent the 'lost update' problem, where a client GETs a resource's state, modifies it, and PUTs it back to the server, when meanwhile a third party has modified the state on the server, leading to a conflict."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:69
+msgid "Internal Server Error"
+msgstr ""
+
+#: templates/wp-admin/advanced/cron-events.php:9
+msgid "Interval"
+msgstr ""
+
+#: admin.php:707
+msgid "It can be switched off in the expert settings."
+msgstr ""
+
+#: restorer.php:2938
+msgid "It is not known whether the SQL mode could be correctly set; to continue the restore you must define AHOIBACKUPS_ALLOW_SQL_MODE_FAILURE as true."
+msgstr ""
+
+#: restorer.php:900
+msgid "It must be restored manually."
+msgstr ""
+
+#. translators: %s: Job ID
+#: admin.php:2603
+#, php-format
+msgid "Job ID: %s"
+msgstr ""
+
+#: admin.php:1427
+msgid "Job deleted"
+msgstr ""
+
+#: admin.php:4303
+msgid "Known backups (raw)"
+msgstr ""
+
+#: templates/wp-admin/settings/take-backup.php:39
+msgid "Last log message"
+msgstr ""
+
+#: class-ahoibackups.php:3387
+msgid "Latest status:"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:47
+msgid "Length Required"
+msgstr ""
+
+#: class-ahoibackups.php:4522
+msgid "Links to images and other content on the pages will continue to use https, so check that the site can be reached over https."
+msgstr ""
+
+#: admin.php:490
+msgid "Loading log file"
+msgstr ""
+
+#: admin.php:470
+msgid "Loading..."
+msgstr ""
+
+#: admin.php:493
+msgid "Local backup upload has started; please check the log file to see the upload progress"
+msgstr ""
+
+#: admin.php:1324
+msgid "Local files deleted:"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:56
+msgid "Locked"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:132
+msgid "Log more information about the backup process, and show debugging output from all plugins on this page"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:19
+msgid "Look inside the backup directory on your web server for backups which you have placed there yourself."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:21
+msgid "Look inside your Google Drive folder for existing backups."
+msgstr ""
+
+#. translators: 1: Entity type, 2: File name
+#: restorer.php:575
+#, php-format
+msgid "Looking for %1$s archive: file name: %2$s"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:77
+msgid "Loop Detected"
+msgstr ""
+
+#. translators: Short date format, see https://www.php.net/manual/datetime.format.php
+#: class-ahoibackups.php:5295
+msgid "M d, Y G:i"
+msgstr ""
+
+#: admin.php:2248
+msgid "Memory limit"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:41
+msgid "Method Not Allowed"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:54
+msgid "Misdirected Request"
+msgstr ""
+
+#: admin.php:522
+msgid "Missing pages:"
+msgstr ""
+
+#: ahoibackups.php:231
+msgid "Monthly"
+msgstr ""
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:188
+msgid "Most likely, WordPress did not correctly unpack the plugin when installing it."
+msgstr ""
+
+#: ahoibackups.php:314
+msgid "Most likely, WordPress malfunctioned when copying the plugin files."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:25
+msgid "Moved Permanently."
+msgstr ""
+
+#: restorer.php:904
+msgid "Moving old data out of the way..."
+msgstr ""
+
+#: restorer.php:905
+msgid "Moving unpacked backup into place..."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:24
+msgid "Multiple Choices."
+msgstr ""
+
+#: class-ahoibackups.php:1805
+msgid "Must-use plugins"
+msgstr ""
+
+#. translators: %s: Username
+#: methods/googledrive.php:693
+#, php-format
+msgid "Name: %s."
+msgstr ""
+
+#: admin.php:703
+msgid "Neither the PHP zip module nor a zip executable are available on your webserver."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:79
+msgid "Network Authentication Required"
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:130
+msgid "Next"
+msgstr ""
+
+#: templates/wp-admin/advanced/cron-events.php:10
+msgid "Next run"
+msgstr ""
+
+#: templates/wp-admin/settings/take-backup.php:12
+msgid "Next scheduled backups"
+msgstr ""
+
+#: admin.php:2311
+msgid "No"
+msgstr ""
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:372
+#, php-format
+msgid "No %s settings were found"
+msgstr ""
+
+#: admin.php:2898
+msgid "No backup has been completed"
+msgstr ""
+
+#: admin.php:678
+msgid "No backups can run (even &quot;Backup Now&quot;) unless either you have set up a facility to call the scheduler manually, or until it is enabled."
+msgstr ""
+
+#: backup.php:1634
+msgid "No database tables found"
+msgstr ""
+
+#: admin.php:1703
+msgid "No local copy present."
+msgstr ""
+
+#: class-ahoibackups.php:514
+msgid "No log files were found."
+msgstr ""
+
+#: includes/class-updater.php:219
+msgid "No published release was found on GitHub."
+msgstr ""
+
+#: methods/googledrive.php:598
+msgid "No refresh token was received from Google."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:94
+msgid "No such backup set exists"
+msgstr ""
+
+#: admin.php:3136
+msgid "None"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:42
+msgid "Not Acceptable"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:78
+msgid "Not Extended"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:40
+msgid "Not Found."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:70
+msgid "Not Implemented"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:28
+msgid "Not Modified."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:62
+msgid "Not connected. Fill in the client ID and the client secret, and save the settings. The button for connecting will then be shown here."
+msgstr ""
+
+#: admin.php:2291
+msgid "Not installed"
+msgstr ""
+
+#: admin.php:2635
+msgid "Note: the progress bar below is based on stages, NOT time."
+msgstr ""
+
+#: admin.php:198 admin.php:215 admin.php:222 admin.php:264 admin.php:292
+msgid "Nothing currently scheduled"
+msgstr ""
+
+#: admin.php:472
+msgid "Nothing yet logged"
+msgstr ""
+
+#: admin.php:707
+msgid "Notice"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:252
+msgid "Now press Restore again to proceed."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:227
+msgid "Now press Restore to proceed."
+msgstr ""
+
+#: admin.php:2689 admin.php:2700 admin.php:2737 admin.php:2741 includes/class-storage-methods-interface.php:267 restorer.php:595
+msgid "OK"
+msgstr ""
+
+#: admin.php:1543 includes/class-commands.php:317
+msgid "OK."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:50
+msgid "Often the result of too much data being encoded as a query-string of a GET request, in which it should be converted to a POST request."
+msgstr ""
+
+#: restorer.php:3344
+msgid "Old ABSPATH:"
+msgstr ""
+
+#: admin.php:2650
+msgid "Old folder removal failed for some reason."
+msgstr ""
+
+#: admin.php:2648
+msgid "Old folders successfully removed."
+msgstr ""
+
+#: restorer.php:2515 restorer.php:3315 restorer.php:3404
+msgid "Old table prefix:"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:795
+msgid "Once"
+msgstr ""
+
+#: includes/class-backup-history.php:734
+msgid "One or more backups has been added from scanning remote storage; note that these backups will not be automatically deleted through the \"retain\" settings; if/when you wish to delete them then you must do so manually."
+msgstr ""
+
+#: admin.php:3094 templates/wp-admin/settings/backupnow-modal.php:18 templates/wp-admin/settings/existing-backups-table.php:51
+msgid "Only allow this backup to be deleted manually (i.e. keep it even if retention limits are hit)."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:132
+msgid "Only the WordPress database can be restored; you will need to deal with the external database manually."
+msgstr ""
+
+#: class-ahoibackups.php:4603
+msgid "Only the first site of the network will be accessible."
+msgstr ""
+
+#: admin.php:4338
+msgid "Options (raw)"
+msgstr ""
+
+#: class-ahoibackups.php:1821
+msgid "Others"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:229 includes/class-wpadmin-commands.php:254
+msgid "Otherwise, cancel and correct any problems first."
+msgstr ""
+
+#: admin.php:450
+msgid "PHP information"
+msgstr ""
+
+#: class-ahoibackups.php:4524
+msgid "Pages may contain links to images and other content over http, which browsers may block on a site which uses https."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:49
+msgid "Payload Too Large"
+msgstr ""
+
+#: admin.php:2240
+msgid "Peak memory usage"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:31
+msgid "Permanent Redirect."
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:119
+msgid "Please allow time for the communications with the remote storage to complete."
+msgstr ""
+
+#: class-ahoibackups.php:2900
+msgid "Please check the backup directory and ensure it is writable so that backups may continue."
+msgstr ""
+
+#: admin.php:523
+msgid "Please check the error log for more details"
+msgstr ""
+
+#: admin.php:486
+msgid "Please check the following:"
+msgstr ""
+
+#: admin.php:474
+msgid "Please choose a valid Ahoi Backups export file."
+msgstr ""
+
+#: methods/googledrive.php:471
+msgid "Please create a new Google Drive project and reconnect with Ahoi Backups."
+msgstr ""
+
+#: admin.php:498
+msgid "Please enter a file extension, like zip"
+msgstr ""
+
+#: admin.php:499
+msgid "Please enter a valid file extension"
+msgstr ""
+
+#: admin.php:501
+msgid "Please enter a valid file name prefix"
+msgstr ""
+
+#: admin.php:500
+msgid "Please enter characters that begin the filename which you would like to exclude"
+msgstr ""
+
+#: admin.php:502
+msgid "Please enter part of the file name"
+msgstr ""
+
+#: admin.php:471
+msgid "Please fill in the required information."
+msgstr ""
+
+#: admin.php:4245
+msgid "Please refresh the settings page and try again"
+msgstr ""
+
+#: admin.php:4210
+msgid "Please reload the settings page before trying to save settings."
+msgstr ""
+
+#: admin.php:496
+msgid "Please select a file/folder which you would like to exclude"
+msgstr ""
+
+#: admin.php:497
+msgid "Please select a folder in which the files/directories you would like to exclude are located"
+msgstr ""
+
+#: admin.php:462
+msgid "Please select at least one, and then try again."
+msgstr ""
+
+#: restorer.php:2400
+msgid "Please supply the requested information, and then continue."
+msgstr ""
+
+#: methods/googledrive.php:73
+msgid "Please try to connect again."
+msgstr ""
+
+#: class-ahoibackups.php:1802
+msgid "Plugin"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:23
+msgid "Plugin page"
+msgstr ""
+
+#: class-ahoibackups.php:1802
+msgid "Plugins"
+msgstr ""
+
+#: backup.php:3173
+msgid "Possible causes include that the link points to an invalid or inaccessible location."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:48
+msgid "Precondition Failed"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:60
+msgid "Precondition Required"
+msgstr ""
+
+#: admin.php:519
+msgid "Preparing backup files"
+msgstr ""
+
+#: admin.php:3245
+msgid "Press here to download or browse"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:49
+msgid "Previously called \"Request Entity Too Large\"."
+msgstr ""
+
+#. translators: %s: Table engine and table name
+#: restorer.php:2716
+#, php-format
+msgid "Processing table (%s)"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:43
+msgid "Proxy Authentication Required"
+msgstr ""
+
+#: admin.php:2516
+msgid "Pruning old backup sets"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:52
+msgid "Range Not Satisfiable"
+msgstr ""
+
+#: admin.php:451
+msgid "Raw backup history"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:14
+msgid "Records"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:8
+msgid "Refresh"
+msgstr ""
+
+#: admin.php:469
+msgid "Reload the page and try again."
+msgstr ""
+
+#: admin.php:1325
+msgid "Remote files deleted:"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:29
+msgid "Remote storage"
+msgstr ""
+
+#. translators: %s: Remote storage name
+#: templates/wp-admin/settings/existing-backups-table.php:58
+#, php-format
+msgid "Remote storage: %s"
+msgstr ""
+
+#: admin.php:2645
+msgid "Remove old directories"
+msgstr ""
+
+#: admin.php:2645
+msgid "Remove old folders"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:111
+msgid "Reporting"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:62
+msgid "Request Header Fields Too Large"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:44
+msgid "Request Timeout"
+msgstr ""
+
+#. translators: 1: Database/table character set unique code
+#: restorer.php:3534
+#, php-format
+msgid "Requested character set (%1$s) is not allowed in SET NAMES."
+msgstr ""
+
+#. translators: 1: Requested character set, 2: Fallback character set.
+#. translators: 1: Requested charset, 2: Fallback charset
+#: restorer.php:2656 restorer.php:3526
+#, php-format
+msgid "Requested character set (%1$s) is not present - changing to %2$s."
+msgstr ""
+
+#. translators: 1: Table collation name that does not exist, 2: Table collation name to change to
+#: restorer.php:2713
+#, php-format
+msgid "Requested table collation (%1$s) is not present - changing to %2$s."
+msgid_plural "Requested table collations (%1$s) are not present - changing to %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Table engine name
+#: restorer.php:2608
+#, php-format
+msgid "Requested table engine (%s) is not present - changing to MyISAM."
+msgstr ""
+
+#: admin.php:449
+msgid "Requesting start of backup..."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:19
+msgid "Rescan local folder for new backup sets"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:21
+msgid "Rescan remote storage"
+msgstr ""
+
+#: admin.php:426
+msgid "Rescanning (looking for backups that you have uploaded manually into the internal backup store)..."
+msgstr ""
+
+#: admin.php:427
+msgid "Rescanning remote and local storage for backup sets..."
+msgstr ""
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:43
+msgid "Restoration"
+msgstr ""
+
+#: admin.php:3794
+msgid "Restoration progress:"
+msgstr ""
+
+#: admin.php:464 admin.php:3330
+msgid "Restore"
+msgstr ""
+
+#: admin.php:3781 templates/wp-admin/settings/delete-and-restore-modals.php:38
+msgid "Restore backup"
+msgstr ""
+
+#: admin.php:521
+msgid "Restore error:"
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:67
+msgid "Restore operations are disabled"
+msgstr ""
+
+#. translators: %s: Constant name (DISALLOW_FILE_MODS)
+#: restorer.php:667
+#, php-format
+msgid "Restore operations are disabled by the %s constant."
+msgstr ""
+
+#. translators: 1: the total number of files already restored, 2: the total number of files to be restored
+#: admin.php:511
+#, php-format
+msgid "Restoring %1$s files out of %2$s"
+msgstr ""
+
+#. translators: %s: Stored routine name
+#: admin.php:515
+#, php-format
+msgid "Restoring stored routine: %s"
+msgstr ""
+
+#. translators: %s: Database table name
+#: admin.php:513
+#, php-format
+msgid "Restoring table: %s"
+msgstr ""
+
+#: restorer.php:906
+msgid "Restoring the database (on a large site this can take a long time - if it times out (which can happen if your web hosting company has configured your hosting to limit resources) then you should use a different method, such as phpMyAdmin)..."
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:54
+msgid "Restoring will replace this site's themes, plugins, uploads, database and/or other content directories (according to what is contained in the backup set, and your selection)."
+msgstr ""
+
+#: templates/wp-admin/settings/delete-and-restore-modals.php:48
+msgid "Retrieving (if necessary) and preparing backup files..."
+msgstr ""
+
+#: admin.php:2652 admin.php:3722 admin.php:3734 admin.php:3745 admin.php:3981
+msgid "Return to Ahoi Backups configuration"
+msgstr ""
+
+#. translators: %s: SQL line
+#: restorer.php:3772
+#, php-format
+msgid "SQL remained at the end of the backup that could not be executed: %s"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:157
+msgid "SSL certificates"
+msgstr ""
+
+#: admin.php:529
+msgid "Save Changes"
+msgstr ""
+
+#: admin.php:522
+msgid "Saving the permalinks again, in Settings > Permalinks, usually solves this."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:2
+msgid "Schedule"
+msgstr ""
+
+#: admin.php:489
+msgid "Search"
+msgstr ""
+
+#: includes/class-search-replace.php:98
+msgid "Search and replacing table:"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:6
+msgid "Search for table"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:27
+msgid "See Other."
+msgstr ""
+
+#: admin.php:526
+msgid "See the browser console log for more information."
+msgstr ""
+
+#: includes/class-updater.php:143
+msgid "See the releases page on GitHub."
+msgstr ""
+
+#: class-ahoibackups.php:4941
+msgid "Select All"
+msgstr ""
+
+#: admin.php:488
+msgid "Select a file to view information about it"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:33
+msgid "Select a file/folder which you would like to exclude"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:8
+msgid "Select a way to exclude files or directories from the backup"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:78
+msgid "Select the folder in which the files or sub-directories you would like to exclude are located"
+msgstr ""
+
+#: templates/wp-admin/settings/upload-backups-modal.php:3
+msgid "Select the remote storage destinations you want to upload this backup set to"
+msgstr ""
+
+#. translators: %s: email address
+#: templates/wp-admin/settings/form-contents.php:120
+#, php-format
+msgid "Send a report after each backup to %s"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:30
+msgid "Send backups to Google Drive"
+msgstr ""
+
+#: admin.php:4123
+msgid "Send this backup to Google Drive"
+msgstr ""
+
+#: admin.php:731
+msgid "Sending backups to Google Drive is turned on, but Google Drive is not connected."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:72
+msgid "Service Unavailable"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:90
+msgid "Set up the OAuth consent screen and publish the app (\"In production\"). While it is in testing, Google ends the connection after 7 days."
+msgstr ""
+
+#: restorer.php:2944
+msgid "Setting the database connection character et failed; aborting restore operation."
+msgstr ""
+
+#: admin.php:627 admin.php:2028
+msgid "Settings"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:128
+msgid "Show advanced settings"
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:109
+msgid "Show all backups..."
+msgstr ""
+
+#: templates/wp-admin/settings/existing-backups-table.php:109
+msgid "Show more backups..."
+msgstr ""
+
+#: admin.php:2360
+msgid "Show raw backup and file list"
+msgstr ""
+
+#: restorer.php:3297
+msgid "Site home:"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:6 templates/wp-admin/advanced/site-info.php:3
+msgid "Site information"
+msgstr ""
+
+#: class-ahoibackups.php:4610 restorer.php:3330
+msgid "Site information:"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:7 templates/wp-admin/advanced/total-size.php:3
+msgid "Site size"
+msgstr ""
+
+#. translators: %s: Database size in MB
+#: class-ahoibackups.php:1759
+#, php-format
+msgid "Size: %s MB"
+msgstr ""
+
+#: restorer.php:3318
+msgid "Skipped tables:"
+msgstr ""
+
+#: restorer.php:563
+msgid "Skipping restoration of WordPress core when importing a single site into a multisite installation."
+msgstr ""
+
+#. translators: 1: Table name, 2: Last table name
+#: restorer.php:3955
+#, php-format
+msgid "Skipping table %1$s: already restored on a prior run; next table to restore: %2$s"
+msgstr ""
+
+#. translators: %s: Table name to be excluded (could be users or usermeta)
+#: restorer.php:3946
+#, php-format
+msgid "Skipping table %s: this table will not be restored"
+msgstr ""
+
+#. translators: %s: Table name to be excluded (user's chosen)
+#: restorer.php:3949
+#, php-format
+msgid "Skipping table %s: user has chosen not to restore this table"
+msgstr ""
+
+#: restorer.php:578
+msgid "Skipping: this archive was already restored."
+msgstr ""
+
+#: admin.php:435
+msgid "Some files are still downloading or being processed - please wait."
+msgstr ""
+
+#: admin.php:1915
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: methods/googledrive.php:524
+msgid "Specifically, you are looking for the component that sends output (most likely PHP warnings/errors) before the page begins."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:135
+msgid "Split archives every"
+msgstr ""
+
+#: restorer.php:3249
+msgid "Split line to avoid exceeding maximum packet size"
+msgstr ""
+
+#: admin.php:1543 admin.php:1558 includes/class-commands.php:317
+msgid "Start backup"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:39
+msgid "Status"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:40
+msgid "Subsequent requests by the client are permissible."
+msgstr ""
+
+#: methods/googledrive.php:685
+msgid "Success"
+msgstr ""
+
+#: class-ahoibackups.php:3297
+msgid "Successful"
+msgstr ""
+
+#: class-ahoibackups.php:3355
+msgid "Successful with warnings"
+msgstr ""
+
+#: class-ahoibackups.php:4600 restorer.php:3325
+msgid "Such a backup cannot be restored here."
+msgstr ""
+
+#: admin.php:3671 admin.php:3680
+msgid "Sufficient information about the in-progress restoration operation could not be found."
+msgstr ""
+
+#. translators: 1: Table name, 2: Row count
+#: backup.php:2104
+#, php-format
+msgid "Table %1$s has very many rows (%2$s) - we hope your web hosting company gives you enough resources to dump out that table in the backup."
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:13
+msgid "Table name"
+msgstr ""
+
+#. translators: %s: String 'option' for table
+#. translators: %s: String 'usermeta' for table
+#: restorer.php:4482 restorer.php:4568
+#, php-format
+msgid "Table prefix has changed: changing %s table field(s) accordingly:"
+msgstr ""
+
+#: admin.php:2225
+msgid "Table prefix:"
+msgstr ""
+
+#: templates/wp-admin/settings/take-backup.php:44
+msgid "Take a new backup"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:26
+msgid "Tells the client to look at (browse to) another URL."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:30
+msgid "Temporary Redirect."
+msgstr ""
+
+#: admin.php:486
+msgid "That you are attempting to upload a zip file previously created by Ahoi Backups."
+msgstr ""
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:520
+#, php-format
+msgid "The %s authentication could not go ahead, because something else on your site is breaking it."
+msgstr ""
+
+#. translators: %s: DISALLOW_FILE_MODS constant name, wrapped in a <code> tag
+#: templates/wp-admin/settings/delete-and-restore-modals.php:72
+#, php-format
+msgid "The %s constant is currently active on this site."
+msgstr ""
+
+#: admin.php:664 templates/wp-admin/settings/take-backup.php:8
+msgid "The 'Backup Now' button is disabled as your backup directory is not writable (go to the 'Settings' tab and find the relevant option)."
+msgstr ""
+
+#: restorer.php:4302
+msgid "The Database connection has been closed and cannot be reopened."
+msgstr ""
+
+#. translators: %s: Maximum execution time in seconds
+#: includes/class-wpadmin-commands.php:115
+#, php-format
+msgid "The PHP setup on this webserver allows only %s seconds for PHP to run, and does not allow this limit to be raised."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:50
+msgid "The URI provided was too long for the server to process"
+msgstr ""
+
+#: restorer.php:1749 restorer.php:1798
+msgid "The WordPress content folder (wp-content) was not found in this zip file."
+msgstr ""
+
+#: class-ahoibackups.php:4946
+msgid "The amount of database tables scanned is near or over the php_max_input_vars value so some tables maybe truncated."
+msgstr ""
+
+#. translators: %s: Memory limit in MB
+#: class-ahoibackups.php:700
+#, php-format
+msgid "The amount of memory (RAM) allowed for PHP is very low (%s Mb) - you should increase it to avoid failures due to insufficient memory (consult your web hosting company for more help)"
+msgstr ""
+
+#. translators: 1: Max execution time, 2: Recommended value
+#. translators: 1: Execution time in seconds, 2: Recommended execution time in seconds
+#: admin.php:672 class-ahoibackups.php:704
+#, php-format
+msgid "The amount of time allowed for WordPress plugins to run is very low (%1$s seconds) - you should increase it to avoid backup failures due to time-outs (consult your web hosting company for more help - it is the max_execution_time PHP setting; the recommended value is %2$s seconds or more)"
+msgstr ""
+
+#: includes/class-filesystem-functions.php:363 includes/class-filesystem-functions.php:385
+msgid "The attempt to undo the double-compression failed."
+msgstr ""
+
+#: includes/class-filesystem-functions.php:387
+msgid "The attempt to undo the double-compression succeeded."
+msgstr ""
+
+#: admin.php:486
+msgid "The available memory on the server."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:231 includes/class-wpadmin-commands.php:256
+msgid "The backup archive files have been processed, but with some errors."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:229 includes/class-wpadmin-commands.php:254
+msgid "The backup archive files have been processed, but with some warnings."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:227 includes/class-wpadmin-commands.php:252
+msgid "The backup archive files have been successfully processed."
+msgstr ""
+
+#: includes/class-storage-methods-interface.php:333
+msgid "The backup archive for this file could not be found."
+msgstr ""
+
+#: class-ahoibackups.php:3220
+msgid "The backup attempt has finished, apparently unsuccessfully"
+msgstr ""
+
+#: backup.php:1646
+msgid "The backup directory is not writable (or disk space is full) - the database backup is expected to shortly fail."
+msgstr ""
+
+#: admin.php:2930
+msgid "The backup directory is writable."
+msgstr ""
+
+#: admin.php:481 admin.php:2439
+msgid "The backup has finished running"
+msgstr ""
+
+#: class-ahoibackups.php:3223
+msgid "The backup has not finished; a resumption is scheduled"
+msgstr ""
+
+#: class-ahoibackups.php:2228
+msgid "The backup is being aborted for a repeated failure to progress."
+msgstr ""
+
+#: restorer.php:600
+msgid "The backup records do not contain information about the proper size of this file."
+msgstr ""
+
+#: class-ahoibackups.php:3206
+msgid "The backup succeeded (with warnings) and is now complete"
+msgstr ""
+
+#: class-ahoibackups.php:3200
+msgid "The backup succeeded and is now complete"
+msgstr ""
+
+#: admin.php:482
+msgid "The backup was aborted"
+msgstr ""
+
+#: class-ahoibackups.php:3196 class-ahoibackups.php:3302
+msgid "The backup was aborted by the user"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:44
+msgid "The client MAY repeat the request without modifications at any later time."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:52
+msgid "The client has asked for a portion of the file (byte serving), but the server cannot supply that portion"
+msgstr ""
+
+#: methods/googledrive.php:471
+msgid "The client has been deleted from the Google Drive API console."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:43
+msgid "The client must first authenticate itself with the proxy."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:79
+msgid "The client needs to authenticate to gain network access"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:59
+msgid "The client should switch to a different protocol such as TLS/1.3, given in the Upgrade header field."
+msgstr ""
+
+#: backup.php:1888 backup.php:1890
+msgid "The database backup has failed"
+msgstr ""
+
+#. translators: %s: MySQL version
+#: class-ahoibackups.php:4684
+#, php-format
+msgid "The database backup uses MySQL features not available in the old MySQL version (%s) that this site is running on."
+msgstr ""
+
+#: includes/class-filesystem-functions.php:356
+msgid "The database file appears to have been compressed twice - probably the website you downloaded it from had a mis-configured webserver."
+msgstr ""
+
+#: class-ahoibackups.php:4416 restorer.php:1208
+msgid "The database file is encrypted."
+msgstr ""
+
+#. translators: %s: Database size in KB
+#: class-ahoibackups.php:4423
+#, php-format
+msgid "The database is too small to be a valid WordPress database (size: %s Kb)."
+msgstr ""
+
+#: class-ahoibackups.php:4945
+msgid "The database scan was taking too long and consequently the list of all tables in the database could not be completed."
+msgstr ""
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4730
+#, php-format
+msgid "The database server that this WordPress site is running on doesn't support the character set (%s) which you are trying to import."
+msgid_plural "The database server that this WordPress site is running on doesn't support the character sets (%s) which you are trying to import."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Collations
+#: class-ahoibackups.php:4770
+#, php-format
+msgid "The database server that this WordPress site is running on doesn't support the collation (%s) used in the database which you are trying to import."
+msgid_plural "The database server that this WordPress site is running on doesn't support multiple collations (%s) used in the database which you are trying to import."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Character sets
+#: class-ahoibackups.php:4700
+#, php-format
+msgid "The database uses disallowed connection character set(s): (%s)."
+msgstr ""
+
+#: restorer.php:1288
+msgid "The directory does not exist"
+msgstr ""
+
+#: restorer.php:1285
+msgid "The directory does not exist, and the attempt to create it failed"
+msgstr ""
+
+#: admin.php:4493
+msgid "The download link is broken or the backup file is no longer available"
+msgstr ""
+
+#: admin.php:4491
+msgid "The download link is broken, you may have clicked the link from untrusted source"
+msgstr ""
+
+#: admin.php:902
+msgid "The email protocol does not allow a remote backup to be retrieved from an email that has been sent."
+msgstr ""
+
+#: admin.php:503
+msgid "The exclusion rule which you are trying to add already exists"
+msgstr ""
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:187
+#, php-format
+msgid "The expected file %s is missing from your Ahoi Backups installation."
+msgstr ""
+
+#. translators: %s: List of corrupted files
+#: admin.php:4430
+#, php-format
+msgid "The file %s has a \"byte order mark\" (BOM) at its beginning."
+msgid_plural "The files %s have a \"byte order mark\" (BOM) at their beginning."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin.php:486
+msgid "The file failed to upload."
+msgstr ""
+
+#: admin.php:2805
+msgid "The folder exists, but your webserver does not have permission to write to it."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:78
+msgid "The folder is created in your Google Drive. The plugin can only see the files which it has created itself."
+msgstr ""
+
+#: includes/class-updater.php:168
+msgid "The folder of the update could not be renamed."
+msgstr ""
+
+#: admin.php:2800
+msgid "The folder was created, but we had to change its file permissions to 777 (world-writable) to be able to write to it."
+msgstr ""
+
+#. translators: %s: Entity that cannot be restored
+#: templates/wp-admin/settings/delete-and-restore-modals.php:103
+#, php-format
+msgid "The following entity cannot be restored automatically: \"%s\"."
+msgstr ""
+
+#: class-ahoibackups.php:453
+msgid "The given file was not found, or could not be read."
+msgstr ""
+
+#: admin.php:1619 admin.php:1623 class-ahoibackups.php:509
+msgid "The log file could not be read."
+msgstr ""
+
+#: class-ahoibackups.php:3359
+msgid "The log file has been attached to this email."
+msgstr ""
+
+#: admin.php:526
+msgid "The number of restore options that will be sent exceeds the configured maximum in your PHP configuration (max_input_vars)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:60
+msgid "The origin server requires the request to be conditional"
+msgstr ""
+
+#. translators: %s: Remote storage service name.
+#: includes/class-storage-methods-interface.php:335
+#, php-format
+msgid "The remote storage method in use (%s) does not allow us to retrieve files."
+msgstr ""
+
+#: methods/googledrive.php:73
+msgid "The reply from Google could not be verified."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:39
+msgid "The request contained valid data and was understood by the server, but the server is refusing action."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:47
+msgid "The request did not specify the length of its content, which is required by the requested resource."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:51
+msgid "The request entity has a media type which the server or resource does not support"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:57
+msgid "The request failed because it depended on another request and that request failed (e.g., a PROPPATCH)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:49
+msgid "The request is larger than the server is willing or able to process"
+msgstr ""
+
+#: admin.php:2786
+msgid "The request to the filesystem to create the directory failed."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:54
+msgid "The request was directed at a server that is not able to produce a response (for example because of connection reuse)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:55
+msgid "The request was well-formed but was unable to be followed due to semantic errors."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:40
+msgid "The requested resource could not be found but may be available in the future"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:29
+msgid "The requested resource is available only through a proxy, the address for which is provided in the response."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:42
+msgid "The requested resource is capable of generating only content not acceptable according to the Accept headers sent in the request."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:56
+msgid "The resource that is being accessed is locked."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:27
+msgid "The response to the request can be found under another URI using the GET method."
+msgstr ""
+
+#. translators: %s: Operation nonce
+#: admin.php:3792
+#, php-format
+msgid "The restore operation has begun (%s)."
+msgstr ""
+
+#: admin.php:430
+msgid "The restore operation has begun."
+msgstr ""
+
+#: admin.php:678
+msgid "The scheduler is disabled in your WordPress install, via the DISABLE_WP_CRON setting."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:72
+msgid "The server cannot handle the request (because it is overloaded or down for maintenance)"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:53
+msgid "The server cannot meet the requirements of the Expect request-header field."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:37
+msgid "The server cannot or will not process the request due to an apparent client error (e.g., malformed request syntax, size too large, invalid request message framing, or deceptive request routing)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:77
+msgid "The server detected an infinite loop while processing the request."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:48
+msgid "The server does not meet one of the preconditions that the requester put on the request header fields."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:74
+msgid "The server does not support the HTTP protocol version used in the request."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:70
+msgid "The server either does not recognize the request method, or it lacks the ability to fulfil the request"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:76
+msgid "The server is unable to store the representation needed to complete the request."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:62
+msgid "The server is unwilling to process the request because either an individual header field, or all the header fields collectively, are too large."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:44
+msgid "The server timed out waiting for the request"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:73
+msgid "The server was acting as a gateway or proxy and did not receive a timely response from the upstream server."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:71
+msgid "The server was acting as a gateway or proxy and received an invalid response from the upstream server."
+msgstr ""
+
+#. translators: 1: Old PHP version, 2: PHP
+#. translators: 1: PHP version, 2: PHP
+#: class-ahoibackups.php:4575 class-ahoibackups.php:4582
+#, php-format
+msgid "The site in this backup was running on a webserver with version %1$s of %2$s."
+msgstr ""
+
+#. translators: charset
+#: restorer.php:3545
+msgid "The site owner has used AHOIBACKUPS_ALLOW_ANY_SET_NAMES to allow this."
+msgstr ""
+
+#: templates/wp-admin/advanced/total-size.php:4
+msgid "The size of the files before they are compressed. Files which are excluded in the saved settings are not counted."
+msgstr ""
+
+#: templates/wp-admin/advanced/cron-events.php:4
+msgid "The tasks which Ahoi Backups has scheduled on this site."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:61
+msgid "The user has sent too many requests in a given amount of time"
+msgstr ""
+
+#. translators: %s: Error message
+#: restorer.php:4282
+#, php-format
+msgctxt "The user is being told the number of times an error has happened, e.g. An error (27) occurred"
+msgid "An error (%s) occurred:"
+msgstr ""
+
+#: class-ahoibackups.php:4930
+msgid "The users and usermeta tables will be excluded from the restore to prevent conflicts with the existing multisite user structure."
+msgstr ""
+
+#: admin.php:432
+msgid "The web server returned an error code (try again, or check your web server logs)"
+msgstr ""
+
+#. translators: 1: Old site URL, 2: Current site URL
+#: class-ahoibackups.php:4513
+#, php-format
+msgid "The website address in the backup set (%1$s) is slightly different from that of the site now (%2$s)."
+msgstr ""
+
+#. translators: %s: Error message
+#: backup.php:4396
+#, php-format
+msgid "The zip engine returned the message: %s."
+msgstr ""
+
+#: restorer.php:398
+msgid "The zip file could not be read. It is probably incomplete or damaged: try to download or upload it again."
+msgstr ""
+
+#: backup.php:4398
+msgid "The zip program of the server cannot create files this large: choose a smaller size for splitting archives in the settings."
+msgstr ""
+
+#: class-ahoibackups.php:1803
+msgid "Theme"
+msgstr ""
+
+#: class-ahoibackups.php:1803
+msgid "Themes"
+msgstr ""
+
+#: class-ahoibackups.php:4568
+msgid "There are no guarantees that WordPress can handle this."
+msgstr ""
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4916
+msgid "Therefore it is advised that you take a fresh backup on the source site, using a later version."
+msgstr ""
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4923
+msgid "Therefore, affected tables on the current site which already exist will not be replaced by default, to avoid corrupting them (you can review this in the list of tables below)."
+msgstr ""
+
+#: admin.php:902
+msgid "Therefore, please download the attachment from the original backup email and upload it using the \"Upload backup files\" facility in the \"Existing Backups\" tab."
+msgstr ""
+
+#: admin.php:528
+msgid "Therefore, please reload the page."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:25 includes/class-http-error-descriptions.php:31
+msgid "This and all future requests should be directed to the given URI."
+msgstr ""
+
+#: admin.php:3891
+msgid "This backup does not exist in the backup history - restoration aborted."
+msgstr ""
+
+#. translators: 1: Address of the site in the backup, 2: Address of this site
+#: class-ahoibackups.php:4377
+#, php-format
+msgid "This backup is from a site with a different address (%1$s) than this one (%2$s)."
+msgstr ""
+
+#: class-ahoibackups.php:4860
+msgid "This backup is of a site with an empty table prefix, which WordPress does not officially support; the results may be unreliable."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:208
+msgid "This backup set contains incremental backups of your files; please select the time you wish to restore your files to"
+msgstr ""
+
+#. translators: 1: Old scheme, 2: Current scheme
+#: class-ahoibackups.php:4520
+#, php-format
+msgid "This backup set is of this site, but at the time of the backup you were using %1$s, whereas the site now uses %2$s."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:120
+msgid "This backup set was not known by Ahoi Backups to be created by the current WordPress installation, but was either found in remote storage, or was sent from a remote site."
+msgstr ""
+
+#. translators: %s: Backup tool name
+#: admin.php:1824
+#, php-format
+msgid "This backup was created by %s, and can be imported."
+msgstr ""
+
+#. translators: %s: UpdraftPlus version
+#: class-ahoibackups.php:4915 class-ahoibackups.php:4922
+#, php-format
+msgid "This backup was created by a version of UpdraftPlus (%s) which did not correctly backup tables with composite primary keys (such as the term_relationships table, which records tags and product attributes)."
+msgstr ""
+
+#. translators: %s: link to the Settings tab
+#: admin.php:4120
+#, php-format
+msgid "This backup will only be stored on your web server. You can connect Google Drive in the %s."
+msgstr ""
+
+#: admin.php:4218
+msgid "This button is disabled because your backup directory is not writable (see the settings)."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:5
+msgid "This can corrupt backups that you download from here."
+msgstr ""
+
+#: admin.php:522
+msgid "This could mean that your .htaccess file has incorrect contents, is missing, or that your webserver is missing an equivalent mechanism."
+msgstr ""
+
+#. translators: %s: Excluded database tables
+#: class-ahoibackups.php:4882
+#, php-format
+msgid "This database backup has the following non-core WordPress database tables excluded: %s"
+msgstr ""
+
+#. translators: %s: Missing WordPress tables
+#: class-ahoibackups.php:4878
+#, php-format
+msgid "This database backup is missing core WordPress tables: %s"
+msgstr ""
+
+#. translators: %s: String '5.5'
+#: restorer.php:4332
+#, php-format
+msgid "This database needs to be deployed on MySQL version %s or later."
+msgstr ""
+
+#. translators: %s: Error message
+#: admin.php:1805
+msgid "This file could not be uploaded"
+msgstr ""
+
+#: includes/class-backup-history.php:546
+msgid "This file does not appear to be an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
+msgstr ""
+
+#: admin.php:452 admin.php:453
+msgid "This file is not an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:145
+msgid "This has no effect as long as backups are not sent to Google Drive."
+msgstr ""
+
+#: includes/class-filesystem-functions.php:131
+msgid "This is a count of the contents of your Ahoi directory"
+msgstr ""
+
+#. translators: %s: Directory path
+#: includes/class-wpadmin-commands.php:467
+msgid "This is normally caused by file permissions."
+msgstr ""
+
+#. translators: 1: Old site URL, 2: Current site URL
+#: class-ahoibackups.php:4514
+msgid "This is not expected to be a problem for restoring the site, as long as visits to the former address still reach the site."
+msgstr ""
+
+#. translators: %s: Current PHP version
+#: class-ahoibackups.php:4584
+#, php-format
+msgid "This is older than the server which you are now restoring onto (version %s)."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:153
+msgid "This is relative to your content directory (usually wp-content). Do not place it inside your uploads or plugins directory, because backups would then contain earlier backups."
+msgstr ""
+
+#. translators: %s: Current PHP version
+#: class-ahoibackups.php:4577
+#, php-format
+msgid "This is significantly newer than the server which you are now restoring onto (version %s)."
+msgstr ""
+
+#: admin.php:527
+msgid "This is usually caused by your dashboard page having been open a long time, and the included security tokens having since expired."
+msgstr ""
+
+#. translators: %s: Object type
+#: admin.php:1853
+#, php-format
+msgid "This looks like a file created by Ahoi Backups, but this install does not know about this type of object: %s."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:39
+msgid "This may be due to the user not having the necessary permissions for a resource or needing an account of some sort, or attempting a prohibited action (e.g. creating a duplicate record where only one is allowed)."
+msgstr ""
+
+#: admin.php:3778
+msgid "This may prevent the restore procedure from being able to proceed."
+msgstr ""
+
+#. translators: %s: List of missing archives with description
+#: includes/class-wpadmin-commands.php:196
+#, php-format
+msgid "This multi-archive backup set appears to have the following archives missing: %s"
+msgstr ""
+
+#: methods/googledrive.php:598
+msgid "This often means that the client secret is wrong."
+msgstr ""
+
+#: class-ahoibackups.php:4945 class-ahoibackups.php:4946
+msgid "This option will ensure all tables not found will be backed up."
+msgstr ""
+
+#: restorer.php:4330
+msgid "This problem is caused by trying to restore a database on a very old MySQL version that is incompatible with the source database."
+msgstr ""
+
+#: templates/wp-admin/advanced/wipe-settings.php:4
+msgid "This puts all the settings back to their defaults, removes the connection to Google Drive, and stops backups which are in progress. Your existing backups are not deleted."
+msgstr ""
+
+#: restorer.php:1626
+msgid "This version of Ahoi Backups does not know how to handle this type of foreign backup"
+msgstr ""
+
+#: templates/wp-admin/advanced/wipe-settings.php:8
+msgid "This will delete all your Ahoi Backups settings - are you sure you want to do this?"
+msgstr ""
+
+#: admin.php:477
+msgid "This will import data from:"
+msgstr ""
+
+#: templates/wp-admin/settings/take-backup.php:23
+msgid "Time now"
+msgstr ""
+
+#: restorer.php:2874
+msgid "Timeouts are much more likely."
+msgstr ""
+
+#: admin.php:3891
+msgid "Timestamp:"
+msgstr ""
+
+#: backup.php:2040
+msgid "To be able to backup the routines, you must be the user named as the routine DEFINER(s), have the SHOW_ROUTINE privilege (for MySQL 8.0.20+ users), have the SELECT privilege at the global level, or have the CREATE ROUTINE, ALTER ROUTINE, or EXECUTE privilege granted at a scope that includes the routines."
+msgstr ""
+
+#: admin.php:703
+msgid "To get faster backups, ask your web hosting provider how to turn on the PHP zip module on your hosting."
+msgstr ""
+
+#. translators: %s: Remote storage service name.
+#: includes/class-storage-methods-interface.php:336
+msgid "To perform any restoration using Ahoi Backups, you will need to obtain a copy of this file and place it inside the Ahoi Backups working folder"
+msgstr ""
+
+#. translators: %s: Filename (wp-config.php)
+#: templates/wp-admin/settings/delete-and-restore-modals.php:83
+#, php-format
+msgid "To restore this site, temporarily remove or set this constant to false in %s, perform the restore, then re-enable the constant."
+msgstr ""
+
+#: restorer.php:669
+msgid "To restore this site, temporarily remove the constant from wp-config.php or set it to false."
+msgstr ""
+
+#. translators: %s: The character set
+#: restorer.php:4339
+#, php-format
+msgid "To use this backup, your database server needs to support the %s character set."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:58
+msgid "Too Early"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:61
+msgid "Too Many Requests"
+msgstr ""
+
+#: restorer.php:4352
+msgid "Too many database errors have occurred - aborting"
+msgstr ""
+
+#: admin.php:3141
+msgid "Total backup size:"
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:4
+msgid "Total size"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:75
+msgid "Transparent content negotiation for the request results in a circular reference."
+msgstr ""
+
+#: methods/googledrive.php:523
+msgid "Try disabling your other plugins and switching to a default theme."
+msgstr ""
+
+#: methods/googledrive.php:525
+msgid "Turning off any debugging settings may also help)."
+msgstr ""
+
+#: templates/wp-admin/advanced/db-size.php:17
+msgid "Type"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:64
+msgid "Type a file prefix"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:52
+msgid "Type an extension like zip"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:50
+msgid "URI Too Long"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:38
+msgid "Unauthorized."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:63
+msgid "Unavailable For Legal Reasons"
+msgstr ""
+
+#: class-ahoibackups.php:486
+msgid "Under Maintenance"
+msgstr ""
+
+#: admin.php:431
+msgid "Unexpected response:"
+msgstr ""
+
+#: admin.php:2123
+msgid "Unfinished restoration"
+msgstr ""
+
+#: admin.php:2559
+msgid "Unknown"
+msgstr ""
+
+#: class-ahoibackups.php:3316
+msgid "Unknown/unexpected error"
+msgstr ""
+
+#. translators: %d: Number of overdue scheduled tasks
+#: admin.php:722
+msgid "Unless this is a development site, this means that the scheduler in your WordPress install is not working properly."
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:2
+msgid "Unless you have a problem, you can completely ignore everything here."
+msgstr ""
+
+#: restorer.php:903
+msgid "Unpacking backup..."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:55
+msgid "Unprocessable Entity"
+msgstr ""
+
+#: class-ahoibackups.php:3317
+msgid "Unsuccessful"
+msgstr ""
+
+#: class-ahoibackups.php:3341
+msgid "Unsuccessful due to number of errors"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:51
+msgid "Unsupported Media Type"
+msgstr ""
+
+#. translators: 1: Current file number, 2: Total number of files
+#: includes/class-filesystem-functions.php:596
+#, php-format
+msgid "Unzip progress: %1$d out of %2$d files"
+msgstr ""
+
+#: ahoibackups.php:127
+msgid "UpdraftPlus is also active, and both plugins use the same settings and backup history."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:59
+msgid "Upgrade Required"
+msgstr ""
+
+#: admin.php:461 admin.php:3400
+msgid "Upload"
+msgstr ""
+
+#: templates/wp-admin/settings/upload-backups-modal.php:2
+msgid "Upload backup"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:18
+msgid "Upload backup files"
+msgstr ""
+
+#: admin.php:456
+msgid "Upload error"
+msgstr ""
+
+#: admin.php:455
+msgid "Upload error:"
+msgstr ""
+
+#. translators: 1: Storage provider name, 2: File size limit, 3: File size in GB, 4: File size in bytes
+#: methods/googledrive.php:796
+#, php-format
+msgid "Upload expected to fail: the %1$s limit for any single file is %2$s, whereas this file is %3$s GB (%4$d bytes)"
+msgstr ""
+
+#: admin.php:3124
+msgid "Uploaded to:"
+msgstr ""
+
+#: admin.php:2503
+msgid "Uploading files to remote storage"
+msgstr ""
+
+#: class-ahoibackups.php:1804
+msgid "Uploads"
+msgstr ""
+
+#: restorer.php:3308
+msgid "Uploads URL:"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:29
+msgid "Use Proxy."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:160
+msgid "Use the server's certificates instead of the ones which come with the plugin"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:70
+msgid "Usually this implies future availability (e.g., a new feature of a web-service API)."
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:75
+msgid "Variant Also Negotiates"
+msgstr ""
+
+#: admin.php:3783 templates/wp-admin/settings/delete-and-restore-modals.php:42
+msgid "Verifications"
+msgstr ""
+
+#: admin.php:3797
+msgid "Verifying"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:15
+msgid "Version"
+msgstr ""
+
+#. translators: %s: version number
+#: includes/class-updater.php:223
+#, php-format
+msgid "Version %s is available."
+msgstr ""
+
+#: admin.php:2439 admin.php:3447
+msgid "View Log"
+msgstr ""
+
+#: admin.php:2520
+msgid "Waiting until scheduled time to retry because of errors"
+msgstr ""
+
+#: admin.php:670 admin.php:678 admin.php:685 admin.php:695 admin.php:703 admin.php:719
+msgid "Warning"
+msgstr ""
+
+#: admin.php:522 class-ahoibackups.php:4603 class-ahoibackups.php:4703 restorer.php:3769 restorer.php:4105
+msgid "Warning:"
+msgstr ""
+
+#. translators: %s: Warning message
+#. translators: %s: Warning message.
+#: admin.php:2616 admin.php:2880
+#, php-format
+msgid "Warning: %s"
+msgstr ""
+
+#: admin.php:3778
+msgid "Warning: If you can still read these words after the page finishes loading, then there is a JavaScript or jQuery problem in the site."
+msgstr ""
+
+#: restorer.php:2874
+msgid "Warning: PHP safe_mode is active on your server."
+msgstr ""
+
+#: admin.php:525
+msgid "Warning: if you continue, you will add all backups stored in the configured remote storage directory (whichever site they were created by)."
+msgstr ""
+
+#: class-ahoibackups.php:3346
+msgid "Warnings encountered (note: this is for information; the backup has completed successfully)"
+msgstr ""
+
+#: class-ahoibackups.php:3348
+msgid "Warnings encountered:"
+msgstr ""
+
+#: admin.php:437
+msgid "Warnings:"
+msgstr ""
+
+#: restorer.php:3051
+msgid "We will attempt to restore by simply emptying the tables; this should work as long as a) you are restoring from a WordPress version with the same database structure, and b) Your imported database does not contain any tables which are not already present on the importing site."
+msgstr ""
+
+#. translators: %s: Error message
+#: restorer.php:3105
+#, php-format
+msgid "We will attempt to restore by simply emptying the tables; this should work as long as you are restoring from a WordPress version with the same database structure (%s)"
+msgstr ""
+
+#: admin.php:2207
+msgid "Web server:"
+msgstr ""
+
+#: admin.php:2231 includes/class-filesystem-functions.php:131
+msgid "Web-server disk space in use by Ahoi Backups"
+msgstr ""
+
+#: ahoibackups.php:229
+msgid "Weekly"
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:3
+msgid "What this plugin does"
+msgstr ""
+
+#: includes/class-http-error-descriptions.php:27
+msgid "When received in response to a POST (or PUT/DELETE), the client should presume that the server has received the data and should issue a new GET request to the given URI"
+msgstr ""
+
+#: admin.php:478
+msgid "Which was exported on:"
+msgstr ""
+
+#: templates/wp-admin/advanced/advanced-tools.php:11 templates/wp-admin/advanced/wipe-settings.php:3 templates/wp-admin/advanced/wipe-settings.php:8
+msgid "Wipe settings"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:26
+msgid "Without Google Drive, backups are only stored on your web server: if the server is lost, so are the backups."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:512
+msgid "WordPress Core"
+msgstr ""
+
+#: class-ahoibackups.php:3385
+msgid "WordPress backup is complete"
+msgstr ""
+
+#. translators: %d: Number of overdue scheduled tasks
+#: admin.php:721
+#, php-format
+msgid "WordPress has a number (%d) of scheduled tasks which are overdue."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:106
+msgid "WordPress itself is not included: you can download it again from WordPress.org."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-about.php:11
+msgid "WordPress itself is not part of a backup: you can download it again at any time from WordPress.org. The wp-config.php file is not included either, so keep a copy of it."
+msgstr ""
+
+#: admin.php:2308 admin.php:2311
+msgid "Yes"
+msgstr ""
+
+#. translators: 1: Old WP version, 2: Current WP version
+#: class-ahoibackups.php:4565
+#, php-format
+msgid "You are importing from a newer version of WordPress (%1$s) into an older one (%2$s)."
+msgstr ""
+
+#. translators: 1: Archive count, 2: Total size.
+#: admin.php:3248
+msgid "You are missing one or more archives from this multi-archive set."
+msgstr ""
+
+#: class-ahoibackups.php:4930
+msgid "You are restoring a single site backup into a multisite installation."
+msgstr ""
+
+#: class-ahoibackups.php:4600 restorer.php:913 restorer.php:3325
+msgid "You are running on WordPress multisite - but your backup is not of a multisite site."
+msgstr ""
+
+#. translators: 1: Webserver type, 2: Missing module
+#. translators: 1: String 'Apache', 2: String 'mod_rewrite'
+#: class-ahoibackups.php:4538 restorer.php:1938
+#, php-format
+msgid "You are using the %1$s webserver, but do not seem to have the %2$s module loaded."
+msgstr ""
+
+#. translators: %s: directory
+#: templates/wp-admin/settings/tab-backups.php:40
+#, php-format
+msgid "You can also copy the files into %s yourself (e.g. via FTP), and then rescan the local folder."
+msgstr ""
+
+#: class-ahoibackups.php:4733
+msgid "You can choose another suitable character set instead and continue with the restoration at your own risk."
+msgstr ""
+
+#: class-ahoibackups.php:4773
+msgid "You can choose another suitable collation instead and continue with the restoration (at your own risk)."
+msgstr ""
+
+#: admin.php:462
+msgid "You did not select any components to restore."
+msgstr ""
+
+#: ahoibackups.php:314
+msgid "You do not have Ahoi Backups completely installed - please de-install and install it again."
+msgstr ""
+
+#. translators: %s: Time ago
+#: admin.php:2125
+#, php-format
+msgid "You have an unfinished restoration operation, begun %s ago."
+msgstr ""
+
+#: admin.php:429
+msgid "You have chosen to backup files, but no file entities have been selected"
+msgstr ""
+
+#. translators: %s: Free disk space
+#: admin.php:687
+#, php-format
+msgid "You have less than %s of free disk space on the disk which Ahoi Backups is configured to use to create backups."
+msgstr ""
+
+#: admin.php:466 admin.php:468
+msgid "You have made changes to your settings, and not saved."
+msgstr ""
+
+#: admin.php:505
+msgid "You have not selected a restore path for your chosen backups"
+msgstr ""
+
+#: admin.php:443 includes/class-backup-history.php:135
+msgid "You have not yet made any backups."
+msgstr ""
+
+#: admin.php:473
+msgid "You have not yet selected a file to import."
+msgstr ""
+
+#: includes/class-updater.php:225
+msgid "You have the latest version."
+msgstr ""
+
+#: admin.php:504
+msgid "You may have a security module on your webserver blocking the restoration operation."
+msgstr ""
+
+#: includes/class-filesystem-functions.php:816
+msgid "You may have run out of disk space."
+msgstr ""
+
+#: admin.php:707
+msgid "You may see debugging notices on this page not just from Ahoi Backups, but from any other plugin installed."
+msgstr ""
+
+#: admin.php:2650
+msgid "You may want to do this manually."
+msgstr ""
+
+#: admin.php:494
+msgid "You must select at least one remote storage destination to upload this backup set to."
+msgstr ""
+
+#. translators: %s: MySQL version
+#: class-ahoibackups.php:4685
+msgid "You must upgrade MySQL to be able to use this database."
+msgstr ""
+
+#: templates/wp-admin/settings/take-backup.php:3
+msgid "You need to turn on JavaScript in your browser to use this page."
+msgstr ""
+
+#: restorer.php:908
+msgid "You should check the file ownerships and permissions in your WordPress installation"
+msgstr ""
+
+#: admin.php:2800
+msgid "You should check with your hosting provider that this will not cause any problems"
+msgstr ""
+
+#. translators: %s: File along with full path.
+#: ahoibackups.php:188
+msgid "You should de-install and then re-install the plugin (your settings and data will be retained)."
+msgstr ""
+
+#. translators: 1: Module name, 2: Sample url
+#. translators: 1: String 'mod_rewrite', 2: String 'http://example.com/my-page/'
+#: class-ahoibackups.php:4540 restorer.php:1940
+#, php-format
+msgid "You should enable %1$s to make any pretty permalinks (e.g. %2$s) work"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:120
+msgid "You should make sure that this really is a backup set intended for use on this website, before you restore (rather than a backup set of an unrelated website)."
+msgstr ""
+
+#. translators: %s: PHP
+#: class-ahoibackups.php:4579
+#, php-format
+msgid "You should only proceed if you cannot update the current server and are confident (or willing to risk) that your plugins/themes/etc are compatible with the older %s version."
+msgstr ""
+
+#. translators: %s: PHP
+#: class-ahoibackups.php:4586
+#, php-format
+msgid "You should only proceed if you have checked and are confident (or willing to risk) that your plugins/themes/etc are compatible with the new %s version."
+msgstr ""
+
+#: admin.php:2373
+msgid "You should press this button to delete them as soon as you have verified that the restoration worked."
+msgstr ""
+
+#: admin.php:468
+msgid "You should save your changes to ensure that they are used for making your backup."
+msgstr ""
+
+#: admin.php:1543 includes/class-commands.php:317
+msgid "You should soon see activity in the \"Last log message\" field below."
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:60
+msgid "You will be sent to Google to give your permission."
+msgstr ""
+
+#: admin.php:1763
+msgid "You will find more information about this in the Settings section."
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:231 includes/class-wpadmin-commands.php:256
+msgid "You will need to cancel and correct any problems before retrying."
+msgstr ""
+
+#: admin.php:2805
+msgid "You will need to consult with your web hosting provider to find out how to set permissions for a WordPress plugin to write to the directory."
+msgstr ""
+
+#. translators: %s: Entity that cannot be restored
+#: templates/wp-admin/settings/delete-and-restore-modals.php:104
+msgid "You will need to restore it manually."
+msgstr ""
+
+#. translators: 1: Storage provider name, 2: Percentage used, 3: Available quota in MB
+#: methods/googledrive.php:646
+#, php-format
+msgid "Your %1$s quota usage: %2$s %% used, %3$s available"
+msgstr ""
+
+#: admin.php:1979
+msgid "Your PHP memory limit (set by your web hosting company) is very low."
+msgstr ""
+
+#: backup.php:2040
+msgid "Your WordPress database user doesn't have sufficient privileges to read these stored routines."
+msgstr ""
+
+#: restorer.php:390
+msgid "Your WordPress install has old directories from its state before you restored (technical information: these are suffixed with -old)."
+msgstr ""
+
+#: admin.php:2373
+msgid "Your WordPress install has old folders from its state before you restored a backup (technical information: these are suffixed with -old)."
+msgstr ""
+
+#: templates/wp-admin/settings/tab-backups.php:5
+msgid "Your WordPress installation has a problem with outputting extra whitespace."
+msgstr ""
+
+#: admin.php:1972
+msgid "Your backup has been restored."
+msgstr ""
+
+#: class-ahoibackups.php:4603
+msgid "Your backup is of a WordPress multisite install; but this site is not."
+msgstr ""
+
+#: class-ahoibackups.php:4743
+msgid "Your chosen character set to use instead:"
+msgstr ""
+
+#: class-ahoibackups.php:4796
+msgid "Your chosen replacement collation"
+msgstr ""
+
+#: restorer.php:3051
+msgid "Your database user does not have permission to create tables."
+msgstr ""
+
+#: restorer.php:3048 restorer.php:3097
+msgid "Your database user does not have permission to drop tables"
+msgstr ""
+
+#: restorer.php:3103
+msgid "Your database user does not have permission to drop tables."
+msgstr ""
+
+#. translators: %s: Available disk space in MB
+#: class-ahoibackups.php:732
+#, php-format
+msgid "Your free disk space is very low - only %s Mb remain"
+msgstr ""
+
+#. translators: %s: Remaining free space in MB
+#. translators: %s: Available disk space in MB
+#: backup.php:4386 class-ahoibackups.php:718
+#, php-format
+msgid "Your free space in your hosting account is very low - only %s Mb remain"
+msgstr ""
+
+#. translators: %s: The process that requires the functions.
+#: includes/class-filesystem-functions.php:334
+#, php-format
+msgid "Your hosting company must enable these functions before %s can work."
+msgstr ""
+
+#: templates/wp-admin/settings/backupnow-modal.php:11
+msgid "Your saved settings also affect what is backed up - e.g. files excluded."
+msgstr ""
+
+#: admin.php:4245
+msgid "Your settings failed to save."
+msgstr ""
+
+#: admin.php:4240
+msgid "Your settings have been saved."
+msgstr ""
+
+#: admin.php:1960
+msgid "Your settings have been wiped."
+msgstr ""
+
+#. translators: %s: List of disabled PHP functions.
+#: includes/class-filesystem-functions.php:331
+#, php-format
+msgid "Your web server's PHP installation has these functions disabled: %s."
+msgstr ""
+
+#. translators: %s: Web server name
+#: admin.php:697
+#, php-format
+msgid "Your website is hosted using the %s web server."
+msgstr ""
+
+#: class-ahoibackups.php:2115
+msgid "Your website is visited infrequently and its scheduled tasks run late. A real cron job on the server which calls wp-cron.php solves this."
+msgstr ""
+
+#. translators: %s: Server path.
+#: admin.php:3006
+#, php-format
+msgid "Your wp-content directory server path: %s"
+msgstr ""
+
+#: backup.php:4053
+msgid "a second attempt is being made (upon further failure it will be skipped)"
+msgstr ""
+
+#: templates/wp-admin/settings/upload-backups-modal.php:11
+msgid "already uploaded"
+msgstr ""
+
+#: templates/wp-admin/settings/form-contents.php:19
+msgid "and keep this many scheduled backups:"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:90
+msgid "anywhere in their names"
+msgstr ""
+
+#: includes/class-wpadmin-commands.php:518
+msgid "archive"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:89
+msgid "at the beginning of their names"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:91
+msgid "at the end of their names"
+msgstr ""
+
+#: includes/class-filesystem-functions.php:117
+msgid "calculate"
+msgstr ""
+
+#: admin.php:433
+msgid "calculating..."
+msgstr ""
+
+#: backup.php:4406
+msgid "check your log for more details."
+msgstr ""
+
+#: templates/wp-admin/settings/backupnow-modal.php:7
+msgid "choose which"
+msgstr ""
+
+#: templates/wp-admin/advanced/total-size.php:13
+msgid "count"
+msgstr ""
+
+#: backup.php:1575
+msgid "database connection attempt failed."
+msgstr ""
+
+#: methods/googledrive.php:1450
+msgid "download: failed: file not found"
+msgstr ""
+
+#: methods/googledrive.php:738
+msgid "failed to access parent folder"
+msgstr ""
+
+#. translators: 1: String 'file', 2: Upgrade folder path with random file name
+#: restorer.php:1599
+msgid "file"
+msgstr ""
+
+#. translators: 1: File number, 2: Total files
+#: admin.php:2511
+#, php-format
+msgid "file %1$d of %2$d"
+msgstr ""
+
+#: restorer.php:597
+msgid "file is size:"
+msgstr ""
+
+#. translators: %s: Number of files
+#: class-ahoibackups.php:1693 class-ahoibackups.php:1696
+#, php-format
+msgid "files: %s"
+msgstr ""
+
+#. translators: 1: String 'folder', 2: Upgrade folder path
+#: restorer.php:1586
+msgid "folder"
+msgstr ""
+
+#: admin.php:2923
+msgctxt "i.e. Non-automatic"
+msgid "Manual"
+msgstr ""
+
+#. translators: %d: Seconds ago
+#: admin.php:507
+#, php-format
+msgid "last activity: %d seconds ago"
+msgstr ""
+
+#. translators: %s: Last activity
+#: admin.php:2586
+#, php-format
+msgid "last activity: %ss ago"
+msgstr ""
+
+#. translators: %d: Resumption count
+#: admin.php:2580
+#, php-format
+msgid "next resumption: %d"
+msgstr ""
+
+#: backup.php:1888
+msgid "no options or sitemeta table was found"
+msgstr ""
+
+#. translators: %d: Seconds until resumption
+#: admin.php:509
+#, php-format
+msgid "no recent activity; will offer resumption after: %d seconds"
+msgstr ""
+
+#: admin.php:3049
+msgid "none present"
+msgstr ""
+
+#: admin.php:2938
+msgid "or, to reset this option"
+msgstr ""
+
+#: backup.php:1632
+msgid "please wait for the rescheduled attempt"
+msgstr ""
+
+#: admin.php:2938
+msgid "press here"
+msgstr ""
+
+#: admin.php:2232 includes/class-filesystem-functions.php:110
+msgid "refresh"
+msgstr ""
+
+#: admin.php:484
+msgid "remote files deleted"
+msgstr ""
+
+#: admin.php:2291
+msgid "required for some remote storage providers"
+msgstr ""
+
+#. translators: %s: The process that requires the functions.
+#: includes/class-filesystem-functions.php:335 restorer.php:2912
+msgid "restoration"
+msgstr ""
+
+#. translators: %d: Number of rows.
+#: includes/class-search-replace.php:145
+#, php-format
+msgid "rows: %d"
+msgstr ""
+
+#. translators: %s: String 'search and replace'
+#: restorer.php:4658 restorer.php:4664
+msgid "search and replace"
+msgstr ""
+
+#. translators: %s: link to the Settings tab
+#: admin.php:4120
+msgid "settings"
+msgstr ""
+
+#. translators: %s: String 'PHP'
+#: admin.php:2256
+msgid "show PHP information (phpinfo)"
+msgstr ""
+
+#: admin.php:2634
+msgid "show log"
+msgstr ""
+
+#: admin.php:2635
+msgid "stop"
+msgstr ""
+
+#. translators: %s: Table name
+#: admin.php:2552
+#, php-format
+msgid "table: %s"
+msgstr ""
+
+#: admin.php:99
+msgid "template not found"
+msgstr ""
+
+#: includes/class-search-replace.php:591 restorer.php:4284
+msgid "the database query being run was:"
+msgstr ""
+
+#: backup.php:1890
+msgid "the options table was not found"
+msgstr ""
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:21
+msgid "these backup sets"
+msgstr ""
+
+#: templates/wp-admin/settings/exclude-modal.php:87
+msgid "these characters"
+msgstr ""
+
+#. translators: %s: Item to be removed
+#: templates/wp-admin/settings/delete-and-restore-modals.php:15
+msgid "this backup set"
+msgstr ""
+
+#: backup.php:4057
+msgid "two unsuccessful attempts were made to include it, and it will now be omitted from the backup"
+msgstr ""
+
+#: admin.php:3168 admin.php:3217
+msgid "unknown source"
+msgstr ""
+
+#: restorer.php:2720
+msgid "will restore as:"
+msgstr ""
+
+#. translators: %s: Storage provider name
+#: methods/googledrive.php:688
+#, php-format
+msgid "you have authenticated your %s account."
+msgstr ""
+
+#: backup.php:4404
+msgid "your web hosting account is full."
+msgstr ""
+
+#: admin.php:2321
+msgid "zip executable found:"
+msgstr ""

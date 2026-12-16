@@ -27,7 +27,7 @@
 			// $pretty_date = date_i18n('Y-m-d G:i',$key);
 			// Convert to blog time zone
 			// $pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int)$key), 'Y-m-d G:i');
-			$ahoi_pretty_date = get_date_from_gmt(gmdate('Y-m-d H:i:s', (int) $ahoi_key), 'M d, Y G:i');
+			$ahoi_pretty_date = AhoiBackups::format_date($ahoi_key);
 
 			$ahoi_esc_pretty_date = esc_attr($ahoi_pretty_date);
 			$ahoi_entities = '';

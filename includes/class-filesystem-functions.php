@@ -813,7 +813,7 @@ class AhoiBackups_Filesystem_Functions {
 		if (self::wp_doing_cron()) {
 			$available_space = function_exists('disk_free_space') ? @disk_free_space(WP_CONTENT_DIR) : false;// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Call is speculative
 			if ($available_space && ($uncompressed_size * 2.1) > $available_space) {
-				return new WP_Error('disk_full_unzip_file', __('Could not copy files.').' '.__('You may have run out of disk space.'), compact('uncompressed_size', 'available_space'));// phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- The string exists within the WordPress core.
+				return new WP_Error('disk_full_unzip_file', __('Could not copy files.').' '.__('You may have run out of disk space.', 'ahoibackups'), compact('uncompressed_size', 'available_space'));// phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- The string exists within the WordPress core.
 			}
 		}
 
