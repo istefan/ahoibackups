@@ -17,9 +17,16 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 
 	const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
-	const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
+	const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
 	private $client;
+
+	/**
+	 * The number of seconds for which the current access token is valid
+	 *
+	 * @var Integer
+	 */
+	private $token_lifetime = 3600;
 
 	private $ids_from_paths = array();
 
@@ -367,7 +374,7 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 
 		$opts = $this->get_options();
 
-		if (empty($opts['secret']) || empty($opts['clientid'])) {
+		if (!$this->options_exist($opts)) {
 			/* translators: %s: Storage provider name */
 			return new WP_Error('no_settings', sprintf(__('No %s settings were found', 'ahoibackups'), __('Google Drive', 'ahoibackups')));
 		}
@@ -430,51 +437,103 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 	}
 
 	/**
-	 * Get a Google account access token using the refresh token
+	 * Whether the user has entered a Google Cloud client of their own. Otherwise, the connection service is used: it knows the secret of the shared client.
 	 *
-	 * @param  String $refresh_token Specify refresh token
-	 * @param  String $client_id 	 Specify Client ID
-	 * @param  String $client_secret Specify client secret
+	 * @param Array $opts - storage options
+	 *
 	 * @return Boolean
 	 */
-	private function access_token($refresh_token, $client_id, $client_secret) {
+	public function uses_own_client($opts) {
+		return !empty($opts['clientid']);
+	}
 
-		$this->log("requesting access token: client_id=$client_id");
+	/**
+	 * Get the address of one of the pages of the connection service
+	 *
+	 * @param String $action
+	 *
+	 * @return String
+	 */
+	private function connect_service_url($action) {
+		return trailingslashit(AHOIBACKUPS_CONNECT_URL).'?ahoi-connect='.$action;
+	}
 
-		$query_body = array(
-			'refresh_token' => $refresh_token,
-			'client_id' => $client_id,
-			'client_secret' => $client_secret,
-			'grant_type' => 'refresh_token'
-		);
+	/**
+	 * Call the connection service from the server
+	 *
+	 * @param String $action - 'token' or 'refresh'
+	 * @param Array  $body
+	 *
+	 * @return Array|WP_Error - the decoded reply, or an error for the user
+	 */
+	private function call_connect_service($action, $body) {
+		$result = wp_remote_post($this->connect_service_url($action), array('timeout' => 30, 'redirection' => 0, 'body' => $body));
 
-		$result = wp_remote_post(self::TOKEN_URL,
-			array(
-				'timeout' => '20',
-				'method' => 'POST',
-				'body' => $query_body
+		$host = wp_parse_url(AHOIBACKUPS_CONNECT_URL, PHP_URL_HOST);
+		/* translators: %s: domain name */
+		$message = sprintf(__('The connection service on %s does not respond correctly.', 'ahoibackups'), $host);
+		if (is_wp_error($result)) return new WP_Error('connect_service_unreachable', $message.' '.$result->get_error_message());
+
+		$reply = json_decode(wp_remote_retrieve_body($result), true);
+		if (!is_array($reply)) return new WP_Error('connect_service_unreachable', $message.' HTTP '.(int) wp_remote_retrieve_response_code($result));
+		if (!empty($reply['error'])) {
+			if ('invalid_grant' === $reply['error']) return new WP_Error('invalid_grant', __('Google does not accept the connection any more. Connect to Google Drive again.', 'ahoibackups'));
+			return new WP_Error('connect_service_error', $message.' ('.sanitize_text_field($reply['error']).')');
+		}
+		return $reply;
+	}
+
+	/**
+	 * Get a Google account access token using the refresh token
+	 *
+	 * @param Array $opts - storage options
+	 *
+	 * @return String|Boolean|WP_Error
+	 */
+	private function access_token($opts) {
+
+		if (!$this->uses_own_client($opts)) {
+			$this->log('requesting access token from the connection service');
+			$reply = $this->call_connect_service('refresh', array('refresh_token' => $opts['token']));
+			if (is_wp_error($reply)) return $reply;
+			if (empty($reply['access_token'])) return false;
+			$this->log('successfully obtained access token');
+			if (!empty($reply['expires_in'])) $this->token_lifetime = (int) $reply['expires_in'];
+			return $reply['access_token'];
+		}
+
+		$this->log("requesting access token: client_id=".$opts['clientid']);
+
+		$result = wp_remote_post(self::TOKEN_URL, array(
+			'timeout' => 20,
+			'body' => array(
+				'refresh_token' => $opts['token'],
+				'client_id' => $opts['clientid'],
+				'client_secret' => $opts['secret'],
+				'grant_type' => 'refresh_token'
 			)
-		);
+		));
 
 		if (is_wp_error($result)) {
 			$this->log("error when requesting access token");
 			foreach ($result->get_error_messages() as $msg) $this->log("Error message: $msg");
 			return false;
-		} else {
-			$json_values = json_decode(wp_remote_retrieve_body($result), true);
-			if (isset($json_values['access_token'])) {
-				$this->log("successfully obtained access token");
-				return $json_values['access_token'];
-			} else {
-				$response = json_decode($result['body'], true);
-				if (!empty($response['error']) && 'deleted_client' == $response['error']) {
-					$this->log(__('The client has been deleted from the Google Drive API console.', 'ahoibackups').' '.__('Please create a new Google Drive project and reconnect with Ahoi Backups.', 'ahoibackups'), 'error');
-				}
-				$error_code = empty($response['error']) ? 'no error code' : $response['error'];
-				$this->log("error ($error_code) when requesting access token: response does not contain access_token. Response: ".(is_string($result['body']) ? str_replace("\n", '', $result['body']) : json_encode($result['body'])));
-				return false;
-			}
 		}
+
+		$body = wp_remote_retrieve_body($result);
+		$json_values = json_decode($body, true);
+		if (isset($json_values['access_token'])) {
+			$this->log("successfully obtained access token");
+			if (!empty($json_values['expires_in'])) $this->token_lifetime = (int) $json_values['expires_in'];
+			return $json_values['access_token'];
+		}
+
+		if (!empty($json_values['error']) && 'deleted_client' == $json_values['error']) {
+			$this->log(__('The client has been deleted from the Google Drive API console.', 'ahoibackups').' '.__('Please create a new Google Drive project and reconnect with Ahoi Backups.', 'ahoibackups'), 'error');
+		}
+		$error_code = empty($json_values['error']) ? 'no error code' : $json_values['error'];
+		$this->log("error ($error_code) when requesting access token: response does not contain access_token. Response: ".str_replace("\n", '', $body));
+		return false;
 	}
 
 	/**
@@ -494,22 +553,33 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 	public function do_authenticate_storage($instance_id) {
 		$opts = $this->get_options();
 
-		if (empty($opts['clientid']) || empty($opts['secret'])) {
-			$this->return_to_settings(__('Enter the client ID and the client secret, and save the settings, before you connect to Google Drive.', 'ahoibackups'));
+		$state = 'token:'.$instance_id.':'.wp_create_nonce('ahoibackups_googledrive_state');
+
+		if (!$this->uses_own_client($opts)) {
+			// The service only gets the hash of the verifier. It gives the token to the server which knows the verifier itself.
+			$verifier = bin2hex(random_bytes(32));
+			set_transient('ahoibackups_connect_'.get_current_user_id(), $verifier, HOUR_IN_SECONDS);
+			wp_redirect($this->connect_service_url('start').'&'.http_build_query(array( // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- The connection service is an external host on purpose.
+				'return' => $this->redirect_uri(),
+				'state' => $state,
+				'challenge' => hash('sha256', $verifier),
+				'lang' => get_user_locale(),
+			), '', '&'));
+			exit;
 		}
 
-		// First, revoke any existing token, since Google doesn't appear to like issuing new ones
-		if (!empty($opts['token'])) $this->gdrive_auth_revoke();
+		if (empty($opts['secret'])) {
+			$this->return_to_settings(__('Enter the client secret, and save the settings, before you connect to Google Drive.', 'ahoibackups'));
+		}
 
 		$params = apply_filters('ahoi_googledrive_auth_params', array(
 			'response_type' => 'code',
 			'client_id' => $opts['clientid'],
 			'redirect_uri' => $this->redirect_uri(),
 			// Only gives access to files which were created with the same Google Cloud project; that is all that is needed, also for re-scanning the storage from another site. To see files which the user uploaded by hand, add https://www.googleapis.com/auth/drive.readonly
-			'scope' => apply_filters('ahoi_googledrive_scope', 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.profile'),
-			'state' => 'token:'.$instance_id.':'.wp_create_nonce('ahoibackups_googledrive_state'),
+			'scope' => apply_filters('ahoi_googledrive_scope', self::SCOPE),
+			'state' => $state,
 			'access_type' => 'offline',
-			'include_granted_scopes' => 'true',
 			'prompt' => 'select_account consent',
 		));
 
@@ -537,44 +607,79 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 	 * @param String $instance_id - The remote storage instance id
 	 */
 	public function deauthenticate_storage($instance_id) {// phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- The caller has already selected the instance.
-		$this->gdrive_auth_revoke();
+		$opts = $this->get_options();
+		// The token is not revoked at Google, because that would also disconnect all the other sites which use the same client and the same account
+		$opts['token'] = '';
+		unset($opts['ownername'], $opts['owneremail']);
+		$this->set_options($opts, true);
 		$this->return_to_settings();
 	}
 
 	/**
-	 * Revoke a Google account refresh token
-	 *
-	 * @param Boolean $unsetopt - whether to also remove the token from the saved settings
-	 */
-	public function gdrive_auth_revoke($unsetopt = true) {
-		$opts = $this->get_options();
-
-		if (!empty($opts['token'])) {
-			$request = array('timeout' => 20, 'body' => array('token' => $opts['token']));
-			$result = wp_remote_post(self::REVOKE_URL, $request);
-			// If the call to revoke the token fails, we try again one more time
-			if (is_wp_error($result)) wp_remote_post(self::REVOKE_URL, $request);
-		}
-
-		if ($unsetopt) {
-			$opts['token'] = '';
-			unset($opts['ownername'], $opts['owneremail'], $opts['tmp_access_token']);
-			$this->set_options($opts, true);
-		}
-	}
-
-	/**
-	 * Get a Google account refresh token using the code received from do_authenticate_storage
+	 * Get a Google account refresh token, when Google or the connection service has sent the user back
 	 */
 	public function gdrive_auth_token() {
 		$opts = $this->get_options();
-		$code = AhoiBackups_Manipulation_Functions::fetch_superglobal('get', 'code');
 
-		if (empty($code)) {
-			$reason = AhoiBackups_Manipulation_Functions::fetch_superglobal('get', 'error');
-			/* translators: %s: Storage provider name */
-			$this->return_to_settings(sprintf(__('%s authorization failed', 'ahoibackups'), 'Google Drive').(empty($reason) ? '' : ' ('.sanitize_text_field($reason).')'));
-		}
+		$error = AhoiBackups_Manipulation_Functions::fetch_superglobal('get', 'error');
+		if (!empty($error)) $this->return_to_settings($this->get_connect_error($error));
+
+		$opts['token'] = $this->uses_own_client($opts) ? $this->get_token_from_google($opts) : $this->get_token_from_connect_service();
+		unset($opts['ownername'], $opts['owneremail'], $opts['tmp_access_token']);
+		$this->set_options($opts, true);
+
+		// Connecting only makes sense if the backups are then sent there
+		AhoiBackups_Options::update_ahoi_option('updraft_service', array('googledrive'));
+
+		// Go to a clean URL, so that the code does not stay in the address bar
+		wp_safe_redirect($this->redirect_uri().'&page=ahoibackups&tab=settings&state=success:'.rawurlencode($this->get_instance_id()));
+		exit;
+	}
+
+	/**
+	 * Explain why the connection was not made
+	 *
+	 * @param String $error - the error code
+	 *
+	 * @return String
+	 */
+	private function get_connect_error($error) {
+		if ('missing_permission' === $error) return __('Google Drive is not connected, because the permission was not given. Connect again and, on the page of Google, select the checkbox about the files in Google Drive.', 'ahoibackups');
+		if ('access_denied' === $error) return __('Google Drive is not connected, because the permission was refused.', 'ahoibackups');
+		/* translators: %s: Storage provider name */
+		return sprintf(__('%s authorization failed', 'ahoibackups'), 'Google Drive').' ('.sanitize_text_field($error).')';
+	}
+
+	/**
+	 * Exchange the one-time code of the connection service for the refresh token. Returns to the settings if this fails.
+	 *
+	 * @return String
+	 */
+	private function get_token_from_connect_service() {
+		$transient = 'ahoibackups_connect_'.get_current_user_id();
+		$verifier = get_transient($transient);
+		delete_transient($transient);
+		$code = AhoiBackups_Manipulation_Functions::fetch_superglobal('get', 'connect_code');
+
+		if (empty($verifier) || empty($code)) $this->return_to_settings(__('The request has expired.', 'ahoibackups').' '.__('Please try to connect again.', 'ahoibackups'));
+
+		$reply = $this->call_connect_service('token', array('code' => $code, 'verifier' => $verifier));
+		if (is_wp_error($reply)) $this->return_to_settings($reply->get_error_message());
+		if (empty($reply['refresh_token'])) $this->return_to_settings(__('No refresh token was received from Google.', 'ahoibackups'));
+
+		return $reply['refresh_token'];
+	}
+
+	/**
+	 * Exchange the code from Google for the refresh token, with the user's own client. Returns to the settings if this fails.
+	 *
+	 * @param Array $opts - storage options
+	 *
+	 * @return String
+	 */
+	private function get_token_from_google($opts) {
+		$code = AhoiBackups_Manipulation_Functions::fetch_superglobal('get', 'code');
+		if (empty($code)) $this->return_to_settings($this->get_connect_error('no code'));
 
 		$result = wp_remote_post(self::TOKEN_URL, array(
 			'timeout' => 25,
@@ -601,100 +706,62 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 			$this->return_to_settings($msg);
 		}
 
-		$opts['token'] = $json_values['refresh_token'];
-		$opts['tmp_access_token'] = isset($json_values['access_token']) ? $json_values['access_token'] : '';
-		$this->set_options($opts, true);
+		// Google lets the user continue without giving the permission
+		if (isset($json_values['scope']) && !preg_match('#/auth/drive(\.file)?( |$)#', $json_values['scope'])) $this->return_to_settings($this->get_connect_error('missing_permission'));
 
-		// Connecting only makes sense if the backups are then sent there
-		AhoiBackups_Options::update_ahoi_option('updraft_service', array('googledrive'));
-
-		// Go to a clean URL, so that the code does not stay in the address bar
-		wp_safe_redirect($this->redirect_uri().'&page=ahoibackups&tab=settings&state=success:'.rawurlencode($this->get_instance_id()));
-		exit;
+		return $json_values['refresh_token'];
 	}
 
 	/**
-	 * Show the result of a completed authorisation. Hooked to all_admin_notices.
+	 * Check a new connection, and show the result. Hooked to all_admin_notices.
 	 */
 	public function show_authed_admin_success() {
 
 		global $ahoibackups_admin;
 
 		$opts = $this->get_options();
+		if (empty($opts['token'])) return;
 
-		if (empty($opts['tmp_access_token'])) return;
-		$ahoibackups_tmp_access_token = $opts['tmp_access_token'];
-
-		$message = '';
+		$error = '';
 		try {
-			$storage = $this->bootstrap($ahoibackups_tmp_access_token);
-			if (false != $storage && !is_wp_error($storage)) {
-
+			$storage = $this->bootstrap();
+			if (is_wp_error($storage)) {
+				$error = $storage->get_error_message();
+			} elseif (false == $storage) {
+				$error = __('No access token was received from Google.', 'ahoibackups');
+			} else {
 				$about = $storage->about->get();
-				$quota_total = max($about->getQuotaBytesTotal(), 1);
-				$quota_used = $about->getQuotaBytesUsed();
-				$username = $about->getName();
-				$get_user = $about->getUser();
-				$email = is_object($get_user) ? $get_user->emailAddress : '';
-				$opts['ownername'] = $username;
-				$opts['owneremail'] = $email;
-
-				if (is_numeric($quota_total) && is_numeric($quota_used)) {
-					$available_quota = $quota_total - $quota_used;
-					$used_perc = round($quota_used*100/$quota_total, 1);
-					/* translators: 1: Storage provider name, 2: Percentage used, 3: Available quota in MB */
-					$message .= sprintf(__('Your %1$s quota usage: %2$s %% used, %3$s available', 'ahoibackups'), 'Google Drive', $used_perc, round($available_quota/1048576, 1).' MB');
-				}
-			} elseif (is_wp_error($storage)) {
-				$message .= __('However, subsequent access attempts failed:', 'ahoibackups');
-				$error_codes = $storage->get_error_codes();
-				$message .= '<ul style="list-style: disc inside;">';
-				foreach ($error_codes as $error_code) {
-					$message .= '<li>';
-					$message .= esc_html($storage->get_error_message($error_code).' ('.$error_code.')');
-					$message .= '</li>';
-				}
-				$message .= '</ul>';
 			}
 		} catch (Exception $e) {
-			if (is_a($e, 'Ahoi_Google_Service_Exception')) {
-				$errs = $e->getErrors();
-				$message .= __('However, subsequent access attempts failed:', 'ahoibackups');
-				if (is_array($errs)) {
-					$message .= '<ul style="list-style: disc inside;">';
-					foreach ($errs as $err) {
-						$message .= '<li>';
-						if (!empty($err['reason'])) $message .= '<strong>'.htmlspecialchars($err['reason']).':</strong> ';
-						if (!empty($err['message'])) {
-							$message .= htmlspecialchars($err['message']);
-						} else {
-							$message .= htmlspecialchars(serialize($err));
-						}
-						$message .= '</li>';
-					}
-					$message .= '</ul>';
-				} else {
-					$message .= htmlspecialchars(serialize($errs));
-				}
-			}
+			$error = $e->getMessage();
 		}
 
-		unset($opts['tmp_access_token']);
+		if ('' !== $error) {
+			$ahoibackups_admin->show_admin_warning(esc_html(__('Google Drive is connected, but it cannot be used:', 'ahoibackups').' '.$error), 'error');
+			return;
+		}
+
+		$quota_total = max($about->getQuotaBytesTotal(), 1);
+		$quota_used = $about->getQuotaBytesUsed();
+		$username = $about->getName();
+		$user = $about->getUser();
+		$opts['ownername'] = $username;
+		$opts['owneremail'] = is_object($user) ? $user->emailAddress : '';
 		$this->set_options($opts, true);
 
-		$final_message = __('Success', 'ahoibackups').': ';
-		$final_message .= sprintf(
+		$message = __('Success', 'ahoibackups').': '.sprintf(
 			/* translators: %s: Storage provider name */
 			__('you have authenticated your %s account.', 'ahoibackups'),
 			__('Google Drive', 'ahoibackups')
-		).' ';
-		if (!empty($username)) {
-			/* translators: %s: Username */
-			$final_message .= sprintf(__('Name: %s.', 'ahoibackups'), esc_html($username)).' ';
+		);
+		/* translators: %s: Username */
+		if (!empty($username)) $message .= ' '.sprintf(__('Name: %s.', 'ahoibackups'), $username);
+		if (is_numeric($quota_total) && is_numeric($quota_used)) {
+			/* translators: 1: Storage provider name, 2: Percentage used, 3: Available quota in MB */
+			$message .= ' '.sprintf(__('Your %1$s quota usage: %2$s %% used, %3$s available', 'ahoibackups'), 'Google Drive', round($quota_used*100/$quota_total, 1), round(($quota_total - $quota_used)/1048576, 1).' MB');
 		}
-		$final_message .= $message;
 
-		$ahoibackups_admin->show_admin_warning($final_message, 'success');
+		$ahoibackups_admin->show_admin_warning(esc_html($message), 'success');
 	}
 
 	/**
@@ -860,7 +927,7 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 		return null;
 	}
 
-	public function bootstrap($access_token = false) {
+	public function bootstrap() {
 		$storage = $this->get_storage();
 
 		if (!empty($storage) && is_object($storage) && is_a($storage, 'Ahoi_Google_Service_Drive')) return $storage;
@@ -869,15 +936,13 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 
 		$curl_exists = function_exists('curl_version') && function_exists('curl_exec');
 
-		if (empty($opts['token']) || empty($opts['clientid']) || empty($opts['secret'])) {
+		if (empty($opts['token']) || ($this->uses_own_client($opts) && empty($opts['secret']))) {
 			$this->log('this account is not authorised');
 			$this->log(__('Account is not authorized.', 'ahoibackups'), 'error', 'googledrivenotauthed');
 			return new WP_Error('not_authorized', __('Account is not authorized.', 'ahoibackups').' (Google Drive)');
 		}
 
-		if (empty($access_token)) {
-			$access_token = $this->access_token($opts['token'], $opts['clientid'], $opts['secret']);
-		}
+		$access_token = $this->access_token($opts);
 
 		// Do we have an access token?
 		if (empty($access_token) || is_wp_error($access_token)) {
@@ -931,13 +996,17 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 			}
 		}
 
-		$client->setClientId($opts['clientid']);
-		$client->setClientSecret($opts['secret']);
+		if ($this->uses_own_client($opts)) {
+			$client->setClientId($opts['clientid']);
+			$client->setClientSecret($opts['secret']);
+		}
 		// $client->setUseObjects(true);
 
 		$client->setAccessToken(json_encode(array(
 			'access_token' => $access_token,
-			'refresh_token' => $opts['token']
+			'refresh_token' => $opts['token'],
+			'created' => time(),
+			'expires_in' => $this->token_lifetime
 		)));
 
 		$io = $client->getIo();
@@ -1022,8 +1091,6 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 	 */
 	public function options_filter($google) {
 
-		global $ahoibackups;
-	
 		// Get the current options (and possibly update them to the new format)
 		$opts = AhoiBackups_Storage_Methods_Interface::update_remote_storage_options_format('googledrive');
 		
@@ -1056,11 +1123,6 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 			$old_client_id = empty($opts['settings'][$instance_id]['clientid']) ? '' : $opts['settings'][$instance_id]['clientid'];
 			if (!$is_complete && !empty($opts['settings'][$instance_id]['token']) && isset($storage_options['clientid']) && trim($storage_options['clientid']) !== $old_client_id) {
 				// A token can only be used with the client ID for which it was issued
-				$ahoibackups->register_wp_http_option_hooks();
-				$googledrive = new AhoiBackups_BackupModule_googledrive();
-				$googledrive->set_options($opts['settings'][$instance_id], false, $instance_id);
-				$googledrive->gdrive_auth_revoke(false);
-				$ahoibackups->register_wp_http_option_hooks(false);
 				$opts['settings'][$instance_id]['token'] = '';
 				unset($opts['settings'][$instance_id]['ownername'], $opts['settings'][$instance_id]['owneremail']);
 			}
@@ -1436,6 +1498,13 @@ class AhoiBackups_BackupModule_googledrive extends AhoiBackups_BackupModule {
 
 		try {
 			while ($existing_size < $size) {
+
+				if ($this->client->isAccessTokenExpired()) {
+					$this->log('the access token has expired; requesting a new one');
+					$this->set_storage(null);
+					$storage = $this->bootstrap();
+					if (false == $storage || is_wp_error($storage)) return false;
+				}
 
 				$end = min($existing_size + $chunk_size, $size);
 

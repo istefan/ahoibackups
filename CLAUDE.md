@@ -8,8 +8,9 @@ The owner writes in Romanian; answer in Romanian. Everything inside the plugin i
 
 - **Names in the database stay those of UpdraftPlus**: options (`updraft_*`, `updraftplus_version`), job data, transients, cron hooks, and the form fields with the same names. Existing installations and backups depend on them. Everything else (classes, functions, filters, handles, CSS) uses `ahoi` / `ahoibackups`.
 - **No UpdraftPlus branding.** "UpdraftPlus" is allowed only in the fork mention, the conflict guard, and where backup headers are read.
-- **No licensing, advertising, telemetry or remote calls**, except Google (Drive) and GitHub (updates).
+- **No licensing, advertising, telemetry or remote calls**, except Google (Drive), GitHub (updates) and the connection service on www.ahoi.ro (`AHOIBACKUPS_CONNECT_URL`; only for connecting to Google and for new access tokens, never for backups or site data).
 - **Google Drive is the only remote storage.** Never print the token or log the client secret.
+- **Never revoke a token at Google**: that disconnects every site with the same client and Google account. Disconnecting only forgets the token.
 - **Native WordPress admin design**: core `.wrap`, nav tabs, form tables, notices, buttons and dialogs. `assets/css/ahoibackups-admin.css` contains only what core does not provide.
 - **Commits**: the only author is Stefan (git identity `istefan`). Do not add `Co-Authored-By` or any other attribution line to commits or pull requests.
 - Commit and push only when Stefan asks.
@@ -27,6 +28,7 @@ The owner writes in Romanian; answer in Romanian. Everything inside the plugin i
 | Templates of the tabs | `templates/wp-admin/` |
 | Scripts | `includes/ahoi-admin-common.js`, `js/ahoi-admin-restore.js` |
 | Google Drive | `methods/googledrive.php` (never edit the library in `includes/Google/`) |
+| Connection service (a separate plugin, only for www.ahoi.ro) | `../ahoi-connect/` |
 | Updates from GitHub releases | `includes/class-updater.php` |
 | Translations: template, Romanian and the build scripts | `languages/`, `bin/` |
 | Release workflow (tag `v*` → `ahoibackups.zip` release) | `.github/workflows/release.yml` |

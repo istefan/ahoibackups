@@ -2,6 +2,13 @@
 
 All notable changes to Ahoi Backups are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0
+
+- Google Drive is connected with one click, through www.ahoi.ro. Your own Google Cloud client is now optional.
+- The plugin checks that the permission for Google Drive was given, and explains what to do if it was not.
+- Disconnecting or reconnecting a site no longer disconnects other sites which use the same Google account.
+- Only the permission for Google Drive is requested.
+
 ## 1.0.2
 
 - Fixed a fatal error when connecting to Google Drive (class "Ahoi_Google_Config" not found).

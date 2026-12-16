@@ -33,7 +33,8 @@
 	foreach ($googledrive_instances as $ahoi_instance_id => $ahoi_options) {
 		$ahoi_field = 'updraft_googledrive[settings]['.$ahoi_instance_id.']';
 		$ahoi_connected = !empty($ahoi_options['token']);
-		$ahoi_has_client = !empty($ahoi_options['clientid']) && !empty($ahoi_options['secret']);
+		$ahoi_own_client = $googledrive->uses_own_client($ahoi_options);
+		$ahoi_connect_host = wp_parse_url(AHOIBACKUPS_CONNECT_URL, PHP_URL_HOST);
 	?>
 	<tr>
 		<th scope="row"><?php esc_html_e('Status', 'ahoibackups'); ?></th>
@@ -55,21 +56,23 @@
 					<a class="button" href="<?php echo esc_url($googledrive->get_connect_url($ahoi_instance_id)); ?>"><?php esc_html_e('Connect again', 'ahoibackups'); ?></a>
 					<a class="button" href="<?php echo esc_url($googledrive->get_disconnect_url($ahoi_instance_id)); ?>"><?php esc_html_e('Disconnect', 'ahoibackups'); ?></a>
 				</p>
-			<?php } elseif ($ahoi_has_client) { ?>
-				<p><a class="button button-primary" href="<?php echo esc_url($googledrive->get_connect_url($ahoi_instance_id)); ?>"><?php esc_html_e('Connect to Google Drive', 'ahoibackups'); ?></a></p>
-				<p class="description"><?php esc_html_e('You will be sent to Google to give your permission.', 'ahoibackups'); ?></p>
+				<p class="description"><?php echo wp_kses_post(__('To withdraw the permission completely, for all your sites, remove Ahoi Backups from the <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">connections of your Google account</a>.', 'ahoibackups')); ?></p>
+			<?php } elseif ($ahoi_own_client && empty($ahoi_options['secret'])) { ?>
+				<p><?php esc_html_e('Not connected. Enter the client secret too, and save the settings.', 'ahoibackups'); ?></p>
 			<?php } else { ?>
-				<p><?php esc_html_e('Not connected. Fill in the client ID and the client secret, and save the settings. The button for connecting will then be shown here.', 'ahoibackups'); ?></p>
+				<p><a class="button button-primary" href="<?php echo esc_url($googledrive->get_connect_url($ahoi_instance_id)); ?>"><?php esc_html_e('Connect to Google Drive', 'ahoibackups'); ?></a></p>
+				<p class="description">
+					<?php
+					if ($ahoi_own_client) {
+						esc_html_e('You will be sent to Google to give your permission.', 'ahoibackups');
+					} else {
+						/* translators: %s: domain name of the connection service */
+						echo esc_html(sprintf(__('The connection is made through %s. Your backups go directly from this site to your Google Drive.', 'ahoibackups'), $ahoi_connect_host));
+					}
+					?>
+				</p>
 			<?php } ?>
 		</td>
-	</tr>
-	<tr>
-		<th scope="row"><label for="ahoi_googledrive_clientid"><?php esc_html_e('Client ID', 'ahoibackups'); ?></label></th>
-		<td><input type="text" class="regular-text" autocomplete="off" id="ahoi_googledrive_clientid" name="<?php echo esc_attr($ahoi_field.'[clientid]'); ?>" value="<?php echo esc_attr($ahoi_options['clientid']); ?>"></td>
-	</tr>
-	<tr>
-		<th scope="row"><label for="ahoi_googledrive_secret"><?php esc_html_e('Client secret', 'ahoibackups'); ?></label></th>
-		<td><input type="password" class="regular-text" autocomplete="new-password" id="ahoi_googledrive_secret" name="<?php echo esc_attr($ahoi_field.'[secret]'); ?>" value="<?php echo esc_attr($ahoi_options['secret']); ?>"></td>
 	</tr>
 	<tr>
 		<th scope="row"><label for="ahoi_googledrive_folder"><?php esc_html_e('Folder', 'ahoibackups'); ?></label></th>
@@ -78,17 +81,34 @@
 			<p class="description"><?php esc_html_e('The folder is created in your Google Drive. The plugin can only see the files which it has created itself.', 'ahoibackups'); ?></p>
 		</td>
 	</tr>
-	<?php } ?>
 	<tr>
-		<th scope="row"><label for="ahoi_googledrive_redirect"><?php esc_html_e('Authorized redirect URI', 'ahoibackups'); ?></label></th>
+		<th scope="row"><?php esc_html_e('Google Cloud project', 'ahoibackups'); ?></th>
 		<td>
-			<input type="text" class="large-text code" readonly="readonly" id="ahoi_googledrive_redirect" value="<?php echo esc_attr($googledrive->redirect_uri()); ?>" onfocus="this.select();">
-			<details>
-				<summary><?php esc_html_e('How to get the client ID and the client secret', 'ahoibackups'); ?></summary>
-				<?php $ahoibackups_admin->include_template('wp-admin/settings/googledrive-guide.php'); ?>
+			<details <?php if ($ahoi_own_client) echo 'open'; ?>>
+				<summary><?php esc_html_e('Use your own Google Cloud project (advanced)', 'ahoibackups'); ?></summary>
+				<?php /* translators: %s: domain name of the connection service */ ?>
+				<p><?php echo esc_html(sprintf(__('This is only needed if you do not want to depend on %s. Leave these fields empty to connect with one click.', 'ahoibackups'), $ahoi_connect_host)); ?></p>
+				<p>
+					<label for="ahoi_googledrive_clientid"><?php esc_html_e('Client ID', 'ahoibackups'); ?></label><br>
+					<input type="text" class="regular-text" autocomplete="off" id="ahoi_googledrive_clientid" name="<?php echo esc_attr($ahoi_field.'[clientid]'); ?>" value="<?php echo esc_attr($ahoi_options['clientid']); ?>">
+				</p>
+				<p>
+					<label for="ahoi_googledrive_secret"><?php esc_html_e('Client secret', 'ahoibackups'); ?></label><br>
+					<input type="password" class="regular-text" autocomplete="new-password" id="ahoi_googledrive_secret" name="<?php echo esc_attr($ahoi_field.'[secret]'); ?>" value="<?php echo esc_attr($ahoi_options['secret']); ?>">
+				</p>
+				<p>
+					<label for="ahoi_googledrive_redirect"><?php esc_html_e('Authorized redirect URI', 'ahoibackups'); ?></label><br>
+					<input type="text" class="large-text code" readonly="readonly" id="ahoi_googledrive_redirect" value="<?php echo esc_attr($googledrive->redirect_uri()); ?>" onfocus="this.select();">
+				</p>
+				<p class="description"><?php esc_html_e('After you change the client ID, save the settings and connect again.', 'ahoibackups'); ?></p>
+				<details>
+					<summary><?php esc_html_e('How to get the client ID and the client secret', 'ahoibackups'); ?></summary>
+					<?php $ahoibackups_admin->include_template('wp-admin/settings/googledrive-guide.php'); ?>
+				</details>
 			</details>
 		</td>
 	</tr>
+	<?php } ?>
 </table>
 
 <h2><?php esc_html_e('Files', 'ahoibackups'); ?></h2>

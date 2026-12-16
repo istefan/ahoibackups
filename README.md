@@ -27,20 +27,21 @@ Backups are created in `wp-content/ahoi-backups`. You can change the directory i
 
 ## Connecting Google Drive
 
-The plugin talks to Google directly, with your own OAuth client. Nothing passes through another server.
+Press **Connect to Google Drive** in **Settings > Ahoi Backups > Settings**, confirm the name of your site, choose your Google account and give the permission.
 
-1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and turn on the **Google Drive API**.
-2. Set up the OAuth consent screen and publish the app ("In production"). While it is in testing, Google ends the connection after 7 days.
-3. Create an OAuth client ID of the type **Web application**. Add the redirect URI shown in **Settings > Ahoi Backups > Settings**.
-4. Copy the client ID and the client secret into the plugin, save, and press **Connect to Google Drive**.
+The connection is made through the service on [www.ahoi.ro](https://www.ahoi.ro/) (the Ahoi Connect plugin), because the shared Google client has a secret which cannot be part of a public plugin. Before each upload, download or deletion, your site asks this service for a new access token. The service passes on the tokens, does not keep them after the connection is made, and never receives your backups. If it is not available, backups are still created on your server, and the upload is tried again later.
 
-Google only accepts sites with a public domain name which use https, so this does not work on a local site such as `example.test`. The same client can be used for several sites: add the redirect URI of each one.
+Sites which are connected to the same Google account can see each other's backups in Google Drive. Use a separate account for each owner.
+
+### With your own Google Cloud project
+
+If you do not want to depend on the service, enter an OAuth client of your own under **Use your own Google Cloud project**. The plugin contains a step-by-step guide. Google then only accepts sites with a public domain name which use https. To use another installation of the service, define `AHOIBACKUPS_CONNECT_URL` in `wp-config.php`.
 
 The plugin asks for the `drive.file` permission: it only sees the files which it has created itself.
 
 ## Moving from UpdraftPlus
 
-Ahoi Backups uses the option names and the backup format of UpdraftPlus, so your settings and the list of your backups carry over. Encrypted backups cannot be restored, and Google Drive has to be connected again with your own client.
+Ahoi Backups uses the option names and the backup format of UpdraftPlus, so your settings and the list of your backups carry over. Encrypted backups cannot be restored, and Google Drive has to be connected again.
 
 1. Deactivate UpdraftPlus. Do not delete its settings.
 2. Install and activate Ahoi Backups.

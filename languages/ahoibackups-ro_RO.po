@@ -2,12 +2,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ahoi Backups\n"
 "Report-Msgid-Bugs-To: https://github.com/istefan/ahoibackups/issues\n"
-"POT-Creation-Date: 2026-12-16 12:35+0000\n"
+"POT-Creation-Date: 2026-12-16 13:15+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ahoibackups\n"
-"PO-Revision-Date: 2026-12-16 12:35+0000\n"
+"PO-Revision-Date: 2026-12-16 13:15+0000\n"
 "Last-Translator: Stefan Iftimie\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
@@ -75,7 +75,7 @@ msgid "%s Error: Failed to open local file"
 msgstr "Eroare %s: nu am putut să deschid fișierul local"
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:576
+#: methods/googledrive.php:650
 #, php-format
 msgid "%s authorization failed"
 msgstr "Autorizarea %s a eșuat"
@@ -222,7 +222,7 @@ msgstr "A apărut o excepție PHP (%1$s): %2$s"
 msgid "A PHP fatal error (%1$s) has occurred: %2$s"
 msgstr "A apărut o eroare fatală PHP (%1$s): %2$s"
 
-#: templates/wp-admin/settings/form-contents.php:132
+#: templates/wp-admin/settings/form-contents.php:152
 msgid "A backup is split into several archives when it gets larger than this. Larger archives need more server resources."
 msgstr "Un backup este împărțit în mai multe arhive când depășește această dimensiune. Arhivele mai mari au nevoie de mai multe resurse pe server."
 
@@ -269,12 +269,12 @@ msgid "Accept the policy and press <strong>Create</strong>. Do not upload a logo
 msgstr "Acceptă politica și apasă <strong>Create</strong>. Nu încărca un logo, deoarece Google ar putea cere apoi verificarea aplicației."
 
 #. translators: 1: Storage provider name, 2: Available bytes, 3: File size
-#: methods/googledrive.php:792
+#: methods/googledrive.php:859
 #, php-format
 msgid "Account full: your %1$s account has only %2$d bytes left, but the file to be uploaded is %3$d bytes"
 msgstr "Cont plin: contul tău %1$s mai are doar %2$d octeți liberi, dar fișierul de încărcat are %3$d octeți"
 
-#: methods/googledrive.php:874 methods/googledrive.php:875
+#: methods/googledrive.php:941 methods/googledrive.php:942
 msgid "Account is not authorized."
 msgstr "Contul nu este autorizat."
 
@@ -306,7 +306,7 @@ msgstr "Adaugă regula de excludere"
 msgid "Advanced Tools"
 msgstr "Unelte avansate"
 
-#: templates/wp-admin/settings/form-contents.php:121
+#: templates/wp-admin/settings/form-contents.php:141
 msgid "Advanced settings"
 msgstr "Setări avansate"
 
@@ -317,6 +317,10 @@ msgstr "După ce apeși acest buton, poți să alegi unde se încarcă backupul,
 #: admin.php:3329
 msgid "After pressing this button, you will be given the option to choose which components you wish to restore"
 msgstr "După ce apeși acest buton, vei putea să alegi componentele pe care vrei să le restaurezi"
+
+#: templates/wp-admin/settings/form-contents.php:103
+msgid "After you change the client ID, save the settings and connect again."
+msgstr "După ce schimbi ID-ul clientului, salvează setările și conectează-te din nou."
 
 #: options.php:101 options.php:102
 #: templates/wp-admin/settings/delete-and-restore-modals.php:5
@@ -540,7 +544,7 @@ msgstr "Autentificarea este obligatorie și a eșuat sau nu a fost încă făcut
 msgid "Author"
 msgstr "Autor"
 
-#: templates/wp-admin/settings/form-contents.php:83
+#: templates/wp-admin/settings/form-contents.php:100
 msgid "Authorized redirect URI"
 msgstr "URI de redirecționare autorizat"
 
@@ -608,7 +612,7 @@ msgstr "Datele din backup (dă clic pentru descărcare)"
 msgid "Backup date"
 msgstr "Data backupului"
 
-#: templates/wp-admin/settings/form-contents.php:143
+#: templates/wp-admin/settings/form-contents.php:163
 msgid "Backup directory"
 msgstr "Director de backup"
 
@@ -689,7 +693,7 @@ msgstr "Cerere greșită."
 msgid "Bad filename format - this does not look like a file created by Ahoi Backups"
 msgstr "Numele fișierului are un format greșit - nu pare un fișier creat de Ahoi Backups"
 
-#: methods/googledrive.php:592
+#: methods/googledrive.php:697
 msgid "Bad response when contacting Google:"
 msgstr "Răspuns greșit la contactarea Google:"
 
@@ -725,7 +729,7 @@ msgstr "Revino peste un minut."
 msgid "Check for updates"
 msgstr "Caută actualizări"
 
-#: methods/googledrive.php:598
+#: methods/googledrive.php:703
 msgid "Check it, save the settings, and then connect again."
 msgstr "Verifică-l, salvează setările, apoi conectează-te din nou."
 
@@ -761,11 +765,11 @@ msgstr "Curăț resturile..."
 msgid "Clear"
 msgstr "Golește"
 
-#: templates/wp-admin/settings/form-contents.php:67
+#: templates/wp-admin/settings/form-contents.php:92
 msgid "Client ID"
 msgstr "ID client"
 
-#: templates/wp-admin/settings/form-contents.php:71
+#: templates/wp-admin/settings/form-contents.php:96
 msgid "Client secret"
 msgstr "Secret client"
 
@@ -793,21 +797,21 @@ msgstr "Conflict"
 msgid "Connect Google Drive"
 msgstr "Conectează Google Drive"
 
-#: templates/wp-admin/settings/form-contents.php:55
+#: templates/wp-admin/settings/form-contents.php:56
 msgid "Connect again"
 msgstr "Conectează din nou"
 
-#: templates/wp-admin/settings/form-contents.php:59
+#: templates/wp-admin/settings/form-contents.php:63
 msgid "Connect to Google Drive"
 msgstr "Conectează la Google Drive"
 
 #. translators: %s: name of the Google account
-#: templates/wp-admin/settings/form-contents.php:50
+#: templates/wp-admin/settings/form-contents.php:51
 #, php-format
 msgid "Connected to the account of %s."
 msgstr "Conectat la contul %s."
 
-#: templates/wp-admin/settings/form-contents.php:47
+#: templates/wp-admin/settings/form-contents.php:48
 msgid "Connected."
 msgstr "Conectat."
 
@@ -932,7 +936,7 @@ msgstr "Memorie folosită acum"
 msgid "D, F j, Y H:i"
 msgstr "l, j F Y, H:i"
 
-#: ahoibackups.php:228
+#: ahoibackups.php:231
 msgid "Daily"
 msgstr "Zilnic"
 
@@ -974,11 +978,11 @@ msgstr "Numai baza de date (fișierele nu au făcut parte din acest program)"
 msgid "Database size"
 msgstr "Dimensiunea bazei de date"
 
-#: ahoibackups.php:127
+#: ahoibackups.php:130
 msgid "Deactivate UpdraftPlus to use Ahoi Backups."
 msgstr "Dezactivează UpdraftPlus pentru a folosi Ahoi Backups."
 
-#: templates/wp-admin/settings/form-contents.php:125
+#: templates/wp-admin/settings/form-contents.php:145
 msgid "Debug mode"
 msgstr "Mod de depanare"
 
@@ -995,7 +999,7 @@ msgstr "Șterge setul de backup"
 msgid "Delete from your web server"
 msgstr "Șterge de pe serverul web"
 
-#: templates/wp-admin/settings/form-contents.php:136
+#: templates/wp-admin/settings/form-contents.php:156
 msgid "Delete local backup"
 msgstr "Șterge backupul local"
 
@@ -1007,7 +1011,7 @@ msgstr "Șterge directoarele vechi"
 msgid "Delete selected backups"
 msgstr "Șterge backupurile selectate"
 
-#: templates/wp-admin/settings/form-contents.php:138
+#: templates/wp-admin/settings/form-contents.php:158
 msgid "Delete the files from your web server once they are in Google Drive"
 msgstr "Șterge fișierele de pe serverul web după ce au ajuns în Google Drive"
 
@@ -1023,7 +1027,7 @@ msgstr "Șterg..."
 msgid "Deselect All"
 msgstr "Deselectează tot"
 
-#: templates/wp-admin/settings/form-contents.php:56
+#: templates/wp-admin/settings/form-contents.php:57
 msgid "Disconnect"
 msgstr "Deconectează"
 
@@ -1052,7 +1056,7 @@ msgstr "Nu sări peste acest pas: cât timp aplicația este în testare, Google 
 msgid "Do not stop the backup simply because it seems to have remained in the same place for a while - that is normal."
 msgstr "Nu opri backupul doar pentru că pare că stă pe loc de ceva timp - este normal."
 
-#: templates/wp-admin/settings/form-contents.php:155
+#: templates/wp-admin/settings/form-contents.php:175
 msgid "Do not verify certificates (not recommended: this makes the connection less secure)"
 msgstr "Nu verifica certificatele (nerecomandat: conexiunea devine mai puțin sigură)"
 
@@ -1100,7 +1104,7 @@ msgstr "Export rutinele: "
 msgid "Edit"
 msgstr "Editează"
 
-#: templates/wp-admin/settings/form-contents.php:108
+#: templates/wp-admin/settings/form-contents.php:128
 msgid "Email"
 msgstr "Email"
 
@@ -1116,14 +1120,14 @@ msgstr "Scrie un nume, de ex. „Ahoi Backups”, și apasă <strong>Create</str
 msgid "Enter an app name, e.g. \"Ahoi Backups\", and your email address as the support email."
 msgstr "Scrie un nume pentru aplicație, de ex. „Ahoi Backups”, și adresa ta de email ca adresă de asistență."
 
-#: methods/googledrive.php:498
-msgid "Enter the client ID and the client secret, and save the settings, before you connect to Google Drive."
-msgstr "Completează ID-ul și secretul clientului și salvează setările înainte să te conectezi la Google Drive."
+#: methods/googledrive.php:572
+msgid "Enter the client secret, and save the settings, before you connect to Google Drive."
+msgstr "Completează secretul clientului și salvează setările înainte să te conectezi la Google Drive."
 
-#: ahoibackups.php:314 class-ahoibackups.php:1258 class-ahoibackups.php:1302
+#: ahoibackups.php:317 class-ahoibackups.php:1258 class-ahoibackups.php:1302
 #: includes/class-filesystem-functions.php:471
 #: includes/class-storage-methods-interface.php:276
-#: methods/googledrive.php:1418
+#: methods/googledrive.php:1480
 msgid "Error"
 msgstr "Eroare"
 
@@ -1156,7 +1160,7 @@ msgstr "Eroare:"
 msgid "Error: %s"
 msgstr "Eroare: %s"
 
-#: methods/googledrive.php:1291 methods/googledrive.php:1297
+#: methods/googledrive.php:1353 methods/googledrive.php:1359
 msgid "Error: Failed to open local file"
 msgstr "Eroare: nu am putut să deschid fișierul local"
 
@@ -1189,13 +1193,13 @@ msgid "Errors:"
 msgstr "Erori:"
 
 #. translators: %s: Number of Hours.
-#: ahoibackups.php:226
+#: ahoibackups.php:229
 #, php-format
 msgid "Every %s hours"
 msgstr "La fiecare %s ore"
 
 #. translators: %s: Number of Hours.
-#: ahoibackups.php:227
+#: ahoibackups.php:230
 msgid "Every hour"
 msgstr "În fiecare oră"
 
@@ -1323,8 +1327,8 @@ msgid "Failed to unpack the archive"
 msgstr "Nu am putut să dezarhivez arhiva"
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:745 methods/googledrive.php:824
-#: methods/googledrive.php:844 methods/googledrive.php:850
+#: methods/googledrive.php:812 methods/googledrive.php:891
+#: methods/googledrive.php:911 methods/googledrive.php:917
 #, php-format
 msgid "Failed to upload to %s"
 msgstr "Încărcarea în %s a eșuat"
@@ -1351,7 +1355,7 @@ msgstr "Am găsit fișierul (%1$s), dar are o dimensiune (%2$s) diferită de cea
 msgid "File is not locally present - needs retrieving from remote storage"
 msgstr "Fișierul nu există local - trebuie preluat din stocarea la distanță"
 
-#: class-ahoibackups.php:4234 methods/googledrive.php:1418
+#: class-ahoibackups.php:4234 methods/googledrive.php:1480
 msgid "File not found"
 msgstr "Nu am găsit fișierul"
 
@@ -1377,7 +1381,7 @@ msgid "File/directory"
 msgstr "Fișier/director"
 
 #: admin.php:225 admin.php:4310
-#: templates/wp-admin/settings/form-contents.php:94
+#: templates/wp-admin/settings/form-contents.php:114
 #: templates/wp-admin/settings/take-backup.php:15
 msgid "Files"
 msgstr "Fișiere"
@@ -1427,7 +1431,7 @@ msgstr "Verificări finale"
 msgid "Finished"
 msgstr "Terminat"
 
-#: templates/wp-admin/settings/form-contents.php:75
+#: templates/wp-admin/settings/form-contents.php:78
 msgid "Folder"
 msgstr "Director"
 
@@ -1455,7 +1459,7 @@ msgstr "De exemplu, clientul încarcă o imagine ca image/svg+xml, dar serverul 
 msgid "Forbidden."
 msgstr "Interzis."
 
-#: ahoibackups.php:230
+#: ahoibackups.php:233
 msgid "Fortnightly"
 msgstr "La două săptămâni"
 
@@ -1501,19 +1505,39 @@ msgstr "De obicei, este o stare temporară."
 msgid "Gone"
 msgstr "Dispărut"
 
+#: templates/wp-admin/settings/form-contents.php:85
+msgid "Google Cloud project"
+msgstr "Proiect Google Cloud"
+
 #. translators: %s: Storage provider name
 #. translators: 1: Storage provider name, 2: Available bytes, 3: File size
 #. translators: 1: Storage provider name, 2: File size limit, 3: File size in
 #. GB, 4: File size in bytes
-#: methods/googledrive.php:372 methods/googledrive.php:689
-#: methods/googledrive.php:746 methods/googledrive.php:793
-#: methods/googledrive.php:806 methods/googledrive.php:825
+#: methods/googledrive.php:379 methods/googledrive.php:755
+#: methods/googledrive.php:813 methods/googledrive.php:860
+#: methods/googledrive.php:873 methods/googledrive.php:892
 msgid "Google Drive"
 msgstr "Google Drive"
 
-#: methods/googledrive.php:387
+#: methods/googledrive.php:740
+msgid "Google Drive is connected, but it cannot be used:"
+msgstr "Google Drive este conectat, dar nu poate fi folosit:"
+
+#: methods/googledrive.php:647
+msgid "Google Drive is not connected, because the permission was not given. Connect again and, on the page of Google, select the checkbox about the files in Google Drive."
+msgstr "Google Drive nu este conectat, deoarece nu ai dat permisiunea. Conectează-te din nou și, în pagina Google, bifează caseta despre fișierele din Google Drive."
+
+#: methods/googledrive.php:648
+msgid "Google Drive is not connected, because the permission was refused."
+msgstr "Google Drive nu este conectat, deoarece permisiunea a fost refuzată."
+
+#: methods/googledrive.php:394
 msgid "Google Drive list files: failed to access parent folder"
 msgstr "Listare fișiere Google Drive: nu am putut să accesez directorul părinte"
+
+#: methods/googledrive.php:480
+msgid "Google does not accept the connection any more. Connect to Google Drive again."
+msgstr "Google nu mai acceptă conexiunea. Conectează-te din nou la Google Drive."
 
 #: templates/wp-admin/settings/googledrive-guide.php:54
 msgid "Google only accepts sites with a public domain name which use https."
@@ -1531,7 +1555,7 @@ msgstr "Versiune HTTP neacceptată"
 msgid "HTTP code:"
 msgstr "Cod HTTP:"
 
-#: methods/googledrive.php:891
+#: methods/googledrive.php:956
 msgid "Have not yet obtained an access token from Google - you need to authorise or re-authorise your connection to Google Drive."
 msgstr "Încă nu am obținut un token de acces de la Google - trebuie să autorizezi sau să reautorizezi conexiunea la Google Drive."
 
@@ -1539,17 +1563,13 @@ msgstr "Încă nu am obținut un token de acces de la Google - trebuie să autor
 msgid "Hook name"
 msgstr "Nume cârlig"
 
-#: templates/wp-admin/settings/form-contents.php:87
+#: templates/wp-admin/settings/form-contents.php:105
 msgid "How to get the client ID and the client secret"
 msgstr "Cum obții ID-ul și secretul clientului"
 
 #: admin.php:452
 msgid "However, Ahoi Backups archives are standard zip/SQL files - so if you are sure that your file has the right format, then you can rename it to match that pattern."
 msgstr "Totuși, arhivele Ahoi Backups sunt fișiere zip/SQL standard - dacă ești sigur că fișierul tău are formatul corect, poți să-l redenumești ca să se potrivească acestui model."
-
-#: methods/googledrive.php:649 methods/googledrive.php:662
-msgid "However, subsequent access attempts failed:"
-msgstr "Totuși, încercările următoare de acces au eșuat:"
 
 #: templates/wp-admin/settings/googledrive-guide.php:47
 msgid "If Google says that it has not verified the app, press <strong>Advanced</strong> and continue: it is the app which you have just created."
@@ -1646,7 +1666,7 @@ msgstr "În acest caz, cererea trebuie repetată cu alt URI; totuși, cererile v
 msgid "Include all tables not listed below"
 msgstr "Include toate tabelele care nu sunt în lista de mai jos"
 
-#: templates/wp-admin/settings/form-contents.php:97
+#: templates/wp-admin/settings/form-contents.php:117
 msgid "Include in files backup"
 msgstr "Include în backupul fișierelor"
 
@@ -1788,7 +1808,7 @@ msgstr "Fișiere locale șterse:"
 msgid "Locked"
 msgstr "Blocat"
 
-#: templates/wp-admin/settings/form-contents.php:126
+#: templates/wp-admin/settings/form-contents.php:146
 msgid "Log more information about the backup process, and show debugging output from all plugins on this page"
 msgstr "Înregistrează mai multe informații despre procesul de backup și arată în această pagină mesajele de depanare ale tuturor modulelor"
 
@@ -1832,16 +1852,16 @@ msgstr "Cerere direcționată greșit"
 msgid "Missing pages:"
 msgstr "Pagini lipsă:"
 
-#: ahoibackups.php:231
+#: ahoibackups.php:234
 msgid "Monthly"
 msgstr "Lunar"
 
 #. translators: %s: File along with full path.
-#: ahoibackups.php:188
+#: ahoibackups.php:191
 msgid "Most likely, WordPress did not correctly unpack the plugin when installing it."
 msgstr "Cel mai probabil, WordPress nu a despachetat corect modulul la instalare."
 
-#: ahoibackups.php:314
+#: ahoibackups.php:317
 msgid "Most likely, WordPress malfunctioned when copying the plugin files."
 msgstr "Cel mai probabil, WordPress nu a copiat corect fișierele modulului."
 
@@ -1866,7 +1886,7 @@ msgid "Must-use plugins"
 msgstr "Module obligatorii"
 
 #. translators: %s: Username
-#: methods/googledrive.php:693
+#: methods/googledrive.php:758
 #, php-format
 msgid "Name: %s."
 msgstr "Nume: %s."
@@ -1896,10 +1916,14 @@ msgid "No"
 msgstr "Nu"
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:372
+#: methods/googledrive.php:379
 #, php-format
 msgid "No %s settings were found"
 msgstr "Nu am găsit setări pentru %s"
+
+#: methods/googledrive.php:731
+msgid "No access token was received from Google."
+msgstr "Nu s-a primit niciun token de acces de la Google."
 
 #: admin.php:2898
 msgid "No backup has been completed"
@@ -1925,7 +1949,7 @@ msgstr "Nu am găsit fișiere jurnal."
 msgid "No published release was found on GitHub."
 msgstr "Nu am găsit nicio versiune publicată pe GitHub."
 
-#: methods/googledrive.php:598
+#: methods/googledrive.php:668 methods/googledrive.php:703
 msgid "No refresh token was received from Google."
 msgstr "Nu am primit de la Google un token de reîmprospătare."
 
@@ -1957,9 +1981,9 @@ msgstr "Neimplementat"
 msgid "Not Modified."
 msgstr "Nemodificat."
 
-#: templates/wp-admin/settings/form-contents.php:62
-msgid "Not connected. Fill in the client ID and the client secret, and save the settings. The button for connecting will then be shown here."
-msgstr "Neconectat. Completează ID-ul și secretul clientului, apoi salvează setările. Butonul de conectare va apărea aici."
+#: templates/wp-admin/settings/form-contents.php:61
+msgid "Not connected. Enter the client secret too, and save the settings."
+msgstr "Neconectat. Completează și secretul clientului, apoi salvează setările."
 
 #: admin.php:2291
 msgid "Not installed"
@@ -2104,7 +2128,7 @@ msgstr "Verifică următoarele:"
 msgid "Please choose a valid Ahoi Backups export file."
 msgstr "Alege un fișier valid, exportat din Ahoi Backups."
 
-#: methods/googledrive.php:471
+#: methods/googledrive.php:532
 msgid "Please create a new Google Drive project and reconnect with Ahoi Backups."
 msgstr "Creează un proiect nou Google Drive și reconectează-l la Ahoi Backups."
 
@@ -2156,7 +2180,7 @@ msgstr "Selectează cel puțin una, apoi încearcă din nou."
 msgid "Please supply the requested information, and then continue."
 msgstr "Completează informațiile cerute, apoi continuă."
 
-#: methods/googledrive.php:73
+#: methods/googledrive.php:80 methods/googledrive.php:664
 msgid "Please try to connect again."
 msgstr "Încearcă să te conectezi din nou."
 
@@ -2272,7 +2296,7 @@ msgstr "Înlătură directoarele vechi"
 msgid "Remove old folders"
 msgstr "Înlătură directoarele vechi"
 
-#: templates/wp-admin/settings/form-contents.php:105
+#: templates/wp-admin/settings/form-contents.php:125
 msgid "Reporting"
 msgstr "Raportare"
 
@@ -2404,7 +2428,7 @@ msgstr "Înapoi la configurarea Ahoi Backups"
 msgid "SQL remained at the end of the backup that could not be executed: %s"
 msgstr "La sfârșitul backupului a rămas cod SQL care nu a putut fi executat: %s"
 
-#: templates/wp-admin/settings/form-contents.php:151
+#: templates/wp-admin/settings/form-contents.php:171
 msgid "SSL certificates"
 msgstr "Certificate SSL"
 
@@ -2473,7 +2497,7 @@ msgid "Select the remote storage destinations you want to upload this backup set
 msgstr "Selectează destinațiile de stocare la distanță în care vrei să încarci acest set de backup"
 
 #. translators: %s: email address
-#: templates/wp-admin/settings/form-contents.php:114
+#: templates/wp-admin/settings/form-contents.php:134
 #, php-format
 msgid "Send a report after each backup to %s"
 msgstr "Trimite un raport după fiecare backup la %s"
@@ -2502,7 +2526,7 @@ msgstr "Nu am putut să setez setul de caractere al conexiunii la baza de date; 
 msgid "Settings"
 msgstr "Setări"
 
-#: templates/wp-admin/settings/form-contents.php:122
+#: templates/wp-admin/settings/form-contents.php:142
 msgid "Show advanced settings"
 msgstr "Arată setările avansate"
 
@@ -2580,11 +2604,11 @@ msgstr "Unele fișiere încă se descarcă sau se procesează - așteaptă."
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Regret, nu ai permisiunea să accesezi această pagină."
 
-#: methods/googledrive.php:524
+#: methods/googledrive.php:594
 msgid "Specifically, you are looking for the component that sends output (most likely PHP warnings/errors) before the page begins."
 msgstr "Mai exact, trebuie să găsești componenta care trimite conținut (cel mai probabil avertizări/erori PHP) înainte să înceapă pagina."
 
-#: templates/wp-admin/settings/form-contents.php:129
+#: templates/wp-admin/settings/form-contents.php:149
 msgid "Split archives every"
 msgstr "Împarte arhivele la fiecare"
 
@@ -2596,7 +2620,7 @@ msgstr "Am împărțit linia pentru a nu depăși dimensiunea maximă a pachetul
 msgid "Start backup"
 msgstr "Pornește backupul"
 
-#: templates/wp-admin/settings/form-contents.php:39
+#: templates/wp-admin/settings/form-contents.php:40
 msgid "Status"
 msgstr "Stare"
 
@@ -2604,7 +2628,7 @@ msgstr "Stare"
 msgid "Subsequent requests by the client are permissible."
 msgstr "Clientul poate să facă cereri ulterioare."
 
-#: methods/googledrive.php:685
+#: methods/googledrive.php:752
 msgid "Success"
 msgstr "Succes"
 
@@ -2662,7 +2686,7 @@ msgid "That you are attempting to upload a zip file previously created by Ahoi B
 msgstr "Dacă fișierul zip pe care încerci să-l încarci a fost creat anterior de Ahoi Backups."
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:520
+#: methods/googledrive.php:590
 #, php-format
 msgid "The %s authentication could not go ahead, because something else on your site is breaking it."
 msgstr "Autentificarea %s nu a putut continua, deoarece altceva de pe site-ul tău o împiedică."
@@ -2809,7 +2833,7 @@ msgstr "Clientul POATE să repete oricând cererea, fără modificări."
 msgid "The client has asked for a portion of the file (byte serving), but the server cannot supply that portion"
 msgstr "Clientul a cerut o porțiune din fișier, dar serverul nu poate să o furnizeze"
 
-#: methods/googledrive.php:471
+#: methods/googledrive.php:532
 msgid "The client has been deleted from the Google Drive API console."
 msgstr "Clientul a fost șters din consola Google Drive API."
 
@@ -2824,6 +2848,18 @@ msgstr "Clientul trebuie să se autentifice pentru a primi acces la rețea"
 #: includes/class-http-error-descriptions.php:59
 msgid "The client should switch to a different protocol such as TLS/1.3, given in the Upgrade header field."
 msgstr "Clientul ar trebui să treacă la alt protocol, cum ar fi TLS/1.3, indicat în câmpul Upgrade din antet."
+
+#. translators: %s: domain name of the connection service
+#: templates/wp-admin/settings/form-contents.php:70
+#, php-format
+msgid "The connection is made through %s. Your backups go directly from this site to your Google Drive."
+msgstr "Conectarea se face prin %s. Backupurile merg direct de pe acest site în Google Drive-ul tău."
+
+#. translators: %s: domain name
+#: methods/googledrive.php:474
+#, php-format
+msgid "The connection service on %s does not respond correctly."
+msgstr "Serviciul de conectare de pe %s nu răspunde corect."
 
 #: backup.php:1888 backup.php:1890
 msgid "The database backup has failed"
@@ -2902,7 +2938,7 @@ msgid "The exclusion rule which you are trying to add already exists"
 msgstr "Regula de excludere pe care încerci să o adaugi există deja"
 
 #. translators: %s: File along with full path.
-#: ahoibackups.php:187
+#: ahoibackups.php:190
 #, php-format
 msgid "The expected file %s is missing from your Ahoi Backups installation."
 msgstr "Fișierul %s lipsește din instalarea Ahoi Backups."
@@ -2924,7 +2960,7 @@ msgstr "Fișierul nu a putut fi încărcat."
 msgid "The folder exists, but your webserver does not have permission to write to it."
 msgstr "Directorul există, dar serverul web nu are permisiunea să scrie în el."
 
-#: templates/wp-admin/settings/form-contents.php:78
+#: templates/wp-admin/settings/form-contents.php:81
 msgid "The folder is created in your Google Drive. The plugin can only see the files which it has created itself."
 msgstr "Directorul este creat în Google Drive-ul tău. Modulul poate să vadă numai fișierele create de el."
 
@@ -2972,7 +3008,7 @@ msgstr "URI-ul de redirecționare din consola Google Cloud nu este identic cu ce
 msgid "The remote storage method in use (%s) does not allow us to retrieve files."
 msgstr "Metoda de stocare la distanță folosită (%s) nu ne permite să preluăm fișiere."
 
-#: methods/googledrive.php:73
+#: methods/googledrive.php:80
 msgid "The reply from Google could not be verified."
 msgstr "Răspunsul de la Google nu a putut fi verificat."
 
@@ -2991,6 +3027,10 @@ msgstr "Cererea are un tip media pe care serverul sau resursa nu îl acceptă"
 #: includes/class-http-error-descriptions.php:57
 msgid "The request failed because it depended on another request and that request failed (e.g., a PROPPATCH)."
 msgstr "Cererea a eșuat deoarece depindea de altă cerere, care a eșuat (de ex. un PROPPATCH)."
+
+#: methods/googledrive.php:664
+msgid "The request has expired."
+msgstr "Cererea a expirat."
 
 #: includes/class-http-error-descriptions.php:49
 msgid "The request is larger than the server is willing or able to process"
@@ -3273,7 +3313,7 @@ msgstr "Acest fișier nu pare să fie o arhivă de backup Ahoi Backups (aceste f
 msgid "This file is not an Ahoi Backups backup archive (such files are .zip or .gz files which have a name like: backup_(time)_(site name)_(code)_(type).(zip|gz))."
 msgstr "Acest fișier nu este o arhivă de backup Ahoi Backups (aceste fișiere sunt .zip sau .gz și au un nume de forma: backup_(dată)_(nume site)_(cod)_(tip).(zip|gz))."
 
-#: templates/wp-admin/settings/form-contents.php:139
+#: templates/wp-admin/settings/form-contents.php:159
 msgid "This has no effect as long as backups are not sent to Google Drive."
 msgstr "Nu are niciun efect cât timp backupurile nu sunt trimise în Google Drive."
 
@@ -3297,7 +3337,13 @@ msgstr "Nu ar trebui să fie o problemă pentru restaurarea site-ului, cât timp
 msgid "This is older than the server which you are now restoring onto (version %s)."
 msgstr "Este mai veche decât cea a serverului pe care restaurezi acum (versiunea %s)."
 
-#: templates/wp-admin/settings/form-contents.php:147
+#. translators: %s: domain name of the connection service
+#: templates/wp-admin/settings/form-contents.php:90
+#, php-format
+msgid "This is only needed if you do not want to depend on %s. Leave these fields empty to connect with one click."
+msgstr "Ai nevoie de asta numai dacă nu vrei să depinzi de %s. Lasă aceste câmpuri goale ca să te conectezi cu un singur clic."
+
+#: templates/wp-admin/settings/form-contents.php:167
 msgid "This is relative to your content directory (usually wp-content). Do not place it inside your uploads or plugins directory, because backups would then contain earlier backups."
 msgstr "Calea este relativă la directorul de conținut (de obicei wp-content). Nu-l pune în directorul de încărcări sau de module, deoarece backupurile ar conține atunci backupurile anterioare."
 
@@ -3331,7 +3377,7 @@ msgstr "Asta ar putea împiedica restaurarea să continue."
 msgid "This multi-archive backup set appears to have the following archives missing: %s"
 msgstr "Din acest set de backup cu mai multe arhive par să lipsească următoarele arhive: %s"
 
-#: methods/googledrive.php:598
+#: methods/googledrive.php:703
 msgid "This often means that the client secret is wrong."
 msgstr "De multe ori, asta înseamnă că secretul clientului este greșit."
 
@@ -3400,6 +3446,10 @@ msgstr "Pentru a restaura acest site, înlătură temporar constanta din wp-conf
 msgid "To use this backup, your database server needs to support the %s character set."
 msgstr "Pentru a folosi acest backup, serverul bazei de date trebuie să accepte setul de caractere %s."
 
+#: templates/wp-admin/settings/form-contents.php:59
+msgid "To withdraw the permission completely, for all your sites, remove Ahoi Backups from the <a href=\"https://myaccount.google.com/connections\" target=\"_blank\" rel=\"noopener\">connections of your Google account</a>."
+msgstr "Ca să retragi complet permisiunea, pentru toate site-urile tale, elimină Ahoi Backups din <a href=\"https://myaccount.google.com/connections\" target=\"_blank\" rel=\"noopener\">conexiunile contului tău Google</a>."
+
 #: includes/class-http-error-descriptions.php:58
 msgid "Too Early"
 msgstr "Prea devreme"
@@ -3424,11 +3474,11 @@ msgstr "Dimensiune totală"
 msgid "Transparent content negotiation for the request results in a circular reference."
 msgstr "Negocierea transparentă a conținutului pentru cerere duce la o referință circulară."
 
-#: methods/googledrive.php:523
+#: methods/googledrive.php:593
 msgid "Try disabling your other plugins and switching to a default theme."
 msgstr "Încearcă să dezactivezi celelalte module și să comuți la o temă implicită."
 
-#: methods/googledrive.php:525
+#: methods/googledrive.php:595
 msgid "Turning off any debugging settings may also help)."
 msgstr "Poate ajuta și dezactivarea setărilor de depanare)."
 
@@ -3523,7 +3573,7 @@ msgstr "Tip media neacceptat"
 msgid "Unzip progress: %1$d out of %2$d files"
 msgstr "Progres dezarhivare: %1$d din %2$d fișiere"
 
-#: ahoibackups.php:127
+#: ahoibackups.php:130
 msgid "UpdraftPlus is also active, and both plugins use the same settings and backup history."
 msgstr "UpdraftPlus este și el activ, iar ambele module folosesc aceleași setări și același istoric al backupurilor."
 
@@ -3553,7 +3603,7 @@ msgstr "Eroare la încărcare:"
 
 #. translators: 1: Storage provider name, 2: File size limit, 3: File size in
 #. GB, 4: File size in bytes
-#: methods/googledrive.php:805
+#: methods/googledrive.php:872
 #, php-format
 msgid "Upload expected to fail: the %1$s limit for any single file is %2$s, whereas this file is %3$s GB (%4$d bytes)"
 msgstr "Este de așteptat ca încărcarea să eșueze: limita %1$s pentru un singur fișier este %2$s, iar acest fișier are %3$s GB (%4$d octeți)"
@@ -3578,9 +3628,13 @@ msgstr "URL încărcări:"
 msgid "Use Proxy."
 msgstr "Folosește un proxy."
 
-#: templates/wp-admin/settings/form-contents.php:154
+#: templates/wp-admin/settings/form-contents.php:174
 msgid "Use the server's certificates instead of the ones which come with the plugin"
 msgstr "Folosește certificatele serverului în locul celor incluse în modul"
+
+#: templates/wp-admin/settings/form-contents.php:88
+msgid "Use your own Google Cloud project (advanced)"
+msgstr "Folosește propriul proiect Google Cloud (avansat)"
 
 #: includes/class-http-error-descriptions.php:70
 msgid "Usually this implies future availability (e.g., a new feature of a web-service API)."
@@ -3675,7 +3729,7 @@ msgstr "Server web:"
 msgid "Web-server disk space in use by Ahoi Backups"
 msgstr "Spațiu pe disc folosit de Ahoi Backups pe serverul web"
 
-#: ahoibackups.php:229
+#: ahoibackups.php:232
 msgid "Weekly"
 msgstr "Săptămânal"
 
@@ -3715,7 +3769,7 @@ msgstr "Backupul WordPress este complet"
 msgid "WordPress has a number (%d) of scheduled tasks which are overdue."
 msgstr "WordPress are un număr (%d) de sarcini programate întârziate."
 
-#: templates/wp-admin/settings/form-contents.php:100
+#: templates/wp-admin/settings/form-contents.php:120
 msgid "WordPress itself is not included: you can download it again from WordPress.org."
 msgstr "WordPress în sine nu este inclus: poți să-l descarci din nou de pe WordPress.org."
 
@@ -3771,7 +3825,7 @@ msgstr "Poți să alegi altă colaționare potrivită și să continui restaurar
 msgid "You did not select any components to restore."
 msgstr "Nu ai selectat nicio componentă de restaurat."
 
-#: ahoibackups.php:314
+#: ahoibackups.php:317
 msgid "You do not have Ahoi Backups completely installed - please de-install and install it again."
 msgstr "Ahoi Backups nu este instalat complet - dezinstalează-l și instalează-l din nou."
 
@@ -3853,7 +3907,7 @@ msgid "You should check with your hosting provider that this will not cause any 
 msgstr "Ar trebui să verifici cu firma de găzduire că asta nu va cauza probleme"
 
 #. translators: %s: File along with full path.
-#: ahoibackups.php:188
+#: ahoibackups.php:191
 msgid "You should de-install and then re-install the plugin (your settings and data will be retained)."
 msgstr "Ar trebui să dezinstalezi și să reinstalezi modulul (setările și datele vor fi păstrate)."
 
@@ -3893,7 +3947,7 @@ msgstr "Salvează modificările pentru a fi folosite la crearea backupului."
 msgid "You should soon see activity in the \"Last log message\" field below."
 msgstr "În curând ar trebui să vezi activitate în câmpul „Ultimul mesaj din jurnal” de mai jos."
 
-#: templates/wp-admin/settings/form-contents.php:60
+#: templates/wp-admin/settings/form-contents.php:67
 msgid "You will be sent to Google to give your permission."
 msgstr "Vei fi trimis la Google pentru a-ți da permisiunea."
 
@@ -3917,7 +3971,7 @@ msgstr "Va trebui să-l restaurezi manual."
 
 #. translators: 1: Storage provider name, 2: Percentage used, 3: Available
 #. quota in MB
-#: methods/googledrive.php:646
+#: methods/googledrive.php:761
 #, php-format
 msgid "Your %1$s quota usage: %2$s %% used, %3$s available"
 msgstr "Cota ta %1$s: %2$s %% folosit, %3$s disponibil"
@@ -4079,11 +4133,11 @@ msgstr "calculează"
 msgid "database connection attempt failed."
 msgstr "încercarea de conectare la baza de date a eșuat."
 
-#: methods/googledrive.php:1461
+#: methods/googledrive.php:1530
 msgid "download: failed: file not found"
 msgstr "descărcare eșuată: nu am găsit fișierul"
 
-#: methods/googledrive.php:747
+#: methods/googledrive.php:814
 msgid "failed to access parent folder"
 msgstr "nu am putut să accesez directorul părinte"
 
@@ -4253,7 +4307,7 @@ msgid "will restore as:"
 msgstr "va fi restaurat ca:"
 
 #. translators: %s: Storage provider name
-#: methods/googledrive.php:688
+#: methods/googledrive.php:754
 #, php-format
 msgid "you have authenticated your %s account."
 msgstr "ți-ai autentificat contul %s."
